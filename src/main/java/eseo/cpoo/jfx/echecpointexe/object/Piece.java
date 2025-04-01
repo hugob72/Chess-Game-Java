@@ -1,4 +1,4 @@
-package eseo.cpoo.jfx.code.Pieces;
+package eseo.cpoo.jfx.echecpointexe.object;
 
 import javafx.scene.paint.Color;
 import java.awt.geom.Point2D;
@@ -110,11 +110,20 @@ public abstract class Piece {
      * @brief Vérifie si la pièce peut se déplacer.
      * @return Vrai si un déplacement est possible.
      */
-    public abstract boolean canMove();
+
+    public abstract boolean canMove(Point2D.Float from, Point2D.Float to, Piece[][] board);
+
+    public abstract boolean isMoveValid(int startX, int startY, int endX, int endY);
 
     /**
      * @brief Vérifie si la pièce peut capturer une autre.
      * @return Vrai si une capture est possible.
      */
     public abstract boolean canCapture();
+
+    public void moveTo(Point2D.Float destination) {
+        setPosition(destination);
+        // éventuellement setPlayable(false) ou autre
+    }
+
 }
