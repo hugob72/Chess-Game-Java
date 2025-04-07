@@ -1,6 +1,8 @@
 package eseo.cpoo.jfx.echecpointexe.object.Pieces;
 
 import eseo.cpoo.jfx.echecpointexe.object.Piece;
+
+import java.awt.*;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
@@ -69,15 +71,33 @@ public class Pawn extends Piece {
         return board[(int)to.y][(int)to.x] == null;
     }
 
-    @Override
     public boolean isMoveValid(int startX, int startY, int endX, int endY) {
-        int direction = getColor().toString().equals("WHITE") ? -1 : 1;
+        if (getColor() == null) {
+            System.err.println("La couleur du pion n'est pas définie !");
+            return false;
+        }
+
+        int direction = getColor().equals(Color.WHITE) ? -1 : 1;
+
         int dx = endX - startX;
         int dy = endY - startY;
 
-        if (dx == 0 && dy == direction) return true; // move forward
-        if (dx == 0 && dy == 2 * direction && (startY == 1 || startY == 6)) return true; // first double step
-        if (Math.abs(dx) == 1 && dy == direction) return true; // capture (to refine)
+        // Avance simple
+        if (dx == 0 && dy == direction) {
+            firstMove = false;
+            return true;
+        }
+
+        // Double pas au premier tour
+        if (dx == 0 && dy == 2 * direction && firstMove) {
+            firstMove = false;
+            return true;
+        }
+
+        // Capture diagonale (pour simplification on ne vérifie pas s'il y a une pièce à capturer)
+        if (Math.abs(dx) == 1 && dy == direction) {
+            return true;
+        }
 
         return false;
     }

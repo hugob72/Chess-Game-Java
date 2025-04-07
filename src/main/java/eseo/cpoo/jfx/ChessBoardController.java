@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
 
 import java.awt.geom.Point2D;
 
@@ -28,10 +29,9 @@ public class ChessBoardController {
 
     private void placeAllPieces() {
         try {
-            placeBackRow(0, true);  // Pièces noires
+            placeBackRow(0, true);  // noirs
             placePawns(1, true);
-
-            placeBackRow(7, false); // Pièces blanches
+            placeBackRow(7, false); // blancs
             placePawns(6, false);
         } catch (Exception e) {
             throw new RuntimeException("Erreur lors de l'initialisation de l'échiquier", e);
@@ -39,23 +39,20 @@ public class ChessBoardController {
     }
 
     private void placeBackRow(int row, boolean isBlack) {
-        Piece[] pieces = new Piece[] {
+        Piece[] pieces = new Piece[]{
                 new Rook(), new Knight(), new Bishop(), new Queen(),
                 new King(), new Bishop(), new Knight(), new Rook()
         };
-        String[] types = new String[] {
-                "rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"
-        };
+        String[] types = {"rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"};
 
         for (int col = 0; col < 8; col++) {
             Piece piece = pieces[col];
             piece.setType(types[col]);
+            piece.setColor(isBlack ? Color.BLACK : Color.WHITE);
             piece.setPosition(new Point2D.Float(col, row));
-            String color = isBlack ? "black" : "white";
-            piece.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/Chess_" + types[col] + "_" + color + ".png");
+            piece.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/Chess_" + types[col] + "_" + (isBlack ? "black" : "white") + ".png");
             board[row][col] = piece;
-            Button square = getButtonAt(col, row);
-            setPieceOnSquare(piece, square);
+            setPieceOnSquare(piece, getButtonAt(col, row));
         }
     }
 
@@ -63,12 +60,11 @@ public class ChessBoardController {
         for (int col = 0; col < 8; col++) {
             Pawn pawn = new Pawn();
             pawn.setType("pawn");
+            pawn.setColor(isBlack ? Color.BLACK : Color.WHITE);
             pawn.setPosition(new Point2D.Float(col, row));
-            String color = isBlack ? "black" : "white";
-            pawn.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/Chess_pawn_" + color + ".png");
+            pawn.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/Chess_pawn_" + (isBlack ? "black" : "white") + ".png");
             board[row][col] = pawn;
-            Button square = getButtonAt(col, row);
-            setPieceOnSquare(pawn, square);
+            setPieceOnSquare(pawn, getButtonAt(col, row));
         }
     }
 
@@ -118,7 +114,6 @@ public class ChessBoardController {
                     Integer row = GridPane.getRowIndex(button);
                     if (col == null) col = 0;
                     if (row == null) row = 0;
-
                     handleClick(col, row, button);
                 });
             }
@@ -134,20 +129,18 @@ public class ChessBoardController {
                 selectedButton = button;
             }
         } else {
+            // Pas de validation : on autorise tout déplacement
             Point2D.Float oldPos = selectedPiece.getPosition();
             int startX = (int) oldPos.x;
             int startY = (int) oldPos.y;
 
-            if (clickedPiece == null && selectedPiece.isMoveValid(startX, startY, col, row)) {
-                clearSquare(selectedButton);
-                board[startY][startX] = null;
+            clearSquare(selectedButton);
+            board[startY][startX] = null;
 
-                selectedPiece.setPosition(new Point2D.Float(col, row));
-                board[row][col] = selectedPiece;
-                setPieceOnSquare(selectedPiece, button);
-            }else {
-                System.out.println("Déplacement invalide pour la pièce : " + selectedPiece.getType());
-            }
+            selectedPiece.setPosition(new Point2D.Float(col, row));
+            board[row][col] = selectedPiece;
+            setPieceOnSquare(selectedPiece, button);
+
             selectedPiece = null;
             selectedButton = null;
         }
