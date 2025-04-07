@@ -1,16 +1,14 @@
-package eseo.cpoo.jfx.echecpointexe.object;
-
-import eseo.cpoo.jfx.code.Pieces.Piece;
+package eseo.cpoo.jfx.echecpointexe.object.pieces;
 
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
-public class Bishop extends Piece {
+public class Rook extends Piece {
 
     private ArrayList<Point2D.Float> allNextPositions;
 
-    public Bishop() {
-        super(true, "eseo/cpoo/jfx/demo/images/Chess_bishop_black.png");
+    public Rook() {
+        super(true, "eseo/cpoo/jfx/demo/images/Chess_rook_black.png");
         this.allNextPositions = new ArrayList<>();
     }
 
@@ -20,12 +18,12 @@ public class Bishop extends Piece {
         float x = current.x;
         float y = current.y;
 
-        // Bishop: diagonales
+        // Rook: lignes et colonnes
         for (int i = 1; i <= 7; i++) {
-            allNextPositions.add(new Point2D.Float(x + i, y + i)); // diagonale haut-droite
-            allNextPositions.add(new Point2D.Float(x - i, y + i)); // diagonale haut-gauche
-            allNextPositions.add(new Point2D.Float(x + i, y - i)); // diagonale bas-droite
-            allNextPositions.add(new Point2D.Float(x - i, y - i)); // diagonale bas-gauche
+            allNextPositions.add(new Point2D.Float(x + i, y)); // droite
+            allNextPositions.add(new Point2D.Float(x - i, y)); // gauche
+            allNextPositions.add(new Point2D.Float(x, y + i)); // haut
+            allNextPositions.add(new Point2D.Float(x, y - i)); // bas
         }
     }
 

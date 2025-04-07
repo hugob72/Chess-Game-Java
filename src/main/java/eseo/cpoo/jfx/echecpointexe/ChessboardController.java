@@ -1,8 +1,9 @@
 package eseo.cpoo.jfx.echecpointexe;
 
-import eseo.cpoo.jfx.echecpointexe.object.King;
-import eseo.cpoo.jfx.echecpointexe.object.Pawn;
-import eseo.cpoo.jfx.echecpointexe.object.Queen;
+import eseo.cpoo.jfx.echecpointexe.object.pieces.King;
+import eseo.cpoo.jfx.echecpointexe.object.pieces.Pawn;
+import eseo.cpoo.jfx.echecpointexe.object.pieces.Piece;
+import eseo.cpoo.jfx.echecpointexe.object.pieces.Queen;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -70,7 +71,7 @@ public class ChessboardController {
     };
 
 
-    private void setPieceOnSquare(eseo.cpoo.jfx.code.Pieces.Piece piece, Button button) {
+    private void setPieceOnSquare(Piece piece, Button button) {
 
         //add pawn
         java.io.InputStream imageStream;

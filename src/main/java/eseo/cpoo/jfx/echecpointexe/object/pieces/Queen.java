@@ -1,6 +1,4 @@
-package eseo.cpoo.jfx.echecpointexe.object;
-
-import eseo.cpoo.jfx.code.Pieces.Piece;
+package eseo.cpoo.jfx.echecpointexe.object.pieces;
 
 import java.awt.geom.Point2D;
 import java.util.ArrayList;

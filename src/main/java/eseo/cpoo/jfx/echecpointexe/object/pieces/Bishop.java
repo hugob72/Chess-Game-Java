@@ -1,16 +1,14 @@
-package eseo.cpoo.jfx.echecpointexe.object;
-
-import eseo.cpoo.jfx.code.Pieces.Piece;
+package eseo.cpoo.jfx.echecpointexe.object.pieces;
 
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
-public class King extends Piece {
+public class Bishop extends Piece {
 
     private ArrayList<Point2D.Float> allNextPositions;
 
-    public King() {
-        super(true, "eseo/cpoo/jfx/demo/images/Chess_king_black.png");
+    public Bishop() {
+        super(true, "eseo/cpoo/jfx/demo/images/Chess_bishop_black.png");
         this.allNextPositions = new ArrayList<>();
     }
 
@@ -20,13 +18,12 @@ public class King extends Piece {
         float x = current.x;
         float y = current.y;
 
-        // King: toutes les directions sur une seule case
-        for (float dx = -1; dx <= 1; dx++) {
-            for (float dy = -1; dy <= 1; dy++) {
-                if (dx != 0 || dy != 0) {
-                    allNextPositions.add(new Point2D.Float(x + dx, y + dy));
-                }
-            }
+        // Bishop: diagonales
+        for (int i = 1; i <= 7; i++) {
+            allNextPositions.add(new Point2D.Float(x + i, y + i)); // diagonale haut-droite
+            allNextPositions.add(new Point2D.Float(x - i, y + i)); // diagonale haut-gauche
+            allNextPositions.add(new Point2D.Float(x + i, y - i)); // diagonale bas-droite
+            allNextPositions.add(new Point2D.Float(x - i, y - i)); // diagonale bas-gauche
         }
     }
 

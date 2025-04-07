@@ -1,16 +1,14 @@
-package eseo.cpoo.jfx.echecpointexe.object;
-
-import eseo.cpoo.jfx.code.Pieces.Piece;
+package eseo.cpoo.jfx.echecpointexe.object.pieces;
 
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
-public class Rook extends Piece {
+public class King extends Piece {
 
     private ArrayList<Point2D.Float> allNextPositions;
 
-    public Rook() {
-        super(true, "eseo/cpoo/jfx/demo/images/Chess_rook_black.png");
+    public King() {
+        super(true, "eseo/cpoo/jfx/demo/images/Chess_king_black.png");
         this.allNextPositions = new ArrayList<>();
     }
 
@@ -20,12 +18,13 @@ public class Rook extends Piece {
         float x = current.x;
         float y = current.y;
 
-        // Rook: lignes et colonnes
-        for (int i = 1; i <= 7; i++) {
-            allNextPositions.add(new Point2D.Float(x + i, y)); // droite
-            allNextPositions.add(new Point2D.Float(x - i, y)); // gauche
-            allNextPositions.add(new Point2D.Float(x, y + i)); // haut
-            allNextPositions.add(new Point2D.Float(x, y - i)); // bas
+        // King: toutes les directions sur une seule case
+        for (float dx = -1; dx <= 1; dx++) {
+            for (float dy = -1; dy <= 1; dy++) {
+                if (dx != 0 || dy != 0) {
+                    allNextPositions.add(new Point2D.Float(x + dx, y + dy));
+                }
+            }
         }
     }
 
