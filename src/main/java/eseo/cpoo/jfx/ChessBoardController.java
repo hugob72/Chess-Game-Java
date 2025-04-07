@@ -1,39 +1,63 @@
 package eseo.cpoo.jfx;
 
-import eseo.cpoo.jfx.echecpointexe.object.Piece;
-import eseo.cpoo.jfx.echecpointexe.object.Pieces.*;
-import eseo.cpoo.jfx.echecpointexe.object.Pieces.actions.CapturePieces;
 import javafx.fxml.FXML;
+import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 
-import java.awt.geom.Point2D;
+import eseo.cpoo.jfx.BoardAction.TurnManager;
+import eseo.cpoo.jfx.echecpointexe.object.Piece;
+import eseo.cpoo.jfx.echecpointexe.object.Pieces.*;
+import eseo.cpoo.jfx.echecpointexe.object.Pieces.actions.CapturePieces;
 
 public class ChessBoardController {
 
-    @FXML
-    private GridPane chessGrid;
+    @FXML private GridPane chessGrid;
+    @FXML private TextArea logBox;
+    @FXML private Label statusLabel;
 
     private final Piece[][] board = new Piece[8][8];
-    private Piece selectedPiece = null;
-    private Button selectedButton = null;
+    private final TurnManager turnManager = new TurnManager();
+
+    private Piece selectedPiece;
+    private Button selectedButton;
 
     @FXML
     public void initialize() {
+        generateChessGrid();
         placeAllPieces();
         addClickHandlers();
+        updateStatus();
+        log("✅ Initialisation terminée");
     }
 
-    // Placement initial des pièces
+    private void updateStatus() {
+        String colorName = turnManager.getCurrentPlayer().equals(Color.WHITE) ? "Blanc" : "Noir";
+        statusLabel.setText("🔁 Tour du joueur : " + colorName);
+    }
+
+    private void generateChessGrid() {
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                Button square = new Button();
+                square.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+                square.getStyleClass().add((row + col) % 2 == 0 ? "yellow" : "orange");
+                chessGrid.add(square, col, row);
+            }
+        }
+    }
+
     private void placeAllPieces() {
         try {
-            placeBackRow(0, true);   // Noirs
+            placeBackRow(0, true);
             placePawns(1, true);
-            placeBackRow(7, false);  // Blancs
+            placeBackRow(7, false);
             placePawns(6, false);
         } catch (Exception e) {
             throw new RuntimeException("Erreur lors de l'initialisation de l'échiquier", e);
@@ -49,38 +73,27 @@ public class ChessBoardController {
 
         for (int col = 0; col < 8; col++) {
             Piece piece = pieces[col];
-
-            Point2D.Float position = new Point2D.Float(col, row);
-
-            piece.setColor(color);
-            piece.setPosition(position);
-
+            piece.setPosition(new Point2D(col, row));
             board[row][col] = piece;
             setPieceOnSquare(piece, getButtonAt(col, row));
         }
     }
 
     private void placePawns(int row, boolean isBlack) {
+        Color color = isBlack ? Color.BLACK : Color.WHITE;
         for (int col = 0; col < 8; col++) {
-            Color color = isBlack ? Color.BLACK : Color.WHITE;
             Pawn pawn = new Pawn(color);
-            Point2D.Float position = new Point2D.Float(col, row);
-            pawn.setPosition(position);
-
+            pawn.setPosition(new Point2D(col, row));
             board[row][col] = pawn;
             setPieceOnSquare(pawn, getButtonAt(col, row));
         }
     }
 
-    // Récupère le bouton correspondant à une case (col, row)
     private Button getButtonAt(int col, int row) {
         for (Node node : chessGrid.getChildren()) {
             Integer c = GridPane.getColumnIndex(node);
             Integer r = GridPane.getRowIndex(node);
-            if (c == null) c = 0;
-            if (r == null) r = 0;
-
-            if (c == col && r == row && node instanceof Button btn) {
+            if ((c == null ? 0 : c) == col && (r == null ? 0 : r) == row && node instanceof Button btn) {
                 return btn;
             }
         }
@@ -89,25 +102,20 @@ public class ChessBoardController {
 
     private void setPieceOnSquare(Piece piece, Button button) {
         if (button != null && piece.getRenderUrl() != null) {
-            try (var imageStream = getClass().getResourceAsStream(piece.getRenderUrl())) {
-                if (imageStream == null) {
-                    System.err.println("Image introuvable : " + piece.getRenderUrl());
+            try (var stream = getClass().getResourceAsStream(piece.getRenderUrl())) {
+                if (stream == null) {
+                    log("⚠️ Image introuvable : " + piece.getRenderUrl());
                     return;
                 }
-                ImageView view = createPieceView(imageStream);
-                button.setGraphic(view);
+                Image image = new Image(stream);
+                ImageView imageView = new ImageView(image);
+                imageView.setFitWidth(30);
+                imageView.setFitHeight(30);
+                button.setGraphic(imageView);
             } catch (Exception e) {
-                System.err.println("Erreur de chargement image : " + e.getMessage());
+                log("❌ Erreur image : " + e.getMessage());
             }
         }
-    }
-
-    private ImageView createPieceView(java.io.InputStream imageStream) {
-        Image image = new Image(imageStream);
-        ImageView imageView = new ImageView(image);
-        imageView.setFitWidth(30);
-        imageView.setFitHeight(30);
-        return imageView;
     }
 
     private void clearSquare(Button button) {
@@ -116,11 +124,10 @@ public class ChessBoardController {
         }
     }
 
-    // Ajoute les gestionnaires de clic sur toutes les cases
     private void addClickHandlers() {
         for (Node node : chessGrid.getChildren()) {
             if (node instanceof Button button) {
-                button.setOnAction(event -> {
+                button.setOnAction(e -> {
                     int col = GridPane.getColumnIndex(button) != null ? GridPane.getColumnIndex(button) : 0;
                     int row = GridPane.getRowIndex(button) != null ? GridPane.getRowIndex(button) : 0;
                     handleClick(col, row, button);
@@ -129,55 +136,65 @@ public class ChessBoardController {
         }
     }
 
-    // Gère le clic sur une case
     private void handleClick(int col, int row, Button button) {
         Piece clickedPiece = board[row][col];
 
         if (selectedPiece == null) {
-            if (clickedPiece != null) {
+            if (clickedPiece != null && clickedPiece.getColor().equals(turnManager.getCurrentPlayer())) {
                 selectedPiece = clickedPiece;
                 selectedButton = button;
-
                 selectedPiece.findValidDestinations(board);
-                for (var move : selectedPiece.getValidDestinations()) {
-                    System.out.println("Peut se déplacer en : " + move.x + "," + move.y);
-                }
-            }
-        } else {
-            selectedPiece.findValidDestinations(board);
-            boolean isValid = selectedPiece.getValidDestinations().stream()
-                    .anyMatch(p -> p.x == col && p.y == row);
-
-            if (isValid) {
-                Point2D.Float oldPos = selectedPiece.getPosition();
-                int startX = (int) oldPos.x;
-                int startY = (int) oldPos.y;
-
-                clearSquare(selectedButton);
-
-                Piece target = board[row][col];
-
-                if (target != null && !target.getColor().equals(selectedPiece.getColor())) {
-                    CapturePieces.tryCapture(board, startX, startY, col, row);
-                } else {
-                    board[startY][startX] = null;
-                    selectedPiece.setPosition(new Point2D.Float(col, row));
-                    board[row][col] = selectedPiece;
-                }
-
-                setPieceOnSquare(selectedPiece, button);
-
-                if (selectedPiece instanceof Pawn pawn) {
-                    pawn.setFirstMove(false);
-                }
+                selectedPiece.getValidDestinations().forEach(p ->
+                        log("✔️ " + selectedPiece.getType() + " peut aller en : " + (int)p.getX() + ", " + (int)p.getY()));
             } else {
-                System.out.println("⛔ Déplacement non autorisé !");
+                log("⛔ Ce n'est pas à cette couleur de jouer !");
+            }
+            return;
+        }
+
+        // Si une pièce est déjà sélectionnée
+        selectedPiece.findValidDestinations(board);
+        boolean isValidMove = selectedPiece.getValidDestinations().stream()
+                .anyMatch(p -> (int)p.getX() == col && (int)p.getY() == row);
+
+        if (isValidMove) {
+            Point2D oldPos = selectedPiece.getPosition();
+            int startX = (int) oldPos.getX();
+            int startY = (int) oldPos.getY();
+
+            clearSquare(selectedButton);
+            Piece target = board[row][col];
+
+            if (target != null && !target.getColor().equals(selectedPiece.getColor())) {
+                CapturePieces.tryCapture(board, startX, startY, col, row);
+                log("🎯 Capture !");
+            } else {
+                board[startY][startX] = null;
+                selectedPiece.setPosition(new Point2D(col, row));
+                board[row][col] = selectedPiece;
+                log("➡️ Déplacement effectué.");
             }
 
-            selectedPiece = null;
-            selectedButton = null;
+            setPieceOnSquare(selectedPiece, button);
+            if (selectedPiece instanceof Pawn pawn) {
+                pawn.setFirstMove(false);
+            }
+
+            turnManager.nextTurn();
+            updateStatus();
+        } else {
+            log("⛔ Mouvement non autorisé !");
         }
+
+        selectedPiece = null;
+        selectedButton = null;
     }
 
-
+    private void log(String message) {
+        if (logBox != null) {
+            logBox.appendText(message + "\n");
+        } else {
+            System.out.println("LOG: " + message); // fallback console
+        }
+    }
 }

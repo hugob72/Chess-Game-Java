@@ -1,21 +1,22 @@
 package eseo.cpoo.jfx.echecpointexe.object.Pieces.actions;
 
 import eseo.cpoo.jfx.echecpointexe.object.Piece;
+import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
-import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Movable {
+
     private final String pieceType;
-    private final List<Point> validDestinations = new ArrayList<>();
+    private final List<Point2D> validDestinations = new ArrayList<>();
 
     public Movable(String pieceType) {
         this.pieceType = pieceType;
     }
 
-    public List<Point> getValidDestinations() {
+    public List<Point2D> getValidDestinations() {
         return validDestinations;
     }
 
@@ -24,7 +25,7 @@ public class Movable {
     }
 
     public void addDestination(int x, int y) {
-        validDestinations.add(new Point(x, y));
+        validDestinations.add(new Point2D(x, y));
     }
 
     private void calculateAs(String type, Piece piece, int x, int y, Piece[][] board) {
@@ -33,10 +34,8 @@ public class Movable {
         validDestinations.addAll(temp.getValidDestinations());
     }
 
-
     public void calculateDestinations(Piece piece, int x, int y, Piece[][] board) {
         clearDestinations();
-
         Color color = piece.getColor();
         boolean isWhite = color != null && color.equals(Color.WHITE);
 
@@ -44,11 +43,11 @@ public class Movable {
             case "pawn" -> {
                 int dir = isWhite ? -1 : 1;
 
-                // Une case devant
+                // Avance simple
                 if (isFree(x, y + dir, board)) {
                     addDestination(x, y + dir);
 
-                    // Deux cases devant au premier coup
+                    // Double avance au premier tour
                     if (piece instanceof eseo.cpoo.jfx.echecpointexe.object.Pieces.Pawn pawn
                             && pawn.isFirstMove()
                             && isFree(x, y + 2 * dir, board)) {
@@ -56,12 +55,12 @@ public class Movable {
                     }
                 }
 
-                // Capture diagonale gauche
+                // Diagonale gauche
                 if (canCapture(piece, x - 1, y + dir, board)) {
                     addDestination(x - 1, y + dir);
                 }
 
-                // Capture diagonale droite
+                // Diagonale droite
                 if (canCapture(piece, x + 1, y + dir, board)) {
                     addDestination(x + 1, y + dir);
                 }
@@ -82,7 +81,6 @@ public class Movable {
             }
 
             case "queen" -> {
-                // Reine = tour + fou
                 calculateAs("rook", piece, x, y, board);
                 calculateAs("bishop", piece, x, y, board);
             }
@@ -93,7 +91,6 @@ public class Movable {
                         if (dx == 0 && dy == 0) continue;
                         int nx = x + dx;
                         int ny = y + dy;
-
                         if (isFree(nx, ny, board) || canCapture(piece, nx, ny, board)) {
                             addDestination(nx, ny);
                         }
@@ -110,7 +107,6 @@ public class Movable {
                 for (int[] move : moves) {
                     int nx = x + move[0];
                     int ny = y + move[1];
-
                     if (isFree(nx, ny, board) || canCapture(piece, nx, ny, board)) {
                         addDestination(nx, ny);
                     }
@@ -118,7 +114,6 @@ public class Movable {
             }
         }
     }
-
 
     private boolean isFree(int x, int y, Piece[][] board) {
         return isInBounds(x, y) && board[y][x] == null;
@@ -143,13 +138,12 @@ public class Movable {
                 addDestination(nx, ny);
             } else {
                 if (!board[ny][nx].getColor().equals(piece.getColor())) {
-                    addDestination(nx, ny); // capture
+                    addDestination(nx, ny);
                 }
-                break; // bloqué
+                break;
             }
             nx += dx;
             ny += dy;
         }
     }
-
 }

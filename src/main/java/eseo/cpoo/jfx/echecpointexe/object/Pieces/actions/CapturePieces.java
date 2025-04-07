@@ -1,8 +1,7 @@
 package eseo.cpoo.jfx.echecpointexe.object.Pieces.actions;
 
 import eseo.cpoo.jfx.echecpointexe.object.Piece;
-
-import java.awt.geom.Point2D;
+import javafx.geometry.Point2D;
 
 public class CapturePieces {
 
@@ -33,7 +32,7 @@ public class CapturePieces {
         // Capture : remplacer la pièce adverse
         board[toY][toX] = attacker;
         board[fromY][fromX] = null;
-        attacker.setPosition(new Point2D.Float(toX, toY));
+        attacker.setPosition(new Point2D(toX, toY));
 
         System.out.println("✔️ Capture réussie de la pièce " + target.getType() + " à (" + toX + ", " + toY + ")");
         return true;
