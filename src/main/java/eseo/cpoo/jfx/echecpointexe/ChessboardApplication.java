@@ -7,11 +7,11 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class ChessboardApplication extends Application {
+public class ChessBoardApplication extends Application {
+
     @Override
     public void start(Stage stage) throws IOException {
         // Charge le fichier FXML
-        System.out.println(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
 
         // Crée la scène avec le layout chargé
@@ -26,6 +26,6 @@ public class ChessboardApplication extends Application {
     }
 
     public static void main(String[] args) {
-        launch();
+        launch(args);
     }
 }

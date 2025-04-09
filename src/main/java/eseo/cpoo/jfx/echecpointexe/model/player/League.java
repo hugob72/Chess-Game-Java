@@ -1,4 +1,4 @@
-package eseo.cpoo.jfx.echecpointexe.object.player;
+package eseo.cpoo.jfx.echecpointexe.model.player;
 
 public enum League {
 

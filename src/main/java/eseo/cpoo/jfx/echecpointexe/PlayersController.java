@@ -1,11 +1,10 @@
 package eseo.cpoo.jfx.echecpointexe;
 
-import eseo.cpoo.jfx.echecpointexe.object.player.League;
-import eseo.cpoo.jfx.echecpointexe.object.player.Player;
+import eseo.cpoo.jfx.echecpointexe.model.player.League;
+import eseo.cpoo.jfx.echecpointexe.model.player.Player;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;

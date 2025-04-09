@@ -1,6 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe;
 
-import eseo.cpoo.jfx.echecpointexe.object.player.Player;
+import eseo.cpoo.jfx.echecpointexe.model.player.Player;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
