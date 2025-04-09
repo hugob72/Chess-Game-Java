@@ -5,7 +5,7 @@
 <?import javafx.geometry.Insets?>
 
 <AnchorPane xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx"
-            fx:controller="eseo.cpoo.jfx.ChessBoardController"
+            fx:controller="eseo.cpoo.jfx.echecpointexe.ChessBoardController"
             prefWidth="900.0" prefHeight="600.0">
 
    <children>
