@@ -1,4 +1,4 @@
-package eseo.cpoo.jfx;
+package eseo.cpoo.jfx.echecpointexe;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Point2D;
@@ -11,7 +11,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 
-import eseo.cpoo.jfx.BoardAction.TurnManager;
+import eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;
 import eseo.cpoo.jfx.echecpointexe.object.Piece;
 import eseo.cpoo.jfx.echecpointexe.object.Pieces.*;
 

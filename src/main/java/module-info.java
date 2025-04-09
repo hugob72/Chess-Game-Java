@@ -4,6 +4,6 @@ module eseo.cpoo.jfx.echecpointexe {
     requires java.desktop;
 
 
-    opens eseo.cpoo.jfx to javafx.fxml;
-    exports eseo.cpoo.jfx;
+    opens eseo.cpoo.jfx.echecpointexe to javafx.fxml;
+    exports eseo.cpoo.jfx.echecpointexe;
 }
