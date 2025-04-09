@@ -21,3 +21,7 @@
     -fx-border-radius: 20px;
     -fx-background-color: #81B64C;
 }
+
+.play-button:hover {
+    -fx-background-color: #549413;
+}
