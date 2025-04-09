@@ -20,4 +20,12 @@ public class Bishop extends Piece {
         this.setColor(color);
         this.setRenderUrl();
     }
+
+    @Override
+    public void calculateDestinations(Piece[][] board) {
+        addLineMoves(board, 1, 1);   // ↘
+        addLineMoves(board, -1, 1);  // ↙
+        addLineMoves(board, 1, -1);  // ↗
+        addLineMoves(board, -1, -1); // ↖
+    }
 }

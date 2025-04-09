@@ -23,5 +23,22 @@ public class Knight extends Piece {
         this.setRenderUrl();
     }
 
-    // Aucun besoin de isMoveValid car Movable s’en occupe
+    @Override
+    public void calculateDestinations(Piece[][] board) {
+        int x = getX();
+        int y = getY();
+
+        int[][] moves = {
+                {2, 1}, {1, 2}, {-1, 2}, {-2, 1},
+                {-2, -1}, {-1, -2}, {1, -2}, {2, -1}
+        };
+
+        for (int[] move : moves) {
+            int nx = x + move[0];
+            int ny = y + move[1];
+            if (isFree(nx, ny, board) || canCapture(nx, ny, board)) {
+                addDestination(nx, ny);
+            }
+        }
+    }
 }

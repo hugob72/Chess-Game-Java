@@ -21,4 +21,11 @@ public class Rook extends Piece {
         this.setColor(color);
         this.setRenderUrl();
     }
+    @Override
+    public void calculateDestinations(Piece[][] board) {
+        addLineMoves(board, 1, 0);   // →
+        addLineMoves(board, -1, 0);  // ←
+        addLineMoves(board, 0, 1);   // ↓
+        addLineMoves(board, 0, -1);  // ↑
+    }
 }

@@ -22,4 +22,22 @@ public class Queen extends Piece {
         this.setColor(color);
         this.setRenderUrl();
     }
+
+    @Override
+    public void calculateDestinations(Piece[][] board) {
+        // Tour
+        addLineMoves(board, 1, 0);
+        addLineMoves(board, -1, 0);
+        addLineMoves(board, 0, 1);
+        addLineMoves(board, 0, -1);
+        // Fou
+        addLineMoves(board, 1, 1);
+        addLineMoves(board, -1, 1);
+        addLineMoves(board, 1, -1);
+        addLineMoves(board, -1, -1);
+    }
+
+
+
+
 }

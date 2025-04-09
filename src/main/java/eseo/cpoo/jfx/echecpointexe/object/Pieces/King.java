@@ -14,4 +14,20 @@ public class King extends Piece {
         this.setColor(color);
         this.setRenderUrl();
     }
+    @Override
+    public void calculateDestinations(Piece[][] board) {
+        int x = getX();
+        int y = getY();
+
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                if (dx == 0 && dy == 0) continue;
+                int nx = x + dx;
+                int ny = y + dy;
+                if (isFree(nx, ny, board) || canCapture(nx, ny, board)) {
+                    addDestination(nx, ny);
+                }
+            }
+        }
+    }
 }

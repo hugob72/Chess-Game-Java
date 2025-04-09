@@ -1,21 +1,22 @@
 package eseo.cpoo.jfx.echecpointexe.object;
 
-import eseo.cpoo.jfx.echecpointexe.object.Pieces.actions.Movable;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Piece {
-    private String type;
-    private Color color;
-    private Point2D position;
-    private String renderUrl;
-    private final Movable movable;
+    protected String type;
+    protected Color color;
+    protected Point2D position;
+    protected String renderUrl;
+    protected final List<Point2D> validDestinations = new ArrayList<>();
+    public abstract void calculateDestinations(Piece[][] board);
+
 
     public Piece(String type) {
         this.type = type;
-        this.movable = new Movable(type);
     }
 
     public String getType() {
@@ -60,10 +61,54 @@ public abstract class Piece {
     }
 
     public void findValidDestinations(Piece[][] board) {
-        movable.calculateDestinations(this, getX(), getY(), board);
+        validDestinations.clear();
+        calculateDestinations(board);
     }
 
-    public List<javafx.geometry.Point2D> getValidDestinations() {
-        return movable.getValidDestinations();
+    public List<Point2D> getValidDestinations() {
+        return validDestinations;
     }
+
+    protected void addDestination(int x, int y) {
+        if (x >= 0 && x < 8 && y >= 0 && y < 8) {
+            validDestinations.add(new Point2D(x, y));
+        }
+    }
+
+    protected void addLineMoves(Piece[][] board, int dx, int dy) {
+        int x = getX() + dx;
+        int y = getY() + dy;
+
+        while (inBounds(x, y)) {
+            if (board[y][x] == null) {
+                addDestination(x, y);
+            } else {
+                if (!board[y][x].getColor().equals(this.color)) {
+                    addDestination(x, y); // capture
+                }
+                break; // bloqué par une pièce
+            }
+            x += dx;
+            y += dy;
+        }
+    }
+
+    protected boolean isFree(int x, int y, Piece[][] board) {
+        return inBounds(x, y) && board[y][x] == null;
+    }
+
+    protected boolean canCapture(int x, int y, Piece[][] board) {
+        return inBounds(x, y) &&
+                board[y][x] != null &&
+                !board[y][x].getColor().equals(this.color);
+    }
+
+    protected boolean inBounds(int x, int y) {
+        return x >= 0 && x < 8 && y >= 0 && y < 8;
+    }
+
+    protected  void calculateDestinations(){}
+
+
 }
+

@@ -34,12 +34,12 @@ public class ChessBoardController {
         placeAllPieces();
         addClickHandlers();
         updateStatus();
-        log("✅ Initialisation terminée");
+        log("0 Initialisation terminée");
     }
 
     private void updateStatus() {
         String colorName = turnManager.getCurrentPlayer().equals(Color.WHITE) ? "Blanc" : "Noir";
-        statusLabel.setText("🔁 Tour du joueur : " + colorName);
+        statusLabel.setText("<=> Tour du joueur : " + colorName);
     }
 
     private void generateChessGrid() {
@@ -104,7 +104,7 @@ public class ChessBoardController {
         if (button != null && piece.getRenderUrl() != null) {
             try (var stream = getClass().getResourceAsStream(piece.getRenderUrl())) {
                 if (stream == null) {
-                    log("⚠️ Image introuvable : " + piece.getRenderUrl());
+                    log("! Image introuvable : " + piece.getRenderUrl());
                     return;
                 }
                 Image image = new Image(stream);
@@ -113,7 +113,7 @@ public class ChessBoardController {
                 imageView.setFitHeight(30);
                 button.setGraphic(imageView);
             } catch (Exception e) {
-                log("❌ Erreur image : " + e.getMessage());
+                log("X Erreur image : " + e.getMessage());
             }
         }
     }
@@ -147,7 +147,7 @@ public class ChessBoardController {
                 selectedPiece.getValidDestinations().forEach(p ->
                         log("✔️ " + selectedPiece.getType() + " peut aller en : " + (int)p.getX() + ", " + (int)p.getY()));
             } else {
-                log("⛔ Ce n'est pas à cette couleur de jouer !");
+                log("! Ce n'est pas à cette couleur de jouer !");
             }
             return;
         }
@@ -167,12 +167,12 @@ public class ChessBoardController {
 
             if (target != null && !target.getColor().equals(selectedPiece.getColor())) {
                 CapturePieces.tryCapture(board, startX, startY, col, row);
-                log("🎯 Capture !");
+                log("Capture !");
             } else {
                 board[startY][startX] = null;
                 selectedPiece.setPosition(new Point2D(col, row));
                 board[row][col] = selectedPiece;
-                log("➡️ Déplacement effectué.");
+                log("=> Déplacement effectué.");
             }
 
             setPieceOnSquare(selectedPiece, button);
@@ -183,7 +183,7 @@ public class ChessBoardController {
             turnManager.nextTurn();
             updateStatus();
         } else {
-            log("⛔ Mouvement non autorisé !");
+            log("! Mouvement non autorisé !");
         }
 
         selectedPiece = null;

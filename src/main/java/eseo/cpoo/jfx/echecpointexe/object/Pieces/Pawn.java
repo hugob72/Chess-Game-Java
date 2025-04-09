@@ -33,6 +33,31 @@ public class Pawn extends Piece {
         this.isFirstMove = firstMove;
     }
 
-    // Tu peux supprimer cette méthode si tu n'en as plus l'usage ailleurs :
-    // public boolean isMoveValid(...) { ... }
+
+    @Override
+    public void calculateDestinations(Piece[][] board) {
+        int x = getX();
+        int y = getY();
+        int dir = getColor().equals(Color.WHITE) ? -1 : 1;
+
+        // Avancer d'une case
+        if (isFree(x, y + dir, board)) {
+            addDestination(x, y + dir);
+
+            // Deux cases au premier tour
+            if (isFirstMove && isFree(x, y + 2 * dir, board)) {
+                addDestination(x, y + 2 * dir);
+            }
+        }
+
+        // Capture diagonale gauche
+        if (canCapture(x - 1, y + dir, board)) {
+            addDestination(x - 1, y + dir);
+        }
+
+        // Capture diagonale droite
+        if (canCapture(x + 1, y + dir, board)) {
+            addDestination(x + 1, y + dir);
+        }
+    }
 }
