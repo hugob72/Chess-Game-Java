@@ -1,7 +1,6 @@
 package eseo.cpoo.jfx.BoardAction;
 
 import javafx.scene.paint.Color;
-import eseo.cpoo.jfx.echecpointexe.object.Piece;
 
 public class TurnManager {
 

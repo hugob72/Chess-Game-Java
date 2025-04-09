@@ -14,7 +14,6 @@ import javafx.scene.paint.Color;
 import eseo.cpoo.jfx.BoardAction.TurnManager;
 import eseo.cpoo.jfx.echecpointexe.object.Piece;
 import eseo.cpoo.jfx.echecpointexe.object.Pieces.*;
-import eseo.cpoo.jfx.echecpointexe.object.Pieces.actions.CapturePieces;
 
 public class ChessBoardController {
 
@@ -166,7 +165,7 @@ public class ChessBoardController {
             Piece target = board[row][col];
 
             if (target != null && !target.getColor().equals(selectedPiece.getColor())) {
-                CapturePieces.tryCapture(board, startX, startY, col, row);
+                Piece.tryCapture(board, startX, startY, col, row);
                 log("Capture !");
             } else {
                 board[startY][startX] = null;
