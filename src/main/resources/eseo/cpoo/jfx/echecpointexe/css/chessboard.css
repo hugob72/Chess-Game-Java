@@ -5,3 +5,7 @@
 .yellow {
     -fx-background-color: #fdffcf;
 }
+
+.body-background {
+    -fx-background-color: #2f3133;
+}

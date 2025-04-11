@@ -1,4 +1,4 @@
-package eseo.cpoo.jfx.echecpointexe.object;
+package eseo.cpoo.jfx.echecpointexe.model;
 
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
