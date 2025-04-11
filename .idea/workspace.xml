@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="f69eb08d-2ee9-4fab-bb4f-3a9e5b418e09" name="Changes" comment="FEAT : creation des pions(sans render)">
+      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetectorTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/object/APieceTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/ProjetPoo.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/checkstyle-idea.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/checkstyleidea-libs/readme.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/test/KingDetectorTest.java" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CoverageOptionsProvider">
+    <option name="myAddOrReplace" value="1" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <task path="$PROJECT_DIR$">
+          <activation />
+        </task>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="Echecpointexe" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JUnit5 Test Class" />
+        <option value="JavaFXApplication" />
+        <option value="UML Sequence" />
+        <option value="FxmlFile" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <favorite-branches>
+      <branch-storage>
+        <map>
+          <entry type="LOCAL">
+            <value>
+              <list>
+                <branch-info repo="$PROJECT_DIR$" source="View" />
+              </list>
+            </value>
+          </entry>
+        </map>
+      </branch-storage>
+    </favorite-branches>
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="Documentation" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="2txbQFGVwlXmPCQ5EvwwaepGUDD" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Affichage.executor": "Run",
+    "Application.ChessBoardApplication.executor": "Run",
+    "Application.HelloApplication.executor": "Run",
+    "Application.KingDetectorTest (1).executor": "Coverage",
+    "Application.KingDetectorTest.executor": "Debug",
+    "Application.TableViewSample.executor": "Run",
+    "Application.View.executor": "Run",
+    "Application.eseo.cpoo.jfx.echecpointexe.test.KingDetectorTest.executor": "Coverage",
+    "Application.main.executor": "Run",
+    "DefaultPlantUmlFileTemplate": "UML Sequence",
+    "Downloaded.Files.Path.Enabled": "true",
+    "Gradle..executor": "Run",
+    "Gradle.APieceTest and 1 more (1).executor": "Debug",
+    "Gradle.APieceTest and 1 more.executor": "Coverage",
+    "Gradle.APieceTest.executor": "Run",
+    "Gradle.Build Projet.executor": "Run",
+    "Gradle.KingDetectorTest.executor": "Coverage",
+    "Gradle.Projet [:KingDetectorTest.main()].executor": "Debug",
+    "Gradle.Projet [:eseo.cpoo.jfx.ChessBoardApplication.main()].executor": "Run",
+    "Gradle.Projet [:eseo.cpoo.jfx.GameBoard.ChessBoardApplication.main()].executor": "Run",
+    "Gradle.Projet [:eseo.cpoo.jfx.demo.ChessBoardApplication.main()].executor": "Run",
+    "Gradle.Projet [:eseo.cpoo.jfx.demo.HelloApplication.main()].executor": "Run",
+    "Gradle.Projet [:eseo.cpoo.jfx.echecpointexe.ChessBoardApplication.main()].executor": "Debug",
+    "Gradle.Projet [:eseo.cpoo.jfx.echecpointexe.ChessboardApplication.main()].executor": "Run",
+    "Gradle.Projet [:eseo.cpoo.jfx.echecpointexe.KingDetectorTest.main()].executor": "Debug",
+    "Gradle.Projet [:eseo.cpoo.jfx.echecpointexe.test.KingDetectorTest.main()].executor": "Debug",
+    "Gradle.Tests in 'Echecpointexe'.executor": "Coverage",
+    "Gradle.Tests in 'Echecpointexe.test'.executor": "Run",
+    "JUnit.APieceTest (1).executor": "Coverage",
+    "JUnit.APieceTest.executor": "Run",
+    "JUnit.All in Echecpointexe.main.executor": "Coverage",
+    "JUnit.All in Echecpointexe.test.executor": "Coverage",
+    "JUnit.KingDetectorTest (1).executor": "Debug",
+    "JUnit.KingDetectorTest.executor": "Coverage",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "create.test.in.the.same.root": "true",
+    "deletionFromPopupRequiresConfirmation": "false",
+    "git-widget-placeholder": "dev-baptiste",
+    "kotlin-language-version-configured": "true",
+    "last_directory_selection": "/home/py12/Bureau/Desk/E3A/Projet/src/test/java",
+    "last_opened_file_path": "/home/py12/Bureau/Desk/E3A/Projet",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.27447832",
+    "project.structure.side.proportion": "0.94013304",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "settings.editor.splitter.proportion": "0.2669039"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/UML/Diagramme_classe" />
+      <recent name="$PROJECT_DIR$/UML" />
+      <recent name="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces" />
+      <recent name="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/GameBoard" />
+    </key>
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe" />
+      <recent name="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/test" />
+      <recent name="$PROJECT_DIR$/UML/Diagramme_classe" />
+      <recent name="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/object" />
+      <recent name="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="" />
+      <recent name="test" />
+      <recent name="eseo.cpoo.jfx.echecpointexe" />
+      <recent name="eseo.cpoo.jfx" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Gradle.Tests in 'Echecpointexe.test'">
+    <configuration name="ChessBoardApplication" type="Application" factoryName="Application" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="zulu-17" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <option name="MAIN_CLASS_NAME" value="eseo.cpoo.jfx.echecpointexe.ChessBoardApplication" />
+      <module name="Echecpointexe" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="Application" factoryName="Application">
+      <option name="ALTERNATIVE_JRE_PATH" value="zulu-17" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <option name="MAIN_CLASS_NAME" value="eseo.cpoo.jfx.echecpointexe.ChessBoardApplication" />
+      <module name="Echecpointexe.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Tests in 'Echecpointexe.test'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="APieceTest" type="JUnit" factoryName="JUnit">
+      <module name="Echecpointexe" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="APieceTest" />
+      <option name="METHOD_NAME" value="" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="KingDetectorTest" type="JUnit" factoryName="JUnit">
+      <module name="Echecpointexe" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="KingDetectorTest" />
+      <option name="METHOD_NAME" value="" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.ChessBoardApplication" />
+      <item itemvalue="Gradle.Tests in 'Echecpointexe.test'" />
+      <item itemvalue="JUnit.APieceTest" />
+      <item itemvalue="JUnit.KingDetectorTest" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Gradle.Tests in 'Echecpointexe.test'" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SvnConfiguration">
+    <configuration>$USER_HOME$/.subversion</configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f69eb08d-2ee9-4fab-bb4f-3a9e5b418e09" name="Changes" comment="" />
+      <created>1738567006945</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1738567006945</updated>
+    </task>
+    <task id="LOCAL-00001" summary="feat : ajoute de ficheir de test">
+      <option name="closed" value="true" />
+      <created>1742829378065</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1742829378065</updated>
+    </task>
+    <task id="LOCAL-00002" summary="feat : ajoute de ficheir de test">
+      <option name="closed" value="true" />
+      <created>1742831650170</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1742831650171</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Feat : refacto de l'interface board chess avec JFX">
+      <option name="closed" value="true" />
+      <created>1742843935313</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1742843935313</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Feat : refacto de l'interface board chess avec JFX">
+      <option name="closed" value="true" />
+      <created>1742843942785</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1742843942785</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Refacto : class ChessBoard n Tile, mise en place du checkstyle et mise à jour de la documentation">
+      <option name="closed" value="true" />
+      <created>1742898567801</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1742898567801</updated>
+    </task>
+    <task id="LOCAL-00006" summary="fix : delet de la documentation">
+      <option name="closed" value="true" />
+      <created>1742899646338</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1742899646338</updated>
+    </task>
+    <task id="LOCAL-00007" summary="FEAT : creation des pions(sans render)">
+      <option name="closed" value="true" />
+      <created>1742983322205</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1742983322205</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat : ajoute de ficheir de test" />
+    <MESSAGE value="Feat : refacto de l'interface board chess avec JFX" />
+    <MESSAGE value="Refacto : class ChessBoard n Tile, mise en place du checkstyle et mise à jour de la documentation" />
+    <MESSAGE value="fix : delet de la documentation" />
+    <MESSAGE value="FEAT : creation des pions(sans render)" />
+    <option name="LAST_COMMIT_MESSAGE" value="FEAT : creation des pions(sans render)" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/Echecpointexe$eseo_cpoo_jfx_echecpointexe_test_KingDetectorTest.ic" NAME="eseo.cpoo.jfx.echecpointexe.test.KingDetectorTest Coverage Results" MODIFIED="1744331933337" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>eseo.cpoo.jfx.echecpointexe.test.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/Echecpointexe$APieceTest.ic" NAME="APieceTest Coverage Results" MODIFIED="1744334549555" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$All_in_Echecpointexe_main.ic" NAME="All in Echecpointexe.main Coverage Results" MODIFIED="1744331598098" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$KingDetectorTest__1_.ic" NAME="KingDetectorTest (1) Coverage Results" MODIFIED="1744332394850" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$APieceTest_and_1_more.ic" NAME="APieceTest and 1 more Coverage Results" MODIFIED="1744336583178" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$KingDetectorTest.ic" NAME="KingDetectorTest Coverage Results" MODIFIED="1744336591000" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$Tests_in__Echecpointexe_.ic" NAME="Tests in 'Echecpointexe' Coverage Results" MODIFIED="1744336429563" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+  </component>
+</project>
