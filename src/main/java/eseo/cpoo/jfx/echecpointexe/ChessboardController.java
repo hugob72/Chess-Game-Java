@@ -15,7 +15,7 @@ import eseo.cpoo.jfx.echecpointexe.boardaction.TurnManager;
 import eseo.cpoo.jfx.echecpointexe.model.Piece;
 import eseo.cpoo.jfx.echecpointexe.model.pieces.*;
 
-public class ChessBoardController {
+class ChessBoardController {
 
     @FXML private GridPane chessGrid;
     @FXML private TextArea logBox;
