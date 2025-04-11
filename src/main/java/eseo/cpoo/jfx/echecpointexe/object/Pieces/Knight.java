@@ -1,21 +1,17 @@
 package eseo.cpoo.jfx.echecpointexe.object.Pieces;
 
-import eseo.cpoo.jfx.echecpointexe.object.Piece;
+import eseo.cpoo.jfx.echecpointexe.object.APiece;
 import javafx.scene.paint.Color;
 
 /**
  * Représente un cavalier dans le jeu d'échecs.
- * Le cavalier se déplace en "L" : deux cases dans une direction et une perpendiculaire.
- *
- * Il est la seule pièce capable de "sauter" au-dessus d'autres pièces.
- *
- * Les mouvements sont gérés via la classe Movable.
+ * Le cavalier se déplace en \"L\" : deux cases dans une direction et une perpendiculaire.
+ * Il peut sauter au-dessus d'autres pièces.
  *
  * @author Baptiste JOYEZ
- * @date Dernière modification : 07/04/2025
+ * @date Dernière modification : 10/04/2025
  */
-
-public class Knight extends Piece {
+public class Knight extends APiece {
 
     public Knight(Color color) {
         super("knight");
@@ -23,8 +19,13 @@ public class Knight extends Piece {
         this.setRenderUrl();
     }
 
+    /**
+     * Calcule les destinations valides du cavalier en fonction de sa position.
+     *
+     * @param board Le plateau de jeu actuel.
+     */
     @Override
-    public void calculateDestinations(Piece[][] board) {
+    public void calculateDestinations(APiece[][] board) {
         int x = getX();
         int y = getY();
 

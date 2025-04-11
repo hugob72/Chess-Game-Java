@@ -1,6 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe.object.Pieces;
 
-import eseo.cpoo.jfx.echecpointexe.object.Piece;
+import eseo.cpoo.jfx.echecpointexe.object.APiece;
 import javafx.scene.paint.Color;
 
 /**
@@ -8,21 +8,25 @@ import javafx.scene.paint.Color;
  * La tour peut se déplacer en ligne droite horizontalement ou verticalement,
  * tant que le chemin est libre.
  *
- * Les mouvements sont calculés dynamiquement via la classe Movable.
- *
  * @author Baptiste JOYEZ
- * @date Dernière modification : 07/04/2025
+ * @date Dernière modification : 10/04/2025
  */
-
-public class Rook extends Piece {
+public class Rook extends APiece {
 
     public Rook(Color color) {
         super("rook");
         this.setColor(color);
         this.setRenderUrl();
     }
+
+    /**
+     * Calcule les déplacements valides de la tour.
+     * Elle se déplace uniquement en ligne droite (horizontale ou verticale).
+     *
+     * @param board Le plateau de jeu actuel
+     */
     @Override
-    public void calculateDestinations(Piece[][] board) {
+    public void calculateDestinations(APiece[][] board) {
         addLineMoves(board, 1, 0);   // →
         addLineMoves(board, -1, 0);  // ←
         addLineMoves(board, 0, 1);   // ↓

@@ -1,6 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe.object.Pieces;
 
-import eseo.cpoo.jfx.echecpointexe.object.Piece;
+import eseo.cpoo.jfx.echecpointexe.object.APiece;
 import javafx.scene.paint.Color;
 /**
  * Représente un fou dans le jeu d'échecs.
@@ -13,7 +13,7 @@ import javafx.scene.paint.Color;
  * @date Dernière modification : 07/04/2025
  */
 
-public class Bishop extends Piece {
+public class Bishop extends APiece {
 
     public Bishop(Color color) {
         super("bishop");
@@ -22,7 +22,7 @@ public class Bishop extends Piece {
     }
 
     @Override
-    public void calculateDestinations(Piece[][] board) {
+    public void calculateDestinations(APiece[][] board) {
         addLineMoves(board, 1, 1);   // ↘
         addLineMoves(board, -1, 1);  // ↙
         addLineMoves(board, 1, -1);  // ↗
