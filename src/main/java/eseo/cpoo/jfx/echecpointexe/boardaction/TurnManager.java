@@ -1,4 +1,4 @@
-package eseo.cpoo.jfx.echecpointexe.boardaction;
+package eseo.cpoo.jfx.echecpointexe.BoardAction;
 
 import javafx.scene.paint.Color;
 
