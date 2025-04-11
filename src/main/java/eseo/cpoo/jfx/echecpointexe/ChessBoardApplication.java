@@ -1,5 +1,4 @@
 package eseo.cpoo.jfx.echecpointexe;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
