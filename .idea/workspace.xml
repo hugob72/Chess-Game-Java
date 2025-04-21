@@ -5,16 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f69eb08d-2ee9-4fab-bb4f-3a9e5b418e09" name="Changes" comment="FEAT : creation des pions(sans render)">
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetectorTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/object/APieceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/ProjetPoo.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/checkstyle-idea.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/checkstyleidea-libs/readme.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/checkstyle-idea.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/GridManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializerTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/test/KingDetectorTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,6 +23,7 @@
   <component name="CoverageOptionsProvider">
     <option name="myAddOrReplace" value="1" />
   </component>
+  <component name="ExportTestResults" outputFolder="$PROJECT_DIR$" userTempatePath="" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -82,6 +82,17 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProblemsViewState">
+    <hideBySeverity>
+      <option value="11" />
+      <option value="12" />
+      <option value="13" />
+      <option value="14" />
+      <option value="15" />
+      <option value="16" />
+      <option value="100" />
+      <option value="200" />
+      <option value="300" />
+    </hideBySeverity>
     <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
@@ -112,7 +123,10 @@
     "Gradle.APieceTest and 1 more (1).executor": "Debug",
     "Gradle.APieceTest and 1 more.executor": "Coverage",
     "Gradle.APieceTest.executor": "Run",
+    "Gradle.BoardInitializerTest.executor": "Coverage",
     "Gradle.Build Projet.executor": "Run",
+    "Gradle.ChessBoardControllerTest.executor": "Coverage",
+    "Gradle.GridManagerTest.executor": "Run",
     "Gradle.KingDetectorTest.executor": "Coverage",
     "Gradle.Projet [:KingDetectorTest.main()].executor": "Debug",
     "Gradle.Projet [:eseo.cpoo.jfx.ChessBoardApplication.main()].executor": "Run",
@@ -144,8 +158,8 @@
     "git-widget-placeholder": "dev-baptiste",
     "kotlin-language-version-configured": "true",
     "last_directory_selection": "/home/py12/Bureau/Desk/E3A/Projet/src/test/java",
-    "last_opened_file_path": "/home/py12/Bureau/Desk/E3A/Projet",
-    "project.structure.last.edited": "Modules",
+    "last_opened_file_path": "/home/py12/Bureau/Desk/E3A/test/cours/2025_Checkstyle.xml",
+    "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.27447832",
     "project.structure.side.proportion": "0.94013304",
     "settings.editor.selected.configurable": "preferences.pluginManager",
@@ -169,17 +183,23 @@
       <recent name="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/object" />
       <recent name="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx" />
     </key>
+    <key name="ExtractSuperBase.RECENT_KEYS">
+      <recent name="eseo.cpoo.jfx.echecpointexe" />
+    </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="" />
       <recent name="test" />
       <recent name="eseo.cpoo.jfx.echecpointexe" />
       <recent name="eseo.cpoo.jfx" />
     </key>
+    <key name="MoveInnerDialog.RECENTS_KEY">
+      <recent name="eseo.cpoo.jfx.echecpointexe" />
+    </key>
     <key name="CreateTestDialog.RecentsKey">
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.Tests in 'Echecpointexe.test'">
+  <component name="RunManager" selected="Gradle.GridManagerTest">
     <configuration name="ChessBoardApplication" type="Application" factoryName="Application" nameIsGenerated="true">
       <option name="ALTERNATIVE_JRE_PATH" value="zulu-17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -197,6 +217,102 @@
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
+    </configuration>
+    <configuration name="BoardInitializerTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;eseo.cpoo.jfx.echecpointexe.helper.BoardInitializerTest&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="ChessBoardControllerTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;eseo.cpoo.jfx.echecpointexe.ChessBoardControllerTest&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="GridManagerTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;eseo.cpoo.jfx.echecpointexe.helper.GridManagerTest&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="KingDetectorTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;eseo.cpoo.jfx.echecpointexe.BoardAction.KingDetectorTest&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
     </configuration>
     <configuration name="Tests in 'Echecpointexe.test'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
@@ -242,12 +358,20 @@
     </configuration>
     <list>
       <item itemvalue="Application.ChessBoardApplication" />
+      <item itemvalue="Gradle.BoardInitializerTest" />
+      <item itemvalue="Gradle.ChessBoardControllerTest" />
+      <item itemvalue="Gradle.GridManagerTest" />
+      <item itemvalue="Gradle.KingDetectorTest" />
       <item itemvalue="Gradle.Tests in 'Echecpointexe.test'" />
       <item itemvalue="JUnit.APieceTest" />
       <item itemvalue="JUnit.KingDetectorTest" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.GridManagerTest" />
+        <item itemvalue="Gradle.BoardInitializerTest" />
+        <item itemvalue="Gradle.ChessBoardControllerTest" />
+        <item itemvalue="Gradle.KingDetectorTest" />
         <item itemvalue="Gradle.Tests in 'Echecpointexe.test'" />
       </list>
     </recent_temporary>
@@ -346,11 +470,14 @@
     <SUITE FILE_PATH="coverage/Echecpointexe$eseo_cpoo_jfx_echecpointexe_test_KingDetectorTest.ic" NAME="eseo.cpoo.jfx.echecpointexe.test.KingDetectorTest Coverage Results" MODIFIED="1744331933337" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
       <FILTER>eseo.cpoo.jfx.echecpointexe.test.*</FILTER>
     </SUITE>
+    <SUITE FILE_PATH="coverage/Echecpointexe$ChessBoardControllerTest.ic" NAME="ChessBoardControllerTest Coverage Results" MODIFIED="1745260503869" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/Echecpointexe$APieceTest.ic" NAME="APieceTest Coverage Results" MODIFIED="1744334549555" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/Echecpointexe$All_in_Echecpointexe_main.ic" NAME="All in Echecpointexe.main Coverage Results" MODIFIED="1744331598098" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$BoardInitializerTest.ic" NAME="BoardInitializerTest Coverage Results" MODIFIED="1745260763150" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$GridManagerTest.ic" NAME="GridManagerTest Coverage Results" MODIFIED="1745260956484" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/Echecpointexe$KingDetectorTest__1_.ic" NAME="KingDetectorTest (1) Coverage Results" MODIFIED="1744332394850" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/Echecpointexe$APieceTest_and_1_more.ic" NAME="APieceTest and 1 more Coverage Results" MODIFIED="1744336583178" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$KingDetectorTest.ic" NAME="KingDetectorTest Coverage Results" MODIFIED="1744336591000" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$KingDetectorTest.ic" NAME="KingDetectorTest Coverage Results" MODIFIED="1745259884318" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/Echecpointexe$Tests_in__Echecpointexe_.ic" NAME="Tests in 'Echecpointexe' Coverage Results" MODIFIED="1744336429563" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
   </component>
 </project>

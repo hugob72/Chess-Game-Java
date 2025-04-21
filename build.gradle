@@ -1,10 +1,11 @@
 plugins {
+    id 'org.openjfx.javafxplugin' version '0.0.14' // ✅ garde celle-là
     id 'java'
     id 'application'
     id 'org.javamodularity.moduleplugin' version '1.8.12'
-    id 'org.openjfx.javafxplugin' version '0.0.13'
     id 'org.beryx.jlink' version '2.25.0'
 }
+
 
 group 'eseo.cpoo.jfx'
 version '1.0-SNAPSHOT'
@@ -30,18 +31,25 @@ application {
 }
 
 javafx {
+
     version = '17.0.6'
     modules = ['javafx.controls', 'javafx.fxml']
 }
 
 dependencies {
-
+    testImplementation 'org.testfx:testfx-junit5:4.0.16-alpha'
     testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
 }
 
 test {
     useJUnitPlatform()
+    jvmArgs += [
+            '--add-exports=javafx.graphics/com.sun.javafx.application=ALL-UNNAMED',
+            '--add-opens=javafx.controls/javafx.scene.control=ALL-UNNAMED',
+            '--add-opens=javafx.graphics/javafx.scene=ALL-UNNAMED',
+            '--add-modules=org.testfx.junit5'
+    ]
 }
 
 jlink {
