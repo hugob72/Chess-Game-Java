@@ -1,6 +1,5 @@
-package BoardAction;
+package eseo.cpoo.jfx.echecpointexe.BoardAction;
 
-import eseo.cpoo.jfx.echecpointexe.BoardAction.KingDetector;
 import eseo.cpoo.jfx.echecpointexe.object.Pieces.*;
 import eseo.cpoo.jfx.echecpointexe.object.APiece;
 import javafx.geometry.Point2D;
