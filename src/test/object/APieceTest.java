@@ -1,5 +1,6 @@
-package eseo.cpoo.jfx.echecpointexe.object;
+package object;
 
+import eseo.cpoo.jfx.echecpointexe.object.APiece;
 import eseo.cpoo.jfx.echecpointexe.object.Pieces.Rook;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
