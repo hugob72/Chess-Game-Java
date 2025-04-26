@@ -1,5 +1,4 @@
 package eseo.cpoo.jfx.echecpointexe;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -7,11 +6,11 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class ChessboardApplication extends Application {
+public class ChessBoardApplication extends Application {
+
     @Override
     public void start(Stage stage) throws IOException {
         // Charge le fichier FXML
-        System.out.println(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
 
         // Crée la scène avec le layout chargé
@@ -25,7 +24,13 @@ public class ChessboardApplication extends Application {
         stage.show();
     }
 
+    /**
+     * Point d'entrée principal de l'application JavaFX.
+     *
+     * @param args les arguments de la ligne de commande (non utilisés ici)
+     */
     public static void main(String[] args) {
-        launch();
+        launch(args);
     }
+
 }
