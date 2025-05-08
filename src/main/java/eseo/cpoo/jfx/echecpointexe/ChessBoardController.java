@@ -7,7 +7,10 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 
 import eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;
@@ -16,6 +19,10 @@ import eseo.cpoo.jfx.echecpointexe.utils.ImageHelper;
 import eseo.cpoo.jfx.echecpointexe.factory.PieceFactory;
 import eseo.cpoo.jfx.echecpointexe.helper.BoardInitializer;
 import eseo.cpoo.jfx.echecpointexe.helper.GridManager;
+import javafx.scene.shape.Circle;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Contrôleur principal pour la gestion de l'échiquier dans l'application JavaFX.
@@ -37,6 +44,7 @@ public class ChessBoardController {
 
     APiece selectedAPiece;
     Button selectedButton;
+    List<Circle> possibilities = new ArrayList<>();
 
     /**
      * Initialisation de la grille par les helper (compartimentation des méthodes et object à générer)
@@ -60,6 +68,10 @@ public class ChessBoardController {
         return GridManager.getButtonAt(chessGrid, col, row);
     }
 
+    private Circle getCircleAt(int col, int row) {
+        return GridManager.getCircleAt(chessGrid, col, row);
+    }
+
     private void setAPieceOnSquare(APiece piece, Button button) {
         if (button != null && piece.getRenderUrl() != null) {
             try {
@@ -78,13 +90,18 @@ public class ChessBoardController {
 
     private void addClickHandlers() {
         for (Node node : chessGrid.getChildren()) {
-            if (node instanceof Button button) {
-                button.setOnAction(e -> {
-                    int col = GridPane.getColumnIndex(button) != null ? GridPane.getColumnIndex(button) : 0;
-                    int row = GridPane.getRowIndex(button) != null ? GridPane.getRowIndex(button) : 0;
-                    handleClick(col, row, button);
-                });
+            if (node instanceof StackPane stackPane) {
+                for (Node child : stackPane.getChildren()) {
+                    if (child instanceof Button button) {
+                        button.setOnAction(e -> {
+                            int col = GridPane.getColumnIndex(stackPane) != null ? GridPane.getColumnIndex(stackPane) : 0;
+                            int row = GridPane.getRowIndex(stackPane) != null ? GridPane.getRowIndex(stackPane) : 0;
+                            handleClick(col, row, button);
+                        });
+                    }
+                }
             }
+
         }
     }
 
@@ -114,8 +131,13 @@ public class ChessBoardController {
             selectedAPiece = clickedPiece;
             selectedButton = button;
             selectedAPiece.findValidDestinations(board);
-            selectedAPiece.getValidDestinations().forEach(p ->
-                    log("✔️ " + selectedAPiece.getType() + " peut aller en : " + (int) p.getX() + ", " + (int) p.getY()));
+            selectedAPiece.getValidDestinations().forEach(p -> {
+                        log("✔️ " + selectedAPiece.getType() + " peut aller en : " + (int) p.getX() + ", " + (int) p.getY());
+                        Circle destination = getCircleAt((int) p.getX(), (int) p.getY());
+                        possibilities.add(destination);
+                        destination.setVisible(true);
+                    }
+            );
         } else {
             log("! Ce n'est pas à cette couleur de jouer !");
         }
@@ -183,6 +205,9 @@ public class ChessBoardController {
         if (selectedAPiece.isPawn()) {
             selectedAPiece.markAsMoved();
         }
+
+        possibilities.forEach(circle -> circle.setVisible(false));
+        possibilities.clear();
 
         handlePostMove();
     }
