@@ -9,11 +9,13 @@ import javafx.scene.paint.Color;
 public class TurnManager {
 
     private Color currentPlayer;
-    private boolean whiteInCheck = false;
-    private boolean blackInCheck = false;
+    private boolean whiteInCheck;
+    private boolean blackInCheck;
 
     public TurnManager() {
         this.currentPlayer = Color.WHITE;
+        this.whiteInCheck = false;
+        this.blackInCheck = false;
     }
 
     /**

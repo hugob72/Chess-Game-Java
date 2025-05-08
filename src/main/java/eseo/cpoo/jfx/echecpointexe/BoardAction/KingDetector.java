@@ -1,6 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe.BoardAction;
 
-import eseo.cpoo.jfx.echecpointexe.object.APiece;
+import eseo.cpoo.jfx.echecpointexe.model.APiece;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 

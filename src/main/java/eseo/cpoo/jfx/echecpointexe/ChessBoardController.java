@@ -1,5 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe;
 
+import eseo.cpoo.jfx.echecpointexe.model.APiece;
 import javafx.fxml.FXML;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
@@ -11,9 +12,8 @@ import javafx.scene.paint.Color;
 
 import eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;
 import eseo.cpoo.jfx.echecpointexe.BoardAction.KingDetector;
-import eseo.cpoo.jfx.echecpointexe.object.APiece;
-import eseo.cpoo.jfx.echecpointexe.util.ImageHelper;
-//import eseo.cpoo.jfx.echecpointexe.factory.PieceFactory;
+import eseo.cpoo.jfx.echecpointexe.utils.ImageHelper;
+import eseo.cpoo.jfx.echecpointexe.factory.PieceFactory;
 import eseo.cpoo.jfx.echecpointexe.helper.BoardInitializer;
 import eseo.cpoo.jfx.echecpointexe.helper.GridManager;
 
@@ -37,9 +37,10 @@ public class ChessBoardController {
 
     APiece selectedAPiece;
     Button selectedButton;
+
     /**
-     * Initialisation de la grid par les helper (compartimentation des méthodes et object à générer)
-     * retourne un log de fin d'initialisation
+     * Initialisation de la grille par les helper (compartimentation des méthodes et object à générer)
+     * Affiche un log de fin d'initialisation
      */
     @FXML
     public void initialize() {

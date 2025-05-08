@@ -1,6 +1,6 @@
-package eseo.cpoo.jfx.echecpointexe.object.Pieces;
+package eseo.cpoo.jfx.echecpointexe.model.pieces;
 
-import eseo.cpoo.jfx.echecpointexe.object.APiece;
+import eseo.cpoo.jfx.echecpointexe.model.APiece;
 import javafx.scene.paint.Color;
 /**
  * Représente un fou dans le jeu d'échecs.

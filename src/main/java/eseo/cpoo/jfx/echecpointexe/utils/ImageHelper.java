@@ -1,4 +1,4 @@
-package eseo.cpoo.jfx.echecpointexe.util;
+package eseo.cpoo.jfx.echecpointexe.utils;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;

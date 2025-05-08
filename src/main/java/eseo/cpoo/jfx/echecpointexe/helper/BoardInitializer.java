@@ -1,7 +1,7 @@
 package eseo.cpoo.jfx.echecpointexe.helper;
 
-import eseo.cpoo.jfx.echecpointexe.object.APiece;
 import eseo.cpoo.jfx.echecpointexe.factory.PieceFactory;
+import eseo.cpoo.jfx.echecpointexe.model.APiece;
 import javafx.geometry.Point2D;
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;

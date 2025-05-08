@@ -1,8 +1,8 @@
 package eseo.cpoo.jfx.echecpointexe.factory;
 
+import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import eseo.cpoo.jfx.echecpointexe.model.pieces.*;
 import javafx.scene.paint.Color;
-import eseo.cpoo.jfx.echecpointexe.object.APiece;
-import eseo.cpoo.jfx.echecpointexe.object.Pieces.*;
 
 /**
  * Fabrique de pièces d'échecs.
