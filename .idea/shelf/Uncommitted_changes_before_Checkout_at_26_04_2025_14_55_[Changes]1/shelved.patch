@@ -1,0 +1,39 @@
+Index: src/test/java/eseo/cpoo/jfx/echecpointexe/object/APieceTest.java
+===================================================================
+diff --git a/src/test/java/eseo/cpoo/jfx/echecpointexe/object/APieceTest.java b/src/test/object/APieceTest.java
+rename from src/test/java/eseo/cpoo/jfx/echecpointexe/object/APieceTest.java
+rename to src/test/object/APieceTest.java
+--- a/src/test/java/eseo/cpoo/jfx/echecpointexe/object/APieceTest.java	(revision bb17720f2ede75ecf0aa91c7215a9d15939a158f)
++++ b/src/test/object/APieceTest.java	(date 1745672131754)
+@@ -1,4 +1,4 @@
+-package eseo.cpoo.jfx.echecpointexe.object;
++package object;
+ 
+ import eseo.cpoo.jfx.echecpointexe.object.Pieces.Rook;
+ import javafx.geometry.Point2D;
+Index: src/test/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializerTest.java
+===================================================================
+diff --git a/src/test/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializerTest.java b/src/test/helper/BoardInitializerTest.java
+rename from src/test/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializerTest.java
+rename to src/test/helper/BoardInitializerTest.java
+--- a/src/test/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializerTest.java	(revision bb17720f2ede75ecf0aa91c7215a9d15939a158f)
++++ b/src/test/helper/BoardInitializerTest.java	(date 1745672131746)
+@@ -1,4 +1,4 @@
+-package eseo.cpoo.jfx.echecpointexe.helper;
++package helper;
+ 
+ import eseo.cpoo.jfx.echecpointexe.factory.PieceFactory;
+ import eseo.cpoo.jfx.echecpointexe.helper.BoardInitializer;
+Index: src/test/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetectorTest.java
+===================================================================
+diff --git a/src/test/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetectorTest.java b/src/test/BoardAction/KingDetectorTest.java
+rename from src/test/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetectorTest.java
+rename to src/test/BoardAction/KingDetectorTest.java
+--- a/src/test/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetectorTest.java	(revision bb17720f2ede75ecf0aa91c7215a9d15939a158f)
++++ b/src/test/BoardAction/KingDetectorTest.java	(date 1745672131726)
+@@ -1,4 +1,4 @@
+-package eseo.cpoo.jfx.echecpointexe.BoardAction;
++package BoardAction;
+ 
+ import eseo.cpoo.jfx.echecpointexe.object.Pieces.*;
+ import eseo.cpoo.jfx.echecpointexe.object.APiece;

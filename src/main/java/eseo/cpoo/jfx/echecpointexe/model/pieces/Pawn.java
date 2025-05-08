@@ -1,6 +1,6 @@
-package eseo.cpoo.jfx.echecpointexe.model.pieces;
+package eseo.cpoo.jfx.echecpointexe.object.Pieces;
 
-import eseo.cpoo.jfx.echecpointexe.model.Piece;
+import eseo.cpoo.jfx.echecpointexe.object.APiece;
 import javafx.scene.paint.Color;
 
 /**
@@ -12,12 +12,11 @@ import javafx.scene.paint.Color;
  * nécessaire pour permettre l'avancée de deux cases.
  *
  * @author Baptiste JOYEZ
- * @date Dernière modification : 07/04/2025
+ * @date Dernière modification : 10/04/2025
  */
+public class Pawn extends APiece {
 
-public class Pawn extends Piece {
-
-    private boolean isFirstMove = true;
+    private boolean firstMove = true;
 
     public Pawn(Color color) {
         super("pawn");
@@ -25,17 +24,39 @@ public class Pawn extends Piece {
         this.setRenderUrl();
     }
 
+    /**
+     * Indique si le pion est encore dans son premier coup.
+     *
+     * @return true si le pion n’a pas encore bougé, false sinon
+     */
     public boolean isFirstMove() {
-        return isFirstMove;
+        return firstMove;
     }
 
+    /**
+     * Définit si le pion est encore dans son premier coup.
+     *
+     * @param firstMove true si le pion est au premier coup, false sinon
+     */
     public void setFirstMove(boolean firstMove) {
-        this.isFirstMove = firstMove;
+        this.firstMove = firstMove;
     }
 
-
+    /**
+     * Met à jour le statut de premier déplacement du pion.
+     */
     @Override
-    public void calculateDestinations(Piece[][] board) {
+    public void markAsMoved() {
+        firstMove = false;
+    }
+
+    /**
+     * Calcule les déplacements possibles du pion, y compris les captures en diagonale.
+     *
+     * @param board Le plateau de jeu actuel
+     */
+    @Override
+    public void calculateDestinations(APiece[][] board) {
         int x = getX();
         int y = getY();
         int dir = getColor().equals(Color.WHITE) ? -1 : 1;
@@ -45,7 +66,7 @@ public class Pawn extends Piece {
             addDestination(x, y + dir);
 
             // Deux cases au premier tour
-            if (isFirstMove && isFree(x, y + 2 * dir, board)) {
+            if (firstMove && isFree(x, y + 2 * dir, board)) {
                 addDestination(x, y + 2 * dir);
             }
         }

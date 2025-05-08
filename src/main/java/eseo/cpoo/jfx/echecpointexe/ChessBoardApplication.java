@@ -24,7 +24,13 @@ public class ChessBoardApplication extends Application {
         stage.show();
     }
 
+    /**
+     * Point d'entrée principal de l'application JavaFX.
+     *
+     * @param args les arguments de la ligne de commande (non utilisés ici)
+     */
     public static void main(String[] args) {
         launch(args);
     }
+
 }
