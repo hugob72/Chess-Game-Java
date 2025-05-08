@@ -1,0 +1,213 @@
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Bishop.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe.object.Pieces;\r\n\r\nimport eseo.cpoo.jfx.echecpointexe.object.Piece;\r\nimport javafx.scene.paint.Color;\r\n/**\r\n * Représente un fou dans le jeu d'échecs.\r\n * Le fou se déplace uniquement en diagonale, sur des cases de même couleur.\r\n *\r\n * Il ne peut pas sauter par-dessus d'autres pièces.\r\n * Les déplacements sont calculés dynamiquement via la logique Movable.\r\n *\r\n * @author Baptiste JOYEZ\r\n * @date Dernière modification : 07/04/2025\r\n */\r\n\r\npublic class Bishop extends Piece {\r\n\r\n    public Bishop(Color color) {\r\n        super(\"bishop\");\r\n        this.setColor(color);\r\n        this.setRenderUrl();\r\n    }\r\n\r\n    @Override\r\n    public void calculateDestinations(Piece[][] board) {\r\n        addLineMoves(board, 1, 1);   // ↘\r\n        addLineMoves(board, -1, 1);  // ↙\r\n        addLineMoves(board, 1, -1);  // ↗\r\n        addLineMoves(board, -1, -1); // ↖\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Bishop.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Bishop.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Bishop.java	(revision bc04ae69e15c3a7d04a66154ce55a1cb585f0605)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Bishop.java	(date 1746698913849)
+@@ -1,6 +1,6 @@
+ package eseo.cpoo.jfx.echecpointexe.object.Pieces;
+ 
+-import eseo.cpoo.jfx.echecpointexe.object.Piece;
++import eseo.cpoo.jfx.echecpointexe.model.Piece;
+ import javafx.scene.paint.Color;
+ /**
+  * Représente un fou dans le jeu d'échecs.
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Knight.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe.object.Pieces;\r\n\r\nimport eseo.cpoo.jfx.echecpointexe.object.Piece;\r\nimport javafx.scene.paint.Color;\r\n\r\n/**\r\n * Représente un cavalier dans le jeu d'échecs.\r\n * Le cavalier se déplace en \"L\" : deux cases dans une direction et une perpendiculaire.\r\n *\r\n * Il est la seule pièce capable de \"sauter\" au-dessus d'autres pièces.\r\n *\r\n * Les mouvements sont gérés via la classe Movable.\r\n *\r\n * @author Baptiste JOYEZ\r\n * @date Dernière modification : 07/04/2025\r\n */\r\n\r\npublic class Knight extends Piece {\r\n\r\n    public Knight(Color color) {\r\n        super(\"knight\");\r\n        this.setColor(color);\r\n        this.setRenderUrl();\r\n    }\r\n\r\n    @Override\r\n    public void calculateDestinations(Piece[][] board) {\r\n        int x = getX();\r\n        int y = getY();\r\n\r\n        int[][] moves = {\r\n                {2, 1}, {1, 2}, {-1, 2}, {-2, 1},\r\n                {-2, -1}, {-1, -2}, {1, -2}, {2, -1}\r\n        };\r\n\r\n        for (int[] move : moves) {\r\n            int nx = x + move[0];\r\n            int ny = y + move[1];\r\n            if (isFree(nx, ny, board) || canCapture(nx, ny, board)) {\r\n                addDestination(nx, ny);\r\n            }\r\n        }\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Knight.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Knight.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Knight.java	(revision bc04ae69e15c3a7d04a66154ce55a1cb585f0605)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Knight.java	(date 1746698913860)
+@@ -1,6 +1,6 @@
+ package eseo.cpoo.jfx.echecpointexe.object.Pieces;
+ 
+-import eseo.cpoo.jfx.echecpointexe.object.Piece;
++import eseo.cpoo.jfx.echecpointexe.model.Piece;
+ import javafx.scene.paint.Color;
+ 
+ /**
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/King.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe.object.Pieces;\r\n\r\nimport eseo.cpoo.jfx.echecpointexe.object.Piece;\r\nimport javafx.scene.paint.Color;\r\n\r\n/**\r\n * @brief Représente le roi dans le jeu d'échecs.\r\n * Se déplace d'une case dans toutes les directions.\r\n */\r\npublic class King extends Piece {\r\n\r\n    public King(Color color) {\r\n        super(\"king\");\r\n        this.setColor(color);\r\n        this.setRenderUrl();\r\n    }\r\n    @Override\r\n    public void calculateDestinations(Piece[][] board) {\r\n        int x = getX();\r\n        int y = getY();\r\n\r\n        for (int dx = -1; dx <= 1; dx++) {\r\n            for (int dy = -1; dy <= 1; dy++) {\r\n                if (dx == 0 && dy == 0) continue;\r\n                int nx = x + dx;\r\n                int ny = y + dy;\r\n                if (isFree(nx, ny, board) || canCapture(nx, ny, board)) {\r\n                    addDestination(nx, ny);\r\n                }\r\n            }\r\n        }\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/King.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/King.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/King.java	(revision bc04ae69e15c3a7d04a66154ce55a1cb585f0605)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/King.java	(date 1746698913870)
+@@ -1,6 +1,6 @@
+ package eseo.cpoo.jfx.echecpointexe.object.Pieces;
+ 
+-import eseo.cpoo.jfx.echecpointexe.object.Piece;
++import eseo.cpoo.jfx.echecpointexe.model.Piece;
+ import javafx.scene.paint.Color;
+ 
+ /**
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Queen.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe.object.Pieces;\r\n\r\nimport eseo.cpoo.jfx.echecpointexe.object.Piece;\r\nimport javafx.scene.paint.Color;\r\n\r\n/**\r\n * Représente la reine dans le jeu d'échecs.\r\n * Elle combine les mouvements de la tour et du fou :\r\n * déplacements en ligne droite et en diagonale.\r\n *\r\n * C’est la pièce la plus polyvalente sur l’échiquier.\r\n * La logique de déplacement est gérée par Movable.\r\n *\r\n * @author Baptiste JOYEZ\r\n * @date Dernière modification : 07/04/2025\r\n */\r\n\r\npublic class Queen extends Piece {\r\n\r\n    public Queen(Color color) {\r\n        super(\"queen\");\r\n        this.setColor(color);\r\n        this.setRenderUrl();\r\n    }\r\n\r\n    @Override\r\n    public void calculateDestinations(Piece[][] board) {\r\n        // Tour\r\n        addLineMoves(board, 1, 0);\r\n        addLineMoves(board, -1, 0);\r\n        addLineMoves(board, 0, 1);\r\n        addLineMoves(board, 0, -1);\r\n        // Fou\r\n        addLineMoves(board, 1, 1);\r\n        addLineMoves(board, -1, 1);\r\n        addLineMoves(board, 1, -1);\r\n        addLineMoves(board, -1, -1);\r\n    }\r\n\r\n\r\n\r\n\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Queen.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Queen.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Queen.java	(revision bc04ae69e15c3a7d04a66154ce55a1cb585f0605)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Queen.java	(date 1746698913879)
+@@ -1,6 +1,6 @@
+ package eseo.cpoo.jfx.echecpointexe.object.Pieces;
+ 
+-import eseo.cpoo.jfx.echecpointexe.object.Piece;
++import eseo.cpoo.jfx.echecpointexe.model.Piece;
+ import javafx.scene.paint.Color;
+ 
+ /**
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Pawn.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe.object.Pieces;\r\n\r\nimport eseo.cpoo.jfx.echecpointexe.object.Piece;\r\nimport javafx.scene.paint.Color;\r\n\r\n/**\r\n * Représente un pion dans le jeu d'échecs.\r\n * Le pion avance tout droit (une ou deux cases au premier coup),\r\n * et capture en diagonale.\r\n *\r\n * Gère également le statut de premier mouvement,\r\n * nécessaire pour permettre l'avancée de deux cases.\r\n *\r\n * @author Baptiste JOYEZ\r\n * @date Dernière modification : 07/04/2025\r\n */\r\n\r\npublic class Pawn extends Piece {\r\n\r\n    private boolean isFirstMove = true;\r\n\r\n    public Pawn(Color color) {\r\n        super(\"pawn\");\r\n        this.setColor(color);\r\n        this.setRenderUrl();\r\n    }\r\n\r\n    public boolean isFirstMove() {\r\n        return isFirstMove;\r\n    }\r\n\r\n    public void setFirstMove(boolean firstMove) {\r\n        this.isFirstMove = firstMove;\r\n    }\r\n\r\n\r\n    @Override\r\n    public void calculateDestinations(Piece[][] board) {\r\n        int x = getX();\r\n        int y = getY();\r\n        int dir = getColor().equals(Color.WHITE) ? -1 : 1;\r\n\r\n        // Avancer d'une case\r\n        if (isFree(x, y + dir, board)) {\r\n            addDestination(x, y + dir);\r\n\r\n            // Deux cases au premier tour\r\n            if (isFirstMove && isFree(x, y + 2 * dir, board)) {\r\n                addDestination(x, y + 2 * dir);\r\n            }\r\n        }\r\n\r\n        // Capture diagonale gauche\r\n        if (canCapture(x - 1, y + dir, board)) {\r\n            addDestination(x - 1, y + dir);\r\n        }\r\n\r\n        // Capture diagonale droite\r\n        if (canCapture(x + 1, y + dir, board)) {\r\n            addDestination(x + 1, y + dir);\r\n        }\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Pawn.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Pawn.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Pawn.java	(revision bc04ae69e15c3a7d04a66154ce55a1cb585f0605)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Pawn.java	(date 1746698913891)
+@@ -1,6 +1,6 @@
+ package eseo.cpoo.jfx.echecpointexe.object.Pieces;
+ 
+-import eseo.cpoo.jfx.echecpointexe.object.Piece;
++import eseo.cpoo.jfx.echecpointexe.model.Piece;
+ import javafx.scene.paint.Color;
+ 
+ /**
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Rook.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe.object.Pieces;\r\n\r\nimport eseo.cpoo.jfx.echecpointexe.object.Piece;\r\nimport javafx.scene.paint.Color;\r\n\r\n/**\r\n * Représente une tour dans le jeu d'échecs.\r\n * La tour peut se déplacer en ligne droite horizontalement ou verticalement,\r\n * tant que le chemin est libre.\r\n *\r\n * Les mouvements sont calculés dynamiquement via la classe Movable.\r\n *\r\n * @author Baptiste JOYEZ\r\n * @date Dernière modification : 07/04/2025\r\n */\r\n\r\npublic class Rook extends Piece {\r\n\r\n    public Rook(Color color) {\r\n        super(\"rook\");\r\n        this.setColor(color);\r\n        this.setRenderUrl();\r\n    }\r\n    @Override\r\n    public void calculateDestinations(Piece[][] board) {\r\n        addLineMoves(board, 1, 0);   // →\r\n        addLineMoves(board, -1, 0);  // ←\r\n        addLineMoves(board, 0, 1);   // ↓\r\n        addLineMoves(board, 0, -1);  // ↑\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Rook.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Rook.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Rook.java	(revision bc04ae69e15c3a7d04a66154ce55a1cb585f0605)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/object/Pieces/Rook.java	(date 1746698913905)
+@@ -1,6 +1,6 @@
+ package eseo.cpoo.jfx.echecpointexe.object.Pieces;
+ 
+-import eseo.cpoo.jfx.echecpointexe.object.Piece;
++import eseo.cpoo.jfx.echecpointexe.model.Piece;
+ import javafx.scene.paint.Color;
+ 
+ /**
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"ExternalStorageConfigurationManager\" enabled=\"true\" />\r\n  <component name=\"ProjectRootManager\" version=\"2\" languageLevel=\"JDK_23\" project-jdk-name=\"zulu-17\" project-jdk-type=\"JavaSDK\">\r\n    <output url=\"file://$PROJECT_DIR$/out\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+--- a/.idea/misc.xml	(revision bc04ae69e15c3a7d04a66154ce55a1cb585f0605)
++++ b/.idea/misc.xml	(date 1746698964775)
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
+   <component name="ExternalStorageConfigurationManager" enabled="true" />
+-  <component name="ProjectRootManager" version="2" languageLevel="JDK_23" project-jdk-name="zulu-17" project-jdk-type="JavaSDK">
++  <component name="ProjectRootManager" version="2" languageLevel="JDK_17" default="true" project-jdk-name="zulu-17" project-jdk-type="JavaSDK">
+     <output url="file://$PROJECT_DIR$/out" />
+   </component>
+ </project>
+\ No newline at end of file
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe;\r\n\r\nimport javafx.fxml.FXML;\r\nimport javafx.geometry.Point2D;\r\nimport javafx.scene.Node;\r\nimport javafx.scene.control.Button;\r\nimport javafx.scene.control.Label;\r\nimport javafx.scene.control.TextArea;\r\nimport javafx.scene.image.Image;\r\nimport javafx.scene.image.ImageView;\r\nimport javafx.scene.layout.GridPane;\r\nimport javafx.scene.paint.Color;\r\n\r\nimport eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;\r\nimport eseo.cpoo.jfx.echecpointexe.object.Piece;\r\nimport eseo.cpoo.jfx.echecpointexe.object.Pieces.*;\r\n\r\npublic class ChessBoardController {\r\n\r\n    @FXML private GridPane chessGrid;\r\n    @FXML private TextArea logBox;\r\n    @FXML private Label statusLabel;\r\n\r\n    private final Piece[][] board = new Piece[8][8];\r\n    private final TurnManager turnManager = new TurnManager();\r\n\r\n    private Piece selectedPiece;\r\n    private Button selectedButton;\r\n\r\n    @FXML\r\n    public void initialize() {\r\n        generateChessGrid();\r\n        placeAllPieces();\r\n        addClickHandlers();\r\n        updateStatus();\r\n        log(\"0 Initialisation terminée\");\r\n    }\r\n\r\n    private void updateStatus() {\r\n        String colorName = turnManager.getCurrentPlayer().equals(Color.WHITE) ? \"Blanc\" : \"Noir\";\r\n        statusLabel.setText(\"<=> Tour du joueur : \" + colorName);\r\n    }\r\n\r\n    private void generateChessGrid() {\r\n        for (int row = 0; row < 8; row++) {\r\n            for (int col = 0; col < 8; col++) {\r\n                Button square = new Button();\r\n                square.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);\r\n                square.getStyleClass().add((row + col) % 2 == 0 ? \"yellow\" : \"orange\");\r\n                chessGrid.add(square, col, row);\r\n            }\r\n        }\r\n    }\r\n\r\n    private void placeAllPieces() {\r\n        try {\r\n            placeBackRow(0, true);\r\n            placePawns(1, true);\r\n            placeBackRow(7, false);\r\n            placePawns(6, false);\r\n        } catch (Exception e) {\r\n            throw new RuntimeException(\"Erreur lors de l'initialisation de l'échiquier\", e);\r\n        }\r\n    }\r\n\r\n    private void placeBackRow(int row, boolean isBlack) {\r\n        Color color = isBlack ? Color.BLACK : Color.WHITE;\r\n        Piece[] pieces = {\r\n                new Rook(color), new Knight(color), new Bishop(color), new Queen(color),\r\n                new King(color), new Bishop(color), new Knight(color), new Rook(color)\r\n        };\r\n\r\n        for (int col = 0; col < 8; col++) {\r\n            Piece piece = pieces[col];\r\n            piece.setPosition(new Point2D(col, row));\r\n            board[row][col] = piece;\r\n            setPieceOnSquare(piece, getButtonAt(col, row));\r\n        }\r\n    }\r\n\r\n    private void placePawns(int row, boolean isBlack) {\r\n        Color color = isBlack ? Color.BLACK : Color.WHITE;\r\n        for (int col = 0; col < 8; col++) {\r\n            Pawn pawn = new Pawn(color);\r\n            pawn.setPosition(new Point2D(col, row));\r\n            board[row][col] = pawn;\r\n            setPieceOnSquare(pawn, getButtonAt(col, row));\r\n        }\r\n    }\r\n\r\n    private Button getButtonAt(int col, int row) {\r\n        for (Node node : chessGrid.getChildren()) {\r\n            Integer c = GridPane.getColumnIndex(node);\r\n            Integer r = GridPane.getRowIndex(node);\r\n            if ((c == null ? 0 : c) == col && (r == null ? 0 : r) == row && node instanceof Button btn) {\r\n                return btn;\r\n            }\r\n        }\r\n        return null;\r\n    }\r\n\r\n    private void setPieceOnSquare(Piece piece, Button button) {\r\n        if (button != null && piece.getRenderUrl() != null) {\r\n            try (var stream = getClass().getResourceAsStream(piece.getRenderUrl())) {\r\n                if (stream == null) {\r\n                    log(\"! Image introuvable : \" + piece.getRenderUrl());\r\n                    return;\r\n                }\r\n                Image image = new Image(stream);\r\n                ImageView imageView = new ImageView(image);\r\n                imageView.setFitWidth(30);\r\n                imageView.setFitHeight(30);\r\n                button.setGraphic(imageView);\r\n            } catch (Exception e) {\r\n                log(\"X Erreur image : \" + e.getMessage());\r\n            }\r\n        }\r\n    }\r\n\r\n    private void clearSquare(Button button) {\r\n        if (button != null) {\r\n            button.setGraphic(null);\r\n        }\r\n    }\r\n\r\n    private void addClickHandlers() {\r\n        for (Node node : chessGrid.getChildren()) {\r\n            if (node instanceof Button button) {\r\n                button.setOnAction(e -> {\r\n                    int col = GridPane.getColumnIndex(button) != null ? GridPane.getColumnIndex(button) : 0;\r\n                    int row = GridPane.getRowIndex(button) != null ? GridPane.getRowIndex(button) : 0;\r\n                    handleClick(col, row, button);\r\n                });\r\n            }\r\n        }\r\n    }\r\n\r\n    private void handleClick(int col, int row, Button button) {\r\n        Piece clickedPiece = board[row][col];\r\n\r\n        if (selectedPiece == null) {\r\n            if (clickedPiece != null && clickedPiece.getColor().equals(turnManager.getCurrentPlayer())) {\r\n                selectedPiece = clickedPiece;\r\n                selectedButton = button;\r\n                selectedPiece.findValidDestinations(board);\r\n                selectedPiece.getValidDestinations().forEach(p ->\r\n                        log(\"✔\uFE0F \" + selectedPiece.getType() + \" peut aller en : \" + (int)p.getX() + \", \" + (int)p.getY()));\r\n            } else {\r\n                log(\"! Ce n'est pas à cette couleur de jouer !\");\r\n            }\r\n            return;\r\n        }\r\n\r\n        // Si une pièce est déjà sélectionnée\r\n        selectedPiece.findValidDestinations(board);\r\n        boolean isValidMove = selectedPiece.getValidDestinations().stream()\r\n                .anyMatch(p -> (int)p.getX() == col && (int)p.getY() == row);\r\n\r\n        if (isValidMove) {\r\n            Point2D oldPos = selectedPiece.getPosition();\r\n            int startX = (int) oldPos.getX();\r\n            int startY = (int) oldPos.getY();\r\n\r\n            clearSquare(selectedButton);\r\n            Piece target = board[row][col];\r\n\r\n            if (target != null && !target.getColor().equals(selectedPiece.getColor())) {\r\n                Piece.tryCapture(board, startX, startY, col, row);\r\n                log(\"Capture !\");\r\n            } else {\r\n                board[startY][startX] = null;\r\n                selectedPiece.setPosition(new Point2D(col, row));\r\n                board[row][col] = selectedPiece;\r\n                log(\"=> Déplacement effectué.\");\r\n            }\r\n\r\n            setPieceOnSquare(selectedPiece, button);\r\n            if (selectedPiece instanceof Pawn pawn) {\r\n                pawn.setFirstMove(false);\r\n            }\r\n\r\n            turnManager.nextTurn();\r\n            updateStatus();\r\n        } else {\r\n            log(\"! Mouvement non autorisé !\");\r\n        }\r\n\r\n        selectedPiece = null;\r\n        selectedButton = null;\r\n    }\r\n\r\n    private void log(String message) {\r\n        if (logBox != null) {\r\n            logBox.appendText(message + \"\\n\");\r\n        } else {\r\n            System.out.println(\"LOG: \" + message); // fallback console\r\n        }\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java	(revision bc04ae69e15c3a7d04a66154ce55a1cb585f0605)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java	(date 1746698913919)
+@@ -11,18 +11,18 @@
+ import javafx.scene.layout.GridPane;
+ import javafx.scene.paint.Color;
+ 
+-import eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;
+-import eseo.cpoo.jfx.echecpointexe.object.Piece;
+-import eseo.cpoo.jfx.echecpointexe.object.Pieces.*;
++//import eseo.cpoo.jfx.echecpointexe.boardaction.TurnManager;
++import eseo.cpoo.jfx.echecpointexe.model.Piece;
++import eseo.cpoo.jfx.echecpointexe.model.pieces.*;
+ 
+-public class ChessBoardController {
++class ChessBoardController {
+ 
+     @FXML private GridPane chessGrid;
+     @FXML private TextArea logBox;
+     @FXML private Label statusLabel;
+ 
+     private final Piece[][] board = new Piece[8][8];
+-    private final TurnManager turnManager = new TurnManager();
++//    private final TurnManager turnManager = new TurnManager();
+ 
+     private Piece selectedPiece;
+     private Button selectedButton;
+@@ -37,8 +37,8 @@
+     }
+ 
+     private void updateStatus() {
+-        String colorName = turnManager.getCurrentPlayer().equals(Color.WHITE) ? "Blanc" : "Noir";
+-        statusLabel.setText("<=> Tour du joueur : " + colorName);
++//        String colorName = turnManager.getCurrentPlayer().equals(Color.WHITE) ? "Blanc" : "Noir";
++//        statusLabel.setText("<=> Tour du joueur : " + colorName);
+     }
+ 
+     private void generateChessGrid() {
+@@ -138,18 +138,18 @@
+     private void handleClick(int col, int row, Button button) {
+         Piece clickedPiece = board[row][col];
+ 
+-        if (selectedPiece == null) {
+-            if (clickedPiece != null && clickedPiece.getColor().equals(turnManager.getCurrentPlayer())) {
+-                selectedPiece = clickedPiece;
+-                selectedButton = button;
+-                selectedPiece.findValidDestinations(board);
+-                selectedPiece.getValidDestinations().forEach(p ->
+-                        log("✔️ " + selectedPiece.getType() + " peut aller en : " + (int)p.getX() + ", " + (int)p.getY()));
+-            } else {
+-                log("! Ce n'est pas à cette couleur de jouer !");
+-            }
+-            return;
+-        }
++//        if (selectedPiece == null) {
++//            if (clickedPiece != null && clickedPiece.getColor().equals(turnManager.getCurrentPlayer())) {
++//                selectedPiece = clickedPiece;
++//                selectedButton = button;
++//                selectedPiece.findValidDestinations(board);
++//                selectedPiece.getValidDestinations().forEach(p ->
++//                        log("✔️ " + selectedPiece.getType() + " peut aller en : " + (int)p.getX() + ", " + (int)p.getY()));
++//            } else {
++//                log("! Ce n'est pas à cette couleur de jouer !");
++//            }
++//            return;
++//        }
+ 
+         // Si une pièce est déjà sélectionnée
+         selectedPiece.findValidDestinations(board);
+@@ -179,7 +179,7 @@
+                 pawn.setFirstMove(false);
+             }
+ 
+-            turnManager.nextTurn();
++//            turnManager.nextTurn();
+             updateStatus();
+         } else {
+             log("! Mouvement non autorisé !");
