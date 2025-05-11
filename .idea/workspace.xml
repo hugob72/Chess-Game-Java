@@ -4,32 +4,44 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4ac4a5c9-deb8-429f-9b7e-dca504f59bcf" name="Changes" comment="FEAT : creation des pions(sans render)">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_08_05_2025_12_10__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_08_05_2025_12_10__Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_14_52__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_14_52__Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_14_55__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_14_55__Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_14_55__Changes_1.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_14_55__Changes_1.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_15_01__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_15_01__Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Merge_at_08_05_2025_12_08__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Merge_at_08_05_2025_12_08__Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Merge_at_08_05_2025_12_11__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Merge_at_08_05_2025_12_11__Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Merge_at_08_05_2025_12_14__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Merge_at_08_05_2025_12_14__Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Merge_at_08_05_2025_12_14__Changes_1.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Merge_at_08_05_2025_12_14__Changes_1.xml" afterDir="false" />
+    <list default="true" id="4ac4a5c9-deb8-429f-9b7e-dca504f59bcf" name="Changes" comment="Afficher les zones jouables">
+      <change afterPath="$PROJECT_DIR$/UML/Article.puml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UML/Diagramme_Classe_2.puml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/InventoryApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/InventoryController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ShopApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ShopController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/FilterType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/InventoryManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/Article.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/Avatar.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/PieceDesign.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/Template.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/css/shop.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/icon/exit.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/icon/rules.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/icon/shop.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/icon/trophy.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/inventory-view.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/shop-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_14_52_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_14_52__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_14_55_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_14_55__Changes_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_15_01_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_26_04_2025_15_01__Changes_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetector.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessboardController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/boardaction/TurnManager.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/factory/PieceFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/factory/PieceFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/APiece.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/APiece.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Bishop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Bishop.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/King.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/King.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Knight.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Knight.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Pawn.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Pawn.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Queen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Queen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Rook.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Rook.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/util/ImageHelper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/utils/ImageHelper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/PlayersApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/PlayersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/player/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/player/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/utils/ImageHelper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/utils/ImageHelper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/player-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/player-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,6 +73,18 @@
       </state>
     </system>
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="FxmlFile" />
+        <option value="CSS File" />
+        <option value="UML Sequence" />
+        <option value="Enum" />
+        <option value="JavaFXApplication" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
@@ -83,12 +107,20 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_ADD_EXTERNAL_FILES": "true",
+    "Application.ChessBoardApplication.executor": "Run",
     "Application.ChessboardApplication.executor": "Run",
+    "DefaultPlantUmlFileTemplate": "UML Sequence",
+    "Gradle.Build EchecPointExe.executor": "Run",
     "Gradle.EchecPointExe [:ChessBoardApplication.main()].executor": "Run",
     "Gradle.EchecPointExe [:PlayerFormApplication.main()].executor": "Run",
     "Gradle.EchecPointExe [:PlayersApplication.main()].executor": "Run",
+    "Gradle.EchecPointExe [:ShopApplication.main()].executor": "Run",
+    "Notification.DisplayName-DoNotAsk-WindowsDefender": "Microsoft Defender configuration",
+    "Notification.DoNotAsk-WindowsDefender": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "finalisation",
+    "last_opened_file_path": "C:/Users/hblan/Documents/ESEO/Java/EchecPointExe/src/main/resources/eseo/cpoo/jfx/echecpointexe",
+    "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -97,10 +129,64 @@
     "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle",
+    "settings.editor.selected.configurable": "preferences.JavaFX",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\hblan\Documents\ESEO\Java\EchecPointExe\src\main\resources\eseo\cpoo\jfx\echecpointexe" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\hblan\Documents\ESEO\Java\EchecPointExe\src\main\resources\eseo\cpoo\jfx\echecpointexe" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Application.MainApplication">
+    <configuration name="ChessBoardApplication" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="eseo.cpoo.jfx.echecpointexe.ChessBoardApplication" />
+      <module name="EchecPointExe.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MainApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="eseo.cpoo.jfx.echecpointexe.MainApplication" />
+      <module name="EchecPointExe.main" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="eseo.cpoo.jfx.echecpointexe.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ShopApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="eseo.cpoo.jfx.echecpointexe.ShopApplication" />
+      <module name="EchecPointExe.main" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="eseo.cpoo.jfx.echecpointexe.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.ChessBoardApplication" />
+      <item itemvalue="Application.MainApplication" />
+      <item itemvalue="Application.ShopApplication" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.MainApplication" />
+        <item itemvalue="Application.ShopApplication" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -120,7 +206,30 @@
       <workItem from="1745616791590" duration="202000" />
       <workItem from="1745617005363" duration="278000" />
       <workItem from="1746698604896" duration="578000" />
+      <workItem from="1746739031824" duration="6946000" />
+      <workItem from="1746786156982" duration="818000" />
+      <workItem from="1746787000630" duration="6699000" />
+      <workItem from="1746870526864" duration="17314000" />
+      <workItem from="1746968897763" duration="3368000" />
+      <workItem from="1746996562159" duration="3110000" />
     </task>
+    <task id="LOCAL-00001" summary="Renommage des packages">
+      <option name="closed" value="true" />
+      <created>1746703502299</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1746703502299</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Afficher les zones jouables">
+      <option name="closed" value="true" />
+      <created>1746746007465</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1746746007465</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -129,6 +238,78 @@
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="FEAT : creation des pions(sans render)" />
-    <option name="LAST_COMMIT_MESSAGE" value="FEAT : creation des pions(sans render)" />
+    <MESSAGE value="Renommage des packages" />
+    <MESSAGE value="Afficher les zones jouables" />
+    <option name="LAST_COMMIT_MESSAGE" value="Afficher les zones jouables" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java</url>
+          <line>260</line>
+          <option name="timeStamp" value="22" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManager.java</url>
+          <line>98</line>
+          <option name="timeStamp" value="30" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManager.java</url>
+          <line>102</line>
+          <option name="timeStamp" value="31" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManager.java</url>
+          <line>105</line>
+          <option name="timeStamp" value="32" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java</url>
+          <line>175</line>
+          <option name="timeStamp" value="34" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java</url>
+          <line>185</line>
+          <option name="timeStamp" value="35" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java</url>
+          <line>176</line>
+          <option name="timeStamp" value="36" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java</url>
+          <line>179</line>
+          <option name="timeStamp" value="37" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java</url>
+          <line>180</line>
+          <option name="timeStamp" value="38" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java</url>
+          <line>181</line>
+          <option name="timeStamp" value="39" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java</url>
+          <line>182</line>
+          <option name="timeStamp" value="40" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java</url>
+          <line>183</line>
+          <option name="timeStamp" value="41" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

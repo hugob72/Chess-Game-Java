@@ -1,5 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe.utils;
 
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -30,4 +31,12 @@ public final class ImageHelper {
         imageView.setFitHeight(30);
         return imageView;
     }
+
+    public static void setImageToButton(Image image, Button button) {
+        ImageView imageView = new ImageView(image);
+        imageView.setFitHeight(30);
+        imageView.setFitWidth(30);
+        button.setGraphic(imageView);
+    }
+
 }

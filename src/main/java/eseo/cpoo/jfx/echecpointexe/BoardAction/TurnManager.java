@@ -1,5 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe.BoardAction;
 
+import eseo.cpoo.jfx.echecpointexe.model.player.Player;
 import javafx.scene.paint.Color;
 
 /**
@@ -8,12 +9,16 @@ import javafx.scene.paint.Color;
  */
 public class TurnManager {
 
-    private Color currentPlayer;
+    private static Player playerOne;
+    private static Player playerTwo;
+    private static Player currentPlayer;
+
+    private Color ACurrentPlayer;
     private boolean whiteInCheck;
     private boolean blackInCheck;
 
     public TurnManager() {
-        this.currentPlayer = Color.WHITE;
+        this.ACurrentPlayer = Color.WHITE;
         this.whiteInCheck = false;
         this.blackInCheck = false;
     }
@@ -22,7 +27,7 @@ public class TurnManager {
      * Passe au tour du joueur suivant.
      */
     public void nextTurn() {
-        currentPlayer = getNextPlayer();
+        ACurrentPlayer = getNextPlayer();
     }
 
     /**
@@ -31,7 +36,27 @@ public class TurnManager {
      * @return Color.WHITE ou Color.BLACK
      */
     public Color getCurrentPlayer() {
-        return currentPlayer;
+        return ACurrentPlayer;
+    }
+
+    public static Player getPlayerOne() {
+        return playerOne;
+    }
+
+    public static void setPlayerOne(Player playerOne) {
+        TurnManager.playerOne = playerOne;
+    }
+
+    public static Player getPlayerTwo() {
+        return playerTwo;
+    }
+
+    public static void setPlayerTwo(Player playerTwo) {
+        TurnManager.playerTwo = playerTwo;
+    }
+
+    public static void setCurrentPlayer(Player currentPlayer) {
+        TurnManager.currentPlayer = currentPlayer;
     }
 
     /**
@@ -40,7 +65,7 @@ public class TurnManager {
      * @return Color opposée à currentPlayer
      */
     public Color getNextPlayer() {
-        return currentPlayer.equals(Color.WHITE) ? Color.BLACK : Color.WHITE;
+        return ACurrentPlayer.equals(Color.WHITE) ? Color.BLACK : Color.WHITE;
     }
 
     /**
@@ -49,7 +74,7 @@ public class TurnManager {
      * @return true si le joueur est en échec
      */
     public boolean isCurrentPlayerInCheck() {
-        return isPlayerInCheck(currentPlayer);
+        return isPlayerInCheck(ACurrentPlayer);
     }
 
     /**
@@ -80,7 +105,7 @@ public class TurnManager {
      * Réinitialise le manager à son état initial.
      */
     public void reset() {
-        currentPlayer = Color.WHITE;
+        ACurrentPlayer = Color.WHITE;
         whiteInCheck = false;
         blackInCheck = false;
     }

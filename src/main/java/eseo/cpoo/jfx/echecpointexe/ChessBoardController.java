@@ -1,12 +1,18 @@
 package eseo.cpoo.jfx.echecpointexe;
 
 import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.GridPane;
@@ -20,6 +26,7 @@ import eseo.cpoo.jfx.echecpointexe.factory.PieceFactory;
 import eseo.cpoo.jfx.echecpointexe.helper.BoardInitializer;
 import eseo.cpoo.jfx.echecpointexe.helper.GridManager;
 import javafx.scene.shape.Circle;
+import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +45,14 @@ public class ChessBoardController {
     TextArea logBox;    // Zone d'affichage des logs
     @FXML
     Label statusLabel;  // Indicateur du joueur actif
+    @FXML
+    private Button shopButton;
+    @FXML
+    private Button inventoryButton;
+    @FXML
+    private Button rankButton;
+    @FXML
+    private Button exitButton;
 
     final APiece[][] board = new APiece[8][8];
     private final TurnManager turnManager = new TurnManager();
@@ -56,7 +71,41 @@ public class ChessBoardController {
         BoardInitializer.placeAllPieces(board, chessGrid, this::setAPieceOnSquare);
         addClickHandlers();
         updateStatus();
+
+        ImageHelper.setImageToButton(new Image(getClass().getResourceAsStream("/eseo/cpoo/jfx/echecpointexe/images/icon/shop.png")), shopButton);
+        ImageHelper.setImageToButton(new Image(getClass().getResourceAsStream("/eseo/cpoo/jfx/echecpointexe/images/icon/rules.png")), inventoryButton);
+        ImageHelper.setImageToButton(new Image(getClass().getResourceAsStream("/eseo/cpoo/jfx/echecpointexe/images/icon/trophy.png")), rankButton);
+        ImageHelper.setImageToButton(new Image(getClass().getResourceAsStream("/eseo/cpoo/jfx/echecpointexe/images/icon/exit.png")), exitButton);
+
         log("0 Initialisation terminée");
+    }
+
+    @FXML
+    void onShopButtonClicked(ActionEvent event) {
+        try {
+            //Navigation
+            Parent shopView = FXMLLoader.load(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/shop-view.fxml"));
+            Scene chessboardScene = new Scene(shopView);
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            stage.setScene(chessboardScene);
+            stage.setTitle("EchecpointExe - Boutique");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    void onInventoryButtonClicked(ActionEvent event) {
+        try {
+            //Navigation
+            Parent inventoryView = FXMLLoader.load(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/inventory-view.fxml"));
+            Scene chessboardScene = new Scene(inventoryView);
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            stage.setScene(chessboardScene);
+            stage.setTitle("EchecpointExe - Inventaire");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private void updateStatus() {
@@ -246,4 +295,5 @@ public class ChessBoardController {
             System.out.println("LOG: " + message);
         }
     }
+
 }
