@@ -133,7 +133,7 @@ public class ShopController {
             Scene chessboardScene = new Scene(inventoryView);
             Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(chessboardScene);
-            stage.setTitle("EchecpointExe - Inventaire");
+            stage.setTitle("EchecpointExe - Plateau");
         } catch (Exception e) {
             e.printStackTrace();
         }

@@ -22,6 +22,8 @@ public class InventoryManager {
 
     private Avatar selectedAvatar;
 
+    private Article preSelectedArticle;
+
     public InventoryManager() {
     }
 
@@ -44,7 +46,7 @@ public class InventoryManager {
             }
 
             articleButton.setOnAction(event -> {
-                // TODO : A compléter
+                preSelectedArticle = article;
                 inventory.showConfirmBox(article.getName());
             });
 
@@ -87,5 +89,13 @@ public class InventoryManager {
 
     public void setSelectedAvatar(Avatar selectedAvatar) {
         this.selectedAvatar = selectedAvatar;
+    }
+
+    public Article getPreSelectedArticle() {
+        return preSelectedArticle;
+    }
+
+    public void setPreSelectedArticle(Article preSelectedArticle) {
+        this.preSelectedArticle = preSelectedArticle;
     }
 }
