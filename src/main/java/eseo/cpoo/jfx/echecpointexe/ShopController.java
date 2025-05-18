@@ -63,6 +63,8 @@ public class ShopController {
     @FXML
     private Button backButton;
 
+    private TurnManager turnManager;
+
     private ShopManager shopManager;
 
     private FilterType filter;
@@ -128,11 +130,12 @@ public class ShopController {
     void onBackButtonClicked(ActionEvent event) {
         try {
             //Navigation
-            // TODO : A corriger, cela risque de réinitialiser le plateau
-            Parent inventoryView = FXMLLoader.load(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
-            Scene chessboardScene = new Scene(inventoryView);
+            FXMLLoader inventoryView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
+            Parent chessboard = inventoryView.load();
+            ChessBoardController controller = inventoryView.getController();
+            controller.getStartedGame(turnManager);
             Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            stage.setScene(chessboardScene);
+            stage.setScene(new Scene(chessboard));
             stage.setTitle("EchecpointExe - Plateau");
         } catch (Exception e) {
             e.printStackTrace();
@@ -147,6 +150,10 @@ public class ShopController {
     void updatePlayerTwoDatas() {
         namePlayerTwoText.setText(TurnManager.getPlayerTwo().getNickname());
         coinsPlayerTwoText.setText(TurnManager.getPlayerTwo().getCoins() + " pièces");
+    }
+
+    public void setTurnManager(TurnManager turnManager) {
+        this.turnManager = turnManager;
     }
 
     public void openAlert() {

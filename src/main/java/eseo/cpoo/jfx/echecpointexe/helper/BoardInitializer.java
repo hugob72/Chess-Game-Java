@@ -25,12 +25,25 @@ public final class BoardInitializer {
      * @param chessGrid the JavaFX GridPane used to display the board
      * @param setPieceGraphic method reference to apply piece graphics to UI buttons
      */
-    public static void placeAllPieces(APiece[][] board, GridPane chessGrid,
-                                      BiConsumer<APiece, Button> setPieceGraphic) {
+    public static void placeAllPiecesInitialisation(APiece[][] board, GridPane chessGrid,
+                                                    BiConsumer<APiece, Button> setPieceGraphic) {
         placeBackRow(board, 0, true, chessGrid, setPieceGraphic);
         placePawns(board, 1, true, chessGrid, setPieceGraphic);
         placeBackRow(board, 7, false, chessGrid, setPieceGraphic);
         placePawns(board, 6, false, chessGrid, setPieceGraphic);
+    }
+
+    public static void placeAllPieces(APiece[][] board, GridPane chessGrid,
+                                                    BiConsumer<APiece, Button> setPieceGraphic) {
+        for (int row = 0; row < board.length; row++) {
+            for (int col = 0; col < board[row].length; col++) {
+                APiece piece = board[row][col];
+                if (piece != null) {
+                    Button btn = GridManager.getButtonAt(chessGrid, col, row);
+                    setPieceGraphic.accept(board[row][col], btn);
+                }
+            }
+        }
     }
 
     /**

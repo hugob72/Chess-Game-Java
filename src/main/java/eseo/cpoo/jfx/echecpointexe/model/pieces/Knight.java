@@ -16,7 +16,8 @@ public class Knight extends APiece {
     public Knight(Color color) {
         super("knight");
         this.setColor(color);
-        this.setRenderUrl();
+        String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
+        this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_knight_" + colorName + ".png");
     }
 
     /**

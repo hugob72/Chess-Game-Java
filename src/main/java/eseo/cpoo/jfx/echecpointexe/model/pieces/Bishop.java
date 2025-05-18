@@ -18,7 +18,8 @@ public class Bishop extends APiece {
     public Bishop(Color color) {
         super("bishop");
         this.setColor(color);
-        this.setRenderUrl();
+        String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
+        this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_bishop_" + colorName + ".png");
     }
 
     @Override

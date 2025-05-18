@@ -21,7 +21,8 @@ public class Pawn extends APiece {
     public Pawn(Color color) {
         super("pawn");
         this.setColor(color);
-        this.setRenderUrl();
+        String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
+        this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_pawn_" + colorName + ".png");
     }
 
     /**

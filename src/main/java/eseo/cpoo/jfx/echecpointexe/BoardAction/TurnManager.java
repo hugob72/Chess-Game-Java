@@ -1,7 +1,13 @@
 package eseo.cpoo.jfx.echecpointexe.BoardAction;
 
+import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import eseo.cpoo.jfx.echecpointexe.model.article.PieceDesign;
+import eseo.cpoo.jfx.echecpointexe.model.article.Template;
 import eseo.cpoo.jfx.echecpointexe.model.player.Player;
 import javafx.scene.paint.Color;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Gère les tours de jeu entre les deux joueurs.
@@ -12,6 +18,11 @@ public class TurnManager {
     private static Player playerOne;
     private static Player playerTwo;
     private static Player currentPlayer;
+    private APiece[][] board = new APiece[8][8];
+    private List<APiece> aPieceList = new ArrayList<>();
+    private PieceDesign selectedPieceDesign;
+    private Template selectedTemplate;
+
 
     private Color ACurrentPlayer;
     private boolean whiteInCheck;
@@ -21,6 +32,9 @@ public class TurnManager {
         this.ACurrentPlayer = Color.WHITE;
         this.whiteInCheck = false;
         this.blackInCheck = false;
+        // A moi
+        selectedPieceDesign = new PieceDesign("Default", 700,"/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne");
+        selectedTemplate = new Template("Template1", 1200,"#fdffcf","orange");
     }
 
     /**
@@ -57,6 +71,38 @@ public class TurnManager {
 
     public static void setCurrentPlayer(Player currentPlayer) {
         TurnManager.currentPlayer = currentPlayer;
+    }
+
+    public APiece[][] getBoard() {
+        return board;
+    }
+
+    public void setBoard(APiece[][] board) {
+        this.board = board;
+    }
+
+    public List<APiece> getAPieceList() {
+        return aPieceList;
+    }
+
+    public void setAPieceList(List<APiece> aPieceList) {
+        this.aPieceList = aPieceList;
+    }
+
+    public PieceDesign getSelectedPieceDesign() {
+        return selectedPieceDesign;
+    }
+
+    public void setSelectedPieceDesign(PieceDesign selectedPieceDesign) {
+        this.selectedPieceDesign = selectedPieceDesign;
+    }
+
+    public Template getSelectedTemplate() {
+        return selectedTemplate;
+    }
+
+    public void setSelectedTemplate(Template selectedTemplate) {
+        this.selectedTemplate = selectedTemplate;
     }
 
     /**

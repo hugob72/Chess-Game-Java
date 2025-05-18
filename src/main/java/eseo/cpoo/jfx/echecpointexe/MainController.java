@@ -71,7 +71,7 @@ public class MainController {
     public void initialize() {
         // Liste de joueurs enregistrés sur le jeu
         List<Player> players = new ArrayList<>();
-        Player playerOne = new Player("Hugo", 1500, League.GOLD, 1500, new ArrayList<>());
+        Player playerOne = new Player("Hugo", 1500, League.GOLD, 3700, new ArrayList<>());
         Player playerTwo = new Player("Baptiste", 1750, League.DIAMOND, 410, new ArrayList<>());
         Player playerThree = new Player("Charles", 300, League.BRONZE, 140, new ArrayList<>());
 

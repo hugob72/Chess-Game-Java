@@ -16,7 +16,8 @@ public class King extends APiece {
     public King(Color color) {
         super("king");
         this.setColor(color);
-        this.setRenderUrl();
+        String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
+        this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_king_" + colorName + ".png");
     }
 
     /**

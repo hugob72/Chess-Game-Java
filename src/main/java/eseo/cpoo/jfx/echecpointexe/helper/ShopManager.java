@@ -29,7 +29,8 @@ public class ShopManager {
     private void buildArticles() {
         articles.add(new Avatar("Avatar1", 150,"/eseo/cpoo/jfx/echecpointexe/images/icon/trophy.png"));
         articles.add(new Avatar("Avatar2", 300,"/eseo/cpoo/jfx/echecpointexe/images/icon/trophy.png"));
-        articles.add(new PieceDesign("Design1", 700,"/eseo/cpoo/jfx/echecpointexe/images/icon/exit.png"));
+        articles.add(new PieceDesign("Design1", 700,"/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo"));
+        articles.add(new PieceDesign("Design2", 700,"/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree"));
         articles.add(new Template("Template1", 1200,"blue","cyan"));
         articles.add(new Template("Template2", 1200,"green","yellow"));
         articles.add(new Template("Template3", 1500,"violet","rose"));
@@ -68,7 +69,7 @@ public class ShopManager {
             Button articleButton = new Button();
             if (article instanceof PieceDesign) {
                 PieceDesign piece = (PieceDesign) article;
-                ImageHelper.setImageToButton(new Image(ShopManager.class.getResourceAsStream(piece.getPathRessource())), articleButton);
+                ImageHelper.setImageToButton(new Image(ShopManager.class.getResourceAsStream(piece.getPathRessource() + "/Chess_rook_white.png")), articleButton);
             } else if (article instanceof Avatar) {
                 Avatar avatar = (Avatar) article;
                 ImageHelper.setImageToButton(new Image(ShopManager.class.getResourceAsStream(avatar.getPathRessource())), articleButton);

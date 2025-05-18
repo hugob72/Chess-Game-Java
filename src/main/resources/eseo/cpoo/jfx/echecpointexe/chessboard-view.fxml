@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<AnchorPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eseo.cpoo.jfx.echecpointexe.ChessBoardController">
+<AnchorPane prefHeight="600.0" prefWidth="900.0" styleClass="body-background" stylesheets="@css/chessboard.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eseo.cpoo.jfx.echecpointexe.ChessBoardController">
 
    <children>
       <HBox spacing="10" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
@@ -43,9 +43,9 @@
 
          <!-- 💬 Zone de notifications -->
          <VBox alignment="TOP_LEFT" prefWidth="280.0" spacing="10" style="-fx-padding: 10;">
-            <Label style="-fx-font-weight: bold;" text="Historique / Notifications" />
+            <Label style="-fx-font-weight: bold;" text="Historique / Notifications" textFill="WHITE" />
             <!-- 👇 Statut du joueur courant -->
-            <Label fx:id="statusLabel" style="-fx-font-weight: bold; -fx-font-size: 14;" text="Tour du joueur : Blanc" />
+            <Label fx:id="statusLabel" style="-fx-font-weight: bold; -fx-font-size: 14;" text="Tour du joueur : Blanc" textFill="WHITE" />
 
             <TextArea fx:id="logBox" editable="false" prefHeight="550.0" style="-fx-control-inner-background: #f5f5f5;" wrapText="true" />
          </VBox>

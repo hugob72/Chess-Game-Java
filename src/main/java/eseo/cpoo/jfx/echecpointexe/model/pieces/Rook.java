@@ -16,7 +16,8 @@ public class Rook extends APiece {
     public Rook(Color color) {
         super("rook");
         this.setColor(color);
-        this.setRenderUrl();
+        String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
+        this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_rook_" + colorName + ".png");
     }
 
     /**

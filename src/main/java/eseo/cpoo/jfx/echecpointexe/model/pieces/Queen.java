@@ -18,7 +18,8 @@ public class Queen extends APiece {
     public Queen(Color color) {
         super("queen");
         this.setColor(color);
-        this.setRenderUrl();
+        String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
+        this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_queen_" + colorName + ".png");
     }
 
     /**

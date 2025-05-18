@@ -89,9 +89,8 @@ public abstract class APiece {
     /**
      * Détermine dynamiquement l'URL de rendu selon le type et la couleur.
      */
-    public void setRenderUrl() {
-        String colorName = (Color.BLACK.equals(this.color)) ? "black" : "white";
-        this.renderUrl = "/eseo/cpoo/jfx/echecpointexe/images/Chess_" + this.getType() + "_" + colorName + ".png";
+    public void setRenderUrl(String url) {
+        this.renderUrl = url;
     }
 
     /**

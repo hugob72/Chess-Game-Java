@@ -11,6 +11,8 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
@@ -39,10 +41,24 @@ public class InventoryManager {
             Button articleButton = new Button();
             if (article instanceof PieceDesign) {
                 PieceDesign piece = (PieceDesign) article;
-                ImageHelper.setImageToButton(new Image(ShopManager.class.getResourceAsStream(piece.getPathRessource())), articleButton);
+                ImageHelper.setImageToButton(new Image(ShopManager.class.getResourceAsStream(piece.getPathRessource() + "/Chess_rook_white.png")), articleButton);
             } else if (article instanceof Avatar) {
                 Avatar avatar = (Avatar) article;
                 ImageHelper.setImageToButton(new Image(ShopManager.class.getResourceAsStream(avatar.getPathRessource())), articleButton);
+            } else if (article instanceof Template) {
+                Template template = (Template) article;
+                Region leftColor = new Region();
+                leftColor.setPrefSize(20, 20);
+                leftColor.setStyle("-fx-background-color: " + template.getFirstColor());
+
+                Region rightColor = new Region();
+                rightColor.setPrefSize(20, 20);
+                rightColor.setStyle("-fx-background-color: " + template.getSecondColor());
+
+                HBox colorBox = new HBox(leftColor, rightColor);
+                colorBox.setSpacing(2);
+                colorBox.setAlignment(Pos.CENTER);
+                articleButton.setGraphic(colorBox);
             }
 
             articleButton.setOnAction(event -> {

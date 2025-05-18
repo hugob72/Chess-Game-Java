@@ -21,14 +21,14 @@ public final class GridManager {
      *
      * @param chessGrid the GridPane to populate with buttons
      */
-    public static void generateChessGrid(GridPane chessGrid) {
+    public static void generateChessGrid(GridPane chessGrid, String firstColor, String secondColor) {
         for (int row = 0; row < 8; row++) {
             for (int col = 0; col < 8; col++) {
                 StackPane stackPane = new StackPane();
 
                 Button square = new Button();
                 square.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-                square.getStyleClass().add((row + col) % 2 == 0 ? "yellow" : "orange");
+                square.setStyle((row + col) % 2 == 0 ? "-fx-background-color: " + firstColor + ";" : "-fx-background-color: " + secondColor + ";");
 
                 Circle circle = new Circle(17);
                 circle.getStyleClass().add("dark-orange");

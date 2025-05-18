@@ -12,9 +12,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -22,7 +19,6 @@ import javafx.scene.paint.Color;
 import eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;
 import eseo.cpoo.jfx.echecpointexe.BoardAction.KingDetector;
 import eseo.cpoo.jfx.echecpointexe.utils.ImageHelper;
-import eseo.cpoo.jfx.echecpointexe.factory.PieceFactory;
 import eseo.cpoo.jfx.echecpointexe.helper.BoardInitializer;
 import eseo.cpoo.jfx.echecpointexe.helper.GridManager;
 import javafx.scene.shape.Circle;
@@ -54,8 +50,7 @@ public class ChessBoardController {
     @FXML
     private Button exitButton;
 
-    final APiece[][] board = new APiece[8][8];
-    private final TurnManager turnManager = new TurnManager();
+    private TurnManager turnManager;
 
     APiece selectedAPiece;
     Button selectedButton;
@@ -67,8 +62,15 @@ public class ChessBoardController {
      */
     @FXML
     public void initialize() {
-        GridManager.generateChessGrid(chessGrid);
-        BoardInitializer.placeAllPieces(board, chessGrid, this::setAPieceOnSquare);
+        // Lorsqu'il s'agit d'une nouvelle partie
+        if (turnManager == null) {
+            turnManager = new TurnManager();
+            GridManager.generateChessGrid(chessGrid, turnManager.getSelectedTemplate().getFirstColor(), turnManager.getSelectedTemplate().getSecondColor());
+            BoardInitializer.placeAllPiecesInitialisation(turnManager.getBoard(), chessGrid, this::setAPieceOnSquare);
+        }
+
+//        GridManager.generateChessGrid(chessGrid);
+//        BoardInitializer.placeAllPieces(turnManager.getBoard(), chessGrid, this::setAPieceOnSquare);
         addClickHandlers();
         updateStatus();
 
@@ -84,10 +86,12 @@ public class ChessBoardController {
     void onShopButtonClicked(ActionEvent event) {
         try {
             //Navigation
-            Parent shopView = FXMLLoader.load(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/shop-view.fxml"));
-            Scene chessboardScene = new Scene(shopView);
+            FXMLLoader shopView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/shop-view.fxml"));
+            Parent shop = shopView.load();
+            ShopController controller = shopView.getController();
+            controller.setTurnManager(turnManager);
             Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            stage.setScene(chessboardScene);
+            stage.setScene(new Scene(shop));
             stage.setTitle("EchecpointExe - Boutique");
         } catch (Exception e) {
             e.printStackTrace();
@@ -98,10 +102,12 @@ public class ChessBoardController {
     void onInventoryButtonClicked(ActionEvent event) {
         try {
             //Navigation
-            Parent inventoryView = FXMLLoader.load(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/inventory-view.fxml"));
-            Scene chessboardScene = new Scene(inventoryView);
+            FXMLLoader inventoryView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/inventory-view.fxml"));
+            Parent inventory = inventoryView.load();
+            InventoryController controller = inventoryView.getController();
+            controller.setTurnManager(turnManager);
             Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            stage.setScene(chessboardScene);
+            stage.setScene(new Scene(inventory));
             stage.setTitle("EchecpointExe - Inventaire");
         } catch (Exception e) {
             e.printStackTrace();
@@ -175,11 +181,11 @@ public class ChessBoardController {
      * @param button bouton de la case
      */
     private void handleSelection(int col, int row, Button button) {
-        APiece clickedPiece = board[row][col];
+        APiece clickedPiece = turnManager.getBoard()[row][col];
         if (clickedPiece != null && clickedPiece.getColor().equals(turnManager.getCurrentPlayer())) {
             selectedAPiece = clickedPiece;
             selectedButton = button;
-            selectedAPiece.findValidDestinations(board);
+            selectedAPiece.findValidDestinations(turnManager.getBoard());
             selectedAPiece.getValidDestinations().forEach(p -> {
                         log("✔️ " + selectedAPiece.getType() + " peut aller en : " + (int) p.getX() + ", " + (int) p.getY());
                         Circle destination = getCircleAt((int) p.getX(), (int) p.getY());
@@ -193,7 +199,7 @@ public class ChessBoardController {
     }
 
     private void handleMove(int col, int row, Button button) {
-        selectedAPiece.findValidDestinations(board);
+        selectedAPiece.findValidDestinations(turnManager.getBoard());
         boolean isValidMove = selectedAPiece.getValidDestinations().stream()
                 .anyMatch(p -> (int) p.getX() == col && (int) p.getY() == row);
 
@@ -214,19 +220,19 @@ public class ChessBoardController {
 
     private boolean isInCheckAfterMove(int col, int row) {
         Color currentPlayer = turnManager.getCurrentPlayer();
-        if (!KingDetector.isCheck(board, currentPlayer)) {return false;}
+        if (!KingDetector.isCheck(turnManager.getBoard(), currentPlayer)) {return false;}
 
         Point2D from = selectedAPiece.getPosition();
-        APiece backup = board[row][col];
+        APiece backup = turnManager.getBoard()[row][col];
 
-        board[(int) from.getY()][(int) from.getX()] = null;
-        board[row][col] = selectedAPiece;
+        turnManager.getBoard()[(int) from.getY()][(int) from.getX()] = null;
+        turnManager.getBoard()[row][col] = selectedAPiece;
         selectedAPiece.setPosition(new Point2D(col, row));
 
-        boolean stillInCheck = KingDetector.isCheck(board, currentPlayer);
+        boolean stillInCheck = KingDetector.isCheck(turnManager.getBoard(), currentPlayer);
 
-        board[(int) from.getY()][(int) from.getX()] = selectedAPiece;
-        board[row][col] = backup;
+        turnManager.getBoard()[(int) from.getY()][(int) from.getX()] = selectedAPiece;
+        turnManager.getBoard()[row][col] = backup;
         selectedAPiece.setPosition(from);
 
         return stillInCheck;
@@ -238,15 +244,15 @@ public class ChessBoardController {
         int startY = (int) oldPos.getY();
 
         clearSquare(selectedButton);
-        APiece target = board[row][col];
+        APiece target = turnManager.getBoard()[row][col];
 
         if (target != null && !target.getColor().equals(selectedAPiece.getColor())) {
-            APiece.tryCapture(board, startX, startY, col, row);
+            APiece.tryCapture(turnManager.getBoard(), startX, startY, col, row);
             log("Capture !");
         } else {
-            board[startY][startX] = null;
+            turnManager.getBoard()[startY][startX] = null;
             selectedAPiece.setPosition(new Point2D(col, row));
-            board[row][col] = selectedAPiece;
+            turnManager.getBoard()[row][col] = selectedAPiece;
             log("=> Déplacement effectué.");
         }
 
@@ -264,10 +270,10 @@ public class ChessBoardController {
     private void handlePostMove() {
         Color nextPlayer = turnManager.getNextPlayer();
 
-        if (KingDetector.isCheckMate(board, nextPlayer)) {
+        if (KingDetector.isCheckMate(turnManager.getBoard(), nextPlayer)) {
             log("💀 Échec et mat pour le joueur " + (nextPlayer.equals(Color.WHITE) ? "blanc" : "noir") + " !");
             disableBoard();
-        } else if (KingDetector.isCheck(board, nextPlayer)) {
+        } else if (KingDetector.isCheck(turnManager.getBoard(), nextPlayer)) {
             log("⚠️ Le roi " + (nextPlayer.equals(Color.WHITE) ? "blanc" : "noir") + " est en échec !");
         }
 
@@ -286,6 +292,14 @@ public class ChessBoardController {
                 button.setDisable(true);
             }
         }
+    }
+
+    public void getStartedGame(TurnManager turnManager) {
+        this.turnManager = turnManager;
+        chessGrid.getChildren().clear();
+        GridManager.generateChessGrid(chessGrid, turnManager.getSelectedTemplate().getFirstColor(), turnManager.getSelectedTemplate().getSecondColor());
+        BoardInitializer.placeAllPieces(turnManager.getBoard(), chessGrid, this::setAPieceOnSquare);
+        addClickHandlers();
     }
 
     private void log(String message) {
