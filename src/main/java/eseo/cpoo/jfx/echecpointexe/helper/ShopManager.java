@@ -31,9 +31,17 @@ public class ShopManager {
         articles.add(new Avatar("Avatar2", 300,"/eseo/cpoo/jfx/echecpointexe/images/icon/trophy.png"));
         articles.add(new PieceDesign("Design1", 700,"/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo"));
         articles.add(new PieceDesign("Design2", 700,"/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree"));
-        articles.add(new Template("Template1", 1200,"blue","cyan"));
-        articles.add(new Template("Template2", 1200,"green","yellow"));
-        articles.add(new Template("Template3", 1500,"violet","rose"));
+        articles.add(new Template("Sunset Glow", 950, "orange", "deeppink"));
+        articles.add(new Template("Ocean Breeze", 2000, "teal", "lightblue"));
+        articles.add(new Template("Forest Calm", 850, "seagreen", "darkolivegreen"));
+        articles.add(new Template("Royal Night", 1400, "midnightblue", "gold"));
+        articles.add(new Template("Candy Pop", 1500, "hotpink", "aqua"));
+        articles.add(new Template("Volcano Ash", 2000, "darkred", "gray"));
+        articles.add(new Template("Sky Dream", 2100, "skyblue", "white"));
+        articles.add(new Template("Mystic Twilight", 2300, "indigo", "plum"));
+        articles.add(new Template("Neon Pulse", 20000, "lime", "magenta"));
+        articles.add(new Template("Sandstorm", 1250, "burlywood", "sienna"));
+
     }
 
     public List<Article> getArticles() {
