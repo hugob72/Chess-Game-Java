@@ -259,9 +259,43 @@ public class ChessBoardController {
         setAPieceOnSquare(selectedAPiece, button);
         if (selectedAPiece.isPawn()) {
             selectedAPiece.markAsMoved();
+            int destRow = (int) selectedAPiece.getY();
+            boolean isWhite = selectedAPiece.getColor().equals(Color.WHITE);
+
+            if ((isWhite && destRow == 0) || (!isWhite && destRow == 7)) {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/promotion-view.fxml"));
+                    Parent root = loader.load();
+
+                    PromotionController controller = loader.getController();
+                    controller.setColor(isWhite);
+
+                    Stage stage = new Stage();
+                    stage.setTitle("Promotion du pion");
+                    stage.setScene(new Scene(root));
+                    stage.showAndWait();
+
+                    String choice = controller.getChosenPiece();
+                    APiece newPiece = switch (choice) {
+                        case "queen" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Queen(selectedAPiece.getColor());
+                        case "rook" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Rook(selectedAPiece.getColor());
+                        case "bishop" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Bishop(selectedAPiece.getColor());
+                        case "knight" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Knight(selectedAPiece.getColor());
+                        default -> selectedAPiece; // fallback
+                    };
+                    newPiece.setPosition(selectedAPiece.getPosition());
+                    turnManager.getBoard()[(int) newPiece.getY()][(int) newPiece.getX()] = newPiece;
+                    setAPieceOnSquare(newPiece, button);
+
+                } catch (Exception e) {
+                    log("Erreur lors de la promotion : " + e.getMessage());
+                    e.printStackTrace();
+                }
+            }
         }
 
-        possibilities.forEach(circle -> circle.setVisible(false));
+
+                    possibilities.forEach(circle -> circle.setVisible(false));
         possibilities.clear();
 
         handlePostMove();
