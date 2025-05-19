@@ -6,8 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="4ac4a5c9-deb8-429f-9b7e-dca504f59bcf" name="Changes" comment="Magasin et inventaire (non achevé)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetector.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/King.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/King.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -259,5 +260,22 @@
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
     <select />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/Echecpointexe$PieceFactoryTest.ic" NAME="PieceFactoryTest Coverage Results" MODIFIED="1745665175089" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$Tests_in__eseo_cpoo_jfx_echecpointexe_.ic" NAME="Tests in 'eseo.cpoo.jfx.echecpointexe' Coverage Results" MODIFIED="1747652059586" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$Tests_in__Echecpointexe_test_.ic" NAME="Tests in 'Echecpointexe.test' Coverage Results" MODIFIED="1747652026000" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$All_in_Echecpointexe_main.ic" NAME="All in Echecpointexe.main Coverage Results" MODIFIED="1744331598098" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$BoardInitializerTest.ic" NAME="BoardInitializerTest Coverage Results" MODIFIED="1745260763150" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$KingDetectorTest.ic" NAME="KingDetectorTest Coverage Results" MODIFIED="1745259884318" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$APieceTest_and_1_more.ic" NAME="APieceTest and 1 more Coverage Results" MODIFIED="1744336583178" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$eseo_cpoo_jfx_echecpointexe_test_KingDetectorTest.ic" NAME="eseo.cpoo.jfx.echecpointexe.test.KingDetectorTest Coverage Results" MODIFIED="1744331933337" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>eseo.cpoo.jfx.echecpointexe.test.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/Echecpointexe$ChessBoardControllerTest.ic" NAME="ChessBoardControllerTest Coverage Results" MODIFIED="1745260503869" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$Tests_in__Echecpointexe_.ic" NAME="Tests in 'Echecpointexe' Coverage Results" MODIFIED="1744336429563" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$APieceTest.ic" NAME="APieceTest Coverage Results" MODIFIED="1745669425544" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$KingDetectorTest__1_.ic" NAME="KingDetectorTest (1) Coverage Results" MODIFIED="1744332394850" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Echecpointexe$GridManagerTest.ic" NAME="GridManagerTest Coverage Results" MODIFIED="1745260956484" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
   </component>
 </project>

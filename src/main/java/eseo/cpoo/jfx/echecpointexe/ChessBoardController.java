@@ -1,6 +1,7 @@
 package eseo.cpoo.jfx.echecpointexe;
 
 import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import eseo.cpoo.jfx.echecpointexe.model.pieces.King;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -15,32 +16,25 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.stage.Stage;
 
 import eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;
-import eseo.cpoo.jfx.echecpointexe.BoardAction.KingDetector;
 import eseo.cpoo.jfx.echecpointexe.utils.ImageHelper;
 import eseo.cpoo.jfx.echecpointexe.helper.BoardInitializer;
 import eseo.cpoo.jfx.echecpointexe.helper.GridManager;
-import javafx.scene.shape.Circle;
-import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Contrôleur principal pour la gestion de l'échiquier dans l'application JavaFX.
- * Gère l'initialisation du plateau, les interactions utilisateur, le placement et
- * les déplacements des pièces, ainsi que la détection des situations de jeu comme
- * l'échec et l'échec et mat.
- */
 public class ChessBoardController {
 
     @FXML
-    GridPane chessGrid; // Grille représentant le plateau d'échecs
+    GridPane chessGrid;
     @FXML
-    TextArea logBox;    // Zone d'affichage des logs
+    TextArea logBox;
     @FXML
-    Label statusLabel;  // Indicateur du joueur actif
+    Label statusLabel;
     @FXML
     private Button shopButton;
     @FXML
@@ -56,21 +50,14 @@ public class ChessBoardController {
     Button selectedButton;
     List<Circle> possibilities = new ArrayList<>();
 
-    /**
-     * Initialisation de la grille par les helper (compartimentation des méthodes et object à générer)
-     * Affiche un log de fin d'initialisation
-     */
     @FXML
     public void initialize() {
-        // Lorsqu'il s'agit d'une nouvelle partie
         if (turnManager == null) {
             turnManager = new TurnManager();
             GridManager.generateChessGrid(chessGrid, turnManager.getSelectedTemplate().getFirstColor(), turnManager.getSelectedTemplate().getSecondColor());
             BoardInitializer.placeAllPiecesInitialisation(turnManager.getBoard(), chessGrid, this::setAPieceOnSquare);
         }
 
-//        GridManager.generateChessGrid(chessGrid);
-//        BoardInitializer.placeAllPieces(turnManager.getBoard(), chessGrid, this::setAPieceOnSquare);
         addClickHandlers();
         updateStatus();
 
@@ -85,12 +72,11 @@ public class ChessBoardController {
     @FXML
     void onShopButtonClicked(ActionEvent event) {
         try {
-            //Navigation
             FXMLLoader shopView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/shop-view.fxml"));
             Parent shop = shopView.load();
             ShopController controller = shopView.getController();
             controller.setTurnManager(turnManager);
-            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(shop));
             stage.setTitle("EchecpointExe - Boutique");
         } catch (Exception e) {
@@ -101,12 +87,11 @@ public class ChessBoardController {
     @FXML
     void onInventoryButtonClicked(ActionEvent event) {
         try {
-            //Navigation
             FXMLLoader inventoryView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/inventory-view.fxml"));
             Parent inventory = inventoryView.load();
             InventoryController controller = inventoryView.getController();
             controller.setTurnManager(turnManager);
-            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(inventory));
             stage.setTitle("EchecpointExe - Inventaire");
         } catch (Exception e) {
@@ -116,31 +101,7 @@ public class ChessBoardController {
 
     private void updateStatus() {
         String colorName = turnManager.getCurrentPlayer().equals(Color.WHITE) ? "Blanc" : "Noir";
-        statusLabel.setText("<=\u003e Tour du joueur : " + colorName);
-    }
-
-    private Button getButtonAt(int col, int row) {
-        return GridManager.getButtonAt(chessGrid, col, row);
-    }
-
-    private Circle getCircleAt(int col, int row) {
-        return GridManager.getCircleAt(chessGrid, col, row);
-    }
-
-    private void setAPieceOnSquare(APiece piece, Button button) {
-        if (button != null && piece.getRenderUrl() != null) {
-            try {
-                button.setGraphic(ImageHelper.createImageView(piece.getRenderUrl()));
-            } catch (IllegalArgumentException | NullPointerException e) {
-                log("X Erreur image : " + e.getMessage());
-            }
-        }
-    }
-
-    private void clearSquare(Button button) {
-        if (button != null) {
-            button.setGraphic(null);
-        }
+        statusLabel.setText("<=> Tour du joueur : " + colorName);
     }
 
     private void addClickHandlers() {
@@ -156,16 +117,9 @@ public class ChessBoardController {
                     }
                 }
             }
-
         }
     }
 
-    /**
-     * Gère un clic utilisateur sur l'échiquier.
-     * @param col colonne cliquée
-     * @param row ligne cliquée
-     * @param button bouton cliqué
-     */
     void handleClick(int col, int row, Button button) {
         if (selectedAPiece == null) {
             handleSelection(col, row, button);
@@ -174,12 +128,6 @@ public class ChessBoardController {
         }
     }
 
-    /**
-     * Traite la sélection d'une pièce sur la case donnée.
-     * @param col colonne sélectionnée
-     * @param row ligne sélectionnée
-     * @param button bouton de la case
-     */
     private void handleSelection(int col, int row, Button button) {
         APiece clickedPiece = turnManager.getBoard()[row][col];
         if (clickedPiece != null && clickedPiece.getColor().equals(turnManager.getCurrentPlayer())) {
@@ -187,12 +135,11 @@ public class ChessBoardController {
             selectedButton = button;
             selectedAPiece.findValidDestinations(turnManager.getBoard());
             selectedAPiece.getValidDestinations().forEach(p -> {
-                        log("✔️ " + selectedAPiece.getType() + " peut aller en : " + (int) p.getX() + ", " + (int) p.getY());
-                        Circle destination = getCircleAt((int) p.getX(), (int) p.getY());
-                        possibilities.add(destination);
-                        destination.setVisible(true);
-                    }
-            );
+                log("✔️ " + selectedAPiece.getType() + " peut aller en : " + (int) p.getX() + ", " + (int) p.getY());
+                Circle destination = GridManager.getCircleAt(chessGrid, (int) p.getX(), (int) p.getY());
+                possibilities.add(destination);
+                destination.setVisible(true);
+            });
         } else {
             log("! Ce n'est pas à cette couleur de jouer !");
         }
@@ -220,7 +167,7 @@ public class ChessBoardController {
 
     private boolean isInCheckAfterMove(int col, int row) {
         Color currentPlayer = turnManager.getCurrentPlayer();
-        if (!KingDetector.isCheck(turnManager.getBoard(), currentPlayer)) {return false;}
+        if (!King.isCheck(turnManager.getBoard(), currentPlayer)) return false;
 
         Point2D from = selectedAPiece.getPosition();
         APiece backup = turnManager.getBoard()[row][col];
@@ -229,7 +176,7 @@ public class ChessBoardController {
         turnManager.getBoard()[row][col] = selectedAPiece;
         selectedAPiece.setPosition(new Point2D(col, row));
 
-        boolean stillInCheck = KingDetector.isCheck(turnManager.getBoard(), currentPlayer);
+        boolean stillInCheck = King.isCheck(turnManager.getBoard(), currentPlayer);
 
         turnManager.getBoard()[(int) from.getY()][(int) from.getX()] = selectedAPiece;
         turnManager.getBoard()[row][col] = backup;
@@ -281,12 +228,11 @@ public class ChessBoardController {
                         case "rook" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Rook(selectedAPiece.getColor());
                         case "bishop" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Bishop(selectedAPiece.getColor());
                         case "knight" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Knight(selectedAPiece.getColor());
-                        default -> selectedAPiece; // fallback
+                        default -> selectedAPiece;
                     };
                     newPiece.setPosition(selectedAPiece.getPosition());
                     turnManager.getBoard()[(int) newPiece.getY()][(int) newPiece.getX()] = newPiece;
                     setAPieceOnSquare(newPiece, button);
-
                 } catch (Exception e) {
                     log("Erreur lors de la promotion : " + e.getMessage());
                     e.printStackTrace();
@@ -294,8 +240,7 @@ public class ChessBoardController {
             }
         }
 
-
-                    possibilities.forEach(circle -> circle.setVisible(false));
+        possibilities.forEach(circle -> circle.setVisible(false));
         possibilities.clear();
 
         handlePostMove();
@@ -304,10 +249,10 @@ public class ChessBoardController {
     private void handlePostMove() {
         Color nextPlayer = turnManager.getNextPlayer();
 
-        if (KingDetector.isCheckMate(turnManager.getBoard(), nextPlayer)) {
+        if (King.isCheckMate(turnManager.getBoard(), nextPlayer)) {
             log("💀 Échec et mat pour le joueur " + (nextPlayer.equals(Color.WHITE) ? "blanc" : "noir") + " !");
             disableBoard();
-        } else if (KingDetector.isCheck(turnManager.getBoard(), nextPlayer)) {
+        } else if (King.isCheck(turnManager.getBoard(), nextPlayer)) {
             log("⚠️ Le roi " + (nextPlayer.equals(Color.WHITE) ? "blanc" : "noir") + " est en échec !");
         }
 
@@ -344,4 +289,19 @@ public class ChessBoardController {
         }
     }
 
+    private void setAPieceOnSquare(APiece piece, Button button) {
+        if (button != null && piece.getRenderUrl() != null) {
+            try {
+                button.setGraphic(ImageHelper.createImageView(piece.getRenderUrl()));
+            } catch (IllegalArgumentException | NullPointerException e) {
+                log("X Erreur image : " + e.getMessage());
+            }
+        }
+    }
+
+    private void clearSquare(Button button) {
+        if (button != null) {
+            button.setGraphic(null);
+        }
+    }
 }
