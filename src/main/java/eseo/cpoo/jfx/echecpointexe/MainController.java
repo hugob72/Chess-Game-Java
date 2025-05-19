@@ -1,6 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe;
 
-import eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;
+import eseo.cpoo.jfx.echecpointexe.BoardAction.GameManager;
 import eseo.cpoo.jfx.echecpointexe.model.player.League;
 import eseo.cpoo.jfx.echecpointexe.model.player.Player;
 import javafx.event.ActionEvent;
@@ -171,16 +171,14 @@ public class MainController {
     @FXML
     void onPlayButtonClicked(ActionEvent event) {
         try {
-            // Attribution des joueurs au TurnManager
-            TurnManager.setPlayerOne(this.playerOne);
-            TurnManager.setPlayerTwo(this.playerTwo);
-
             //Navigation
-            Parent chessboardView = FXMLLoader.load(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
-            Scene chessboardScene = new Scene(chessboardView);
+            FXMLLoader chessboardView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
+            Parent chessboard = chessboardView.load();
+            ChessBoardController controller = chessboardView.getController();
+            controller.getStartedGame(new GameManager(this.playerOne, this.playerTwo));
             Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            stage.setScene(chessboardScene);
-            stage.setTitle("EchecpointExe");
+            stage.setScene(new Scene(chessboard));
+            stage.setTitle("EchecpointExe - Inventaire");
         } catch (Exception e) {
             e.printStackTrace();
         }

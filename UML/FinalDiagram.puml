@@ -1,4 +1,23 @@
 @startuml
-'https://plantuml.com/sequence-diagram
+
+abstract class APiece {
+    - type: String
+    - color: Color
+    - position: Point2D
+    - String renderUrl
+    - validDestinations: List<Point2D>
+
+    + {abstract} calculateDestinations(APiece[][] board);
+    + APiece(String type)
+    + int getX()
+    + int getY()
+    + void findValidDestinations(APiece[][] board)
+    # void addDestinations(int x, int y)
+    # void addLineMoves(APiece[][] board, int dx, int dy)
+    # boolean isFree(int x, int y, APiece[][] board)
+    # boolean canCapture(int x, int y, APiece[][] board)
+    # boolean inBounds(int x, int y)
+    {static} + boolean tryCapture(APiece[][] board, int fromX //TODO
+}
 
 @enduml

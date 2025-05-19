@@ -1,13 +1,12 @@
 package eseo.cpoo.jfx.echecpointexe;
 
 
-import eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;
+import eseo.cpoo.jfx.echecpointexe.BoardAction.GameManager;
 import eseo.cpoo.jfx.echecpointexe.helper.FilterType;
 import eseo.cpoo.jfx.echecpointexe.helper.ShopManager;
 import eseo.cpoo.jfx.echecpointexe.model.article.Avatar;
 import eseo.cpoo.jfx.echecpointexe.model.article.PieceDesign;
 import eseo.cpoo.jfx.echecpointexe.model.article.Template;
-import eseo.cpoo.jfx.echecpointexe.model.player.Player;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -63,7 +62,7 @@ public class ShopController {
     @FXML
     private Button backButton;
 
-    private TurnManager turnManager;
+    private GameManager gameManager;
 
     private ShopManager shopManager;
 
@@ -71,6 +70,7 @@ public class ShopController {
 
     @FXML
     public void initialize() {
+        gameManager = new GameManager();
         shopManager = new ShopManager();
         shopManager.generateShopGrid(shopGrid, Template.class, this);
         confirmVbox.setVisible(false);
@@ -106,9 +106,9 @@ public class ShopController {
 
     @FXML
     void onPlayerOneButtonClicked(ActionEvent event) {
-        if (TurnManager.getPlayerOne().getCoins() >= shopManager.getSelectedArticle().getPrice()) {
-            TurnManager.getPlayerOne().setCoins(TurnManager.getPlayerOne().getCoins() - shopManager.getSelectedArticle().getPrice());
-            TurnManager.getPlayerOne().addArticle(shopManager.getSelectedArticle());
+        if (gameManager.getPlayerOne().getCoins() >= shopManager.getSelectedArticle().getPrice()) {
+            gameManager.getPlayerOne().setCoins(gameManager.getPlayerOne().getCoins() - shopManager.getSelectedArticle().getPrice());
+            gameManager.getPlayerOne().addArticle(shopManager.getSelectedArticle());
             updatePlayerOneDatas();
         } else {
             openAlert();
@@ -117,9 +117,9 @@ public class ShopController {
 
     @FXML
     void onPlayerTwoButtonClicked(ActionEvent event) {
-        if (TurnManager.getPlayerTwo().getCoins() >= shopManager.getSelectedArticle().getPrice()) {
-            TurnManager.getPlayerTwo().setCoins(TurnManager.getPlayerTwo().getCoins() - shopManager.getSelectedArticle().getPrice());
-            TurnManager.getPlayerTwo().addArticle(shopManager.getSelectedArticle());
+        if (gameManager.getPlayerTwo().getCoins() >= shopManager.getSelectedArticle().getPrice()) {
+            gameManager.getPlayerTwo().setCoins(gameManager.getPlayerTwo().getCoins() - shopManager.getSelectedArticle().getPrice());
+            gameManager.getPlayerTwo().addArticle(shopManager.getSelectedArticle());
             updatePlayerTwoDatas();
         } else {
             openAlert();
@@ -133,7 +133,7 @@ public class ShopController {
             FXMLLoader inventoryView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
             Parent chessboard = inventoryView.load();
             ChessBoardController controller = inventoryView.getController();
-            controller.getStartedGame(turnManager);
+            controller.getStartedGame(gameManager);
             Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(chessboard));
             stage.setTitle("EchecpointExe - Plateau");
@@ -143,17 +143,19 @@ public class ShopController {
     }
 
     void updatePlayerOneDatas() {
-        namePlayerOneText.setText(TurnManager.getPlayerOne().getNickname());
-        coinsPlayerOneText.setText(TurnManager.getPlayerOne().getCoins() + " pièces");
+        namePlayerOneText.setText(gameManager.getPlayerOne().getNickname());
+        coinsPlayerOneText.setText(gameManager.getPlayerOne().getCoins() + " pièces");
     }
 
     void updatePlayerTwoDatas() {
-        namePlayerTwoText.setText(TurnManager.getPlayerTwo().getNickname());
-        coinsPlayerTwoText.setText(TurnManager.getPlayerTwo().getCoins() + " pièces");
+        namePlayerTwoText.setText(gameManager.getPlayerTwo().getNickname());
+        coinsPlayerTwoText.setText(gameManager.getPlayerTwo().getCoins() + " pièces");
     }
 
-    public void setTurnManager(TurnManager turnManager) {
-        this.turnManager = turnManager;
+    public void setTurnManager(GameManager gameManager) {
+        this.gameManager = gameManager;
+        updatePlayerOneDatas();
+        updatePlayerTwoDatas();
     }
 
     public void openAlert() {

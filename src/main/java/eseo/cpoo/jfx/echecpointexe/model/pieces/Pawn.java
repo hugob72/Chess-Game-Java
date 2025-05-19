@@ -1,6 +1,7 @@
 package eseo.cpoo.jfx.echecpointexe.model.pieces;
 
 import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
 /**
@@ -18,9 +19,10 @@ public class Pawn extends APiece {
 
     private boolean firstMove = true;
 
-    public Pawn(Color color) {
+    public Pawn(Color color, int x, int y) {
         super("pawn");
         this.setColor(color);
+        this.setPosition(new Point2D(x, y));
         String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
         this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_pawn_" + colorName + ".png");
     }

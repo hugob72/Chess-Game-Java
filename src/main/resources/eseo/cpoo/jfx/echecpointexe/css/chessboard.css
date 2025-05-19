@@ -6,6 +6,11 @@
     -fx-background-color: #fdffcf;
 }
 
+.dark-orange-clicked {
+    -fx-background-color: #543907;
+    -fx-opacity: 0.7;
+}
+
 .dark-orange {
     -fx-fill: #543907;
     -fx-opacity: 0.7;

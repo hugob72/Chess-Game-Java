@@ -195,8 +195,6 @@ public abstract class APiece {
         return x >= 0 && x < 8 && y >= 0 && y < 8;
     }
 
-    protected void calculateDestinations() {}
-
     /**
      * Tente de capturer une pièce ennemie à la position cible.
      *

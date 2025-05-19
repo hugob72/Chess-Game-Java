@@ -79,7 +79,6 @@ public class InventoryManager {
                 currentRow += 1;
                 currentColumn = 0;
             }
-            // TODO : Gestion de la grille complèe
         }
     }
 

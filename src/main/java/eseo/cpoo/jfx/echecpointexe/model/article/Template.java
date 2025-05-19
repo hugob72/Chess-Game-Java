@@ -2,8 +2,10 @@ package eseo.cpoo.jfx.echecpointexe.model.article;
 
 public class Template extends Article {
 
+    /** Première couleur de case */
     private String firstColor;
 
+    /** Deuxième couleur de case */
     private String secondColor;
 
     public Template(String name, int price, String firstColor, String secondColor) {
