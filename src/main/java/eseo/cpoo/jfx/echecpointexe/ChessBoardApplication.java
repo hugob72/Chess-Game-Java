@@ -14,7 +14,7 @@ public class ChessBoardApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
 
         // Crée la scène avec le layout chargé
-        Scene scene = new Scene(fxmlLoader.load(), 800, 500); // Largeur 800 pour le HBox
+        Scene scene = new Scene(fxmlLoader.load(), 900, 600); // Largeur 800 pour le HBox
 
         // Titre de la fenêtre
         stage.setTitle("EchecPointExe");

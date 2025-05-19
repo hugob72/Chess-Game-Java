@@ -1,0 +1,438 @@
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetector.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe.BoardAction;\n\nimport eseo.cpoo.jfx.echecpointexe.model.APiece;\nimport javafx.geometry.Point2D;\nimport javafx.scene.paint.Color;\n\nimport java.util.List;\n\npublic final class KingDetector {\n\n    private KingDetector() {\n        // Empêche l'instanciation\n    }\n\n    public static boolean isCheck(APiece[][] board, Color kingColor) {\n        Point2D kingPosition = findKing(board, kingColor);\n        if (kingPosition == null) {\n            System.out.println(\"❌ ERREUR : Le roi \" + (kingColor == Color.WHITE ? \"blanc\" : \"noir\") + \" est absent du plateau !\");\n            return true; // Roi capturé = échec technique\n        }\n\n        for (APiece[] row : board) {\n            for (APiece piece : row) {\n                if (piece != null && !piece.getColor().equals(kingColor)) {\n                    piece.findValidDestinations(board);\n                    for (Point2D target : piece.getValidDestinations()) {\n                        if (target.equals(kingPosition)) {\n                            return true;\n                        }\n                    }\n                }\n            }\n        }\n        return false;\n    }\n\n    public static boolean isCheckMate(APiece[][] board, Color playerColor) {\n        if (!isCheck(board, playerColor)) return false;\n\n        for (APiece[] row : board) {\n            for (APiece piece : row) {\n                if (piece != null && piece.getColor().equals(playerColor)) {\n                    Point2D from = piece.getPosition();\n                    piece.findValidDestinations(board);\n                    for (Point2D to : piece.getValidDestinations()) {\n                        if (wouldEscapeCheck(board, piece, from, to, playerColor)) {\n                            return false;\n                        }\n                    }\n                }\n            }\n        }\n        return true;\n    }\n\n    public static boolean isStalemate(APiece[][] board, Color playerColor) {\n        if (isCheck(board, playerColor)) return false;\n\n        for (APiece[] row : board) {\n            for (APiece piece : row) {\n                if (piece != null && piece.getColor().equals(playerColor)) {\n                    Point2D from = piece.getPosition();\n                    piece.findValidDestinations(board);\n                    for (Point2D to : piece.getValidDestinations()) {\n                        if (wouldEscapeCheck(board, piece, from, to, playerColor)) {\n                            return false;\n                        }\n                    }\n                }\n            }\n        }\n        return true;\n    }\n\n    public static boolean canCastle(APiece[][] board, Color kingColor, boolean kingSide) {\n        // Placeholders: pour implémentation complète, il faut suivre l'état \"hasMoved\" pour roi et tour\n        return false; // À implémenter selon ta gestion du roque\n    }\n\n    private static boolean wouldEscapeCheck(APiece[][] board, APiece piece, Point2D from, Point2D to, Color playerColor) {\n        int fromX = (int) from.getX();\n        int fromY = (int) from.getY();\n        int toX = (int) to.getX();\n        int toY = (int) to.getY();\n\n        APiece backup = board[toY][toX];\n        board[toY][toX] = piece;\n        board[fromY][fromX] = null;\n        piece.setPosition(new Point2D(toX, toY));\n\n        boolean inCheck = isCheck(board, playerColor);\n\n        // rollback\n        board[fromY][fromX] = piece;\n        board[toY][toX] = backup;\n        piece.setPosition(from);\n\n        return !inCheck;\n    }\n\n    private static Point2D findKing(APiece[][] board, Color color) {\n        for (APiece[] row : board) {\n            for (APiece piece : row) {\n                if (piece != null && piece.getType().equalsIgnoreCase(\"King\") && piece.getColor().equals(color)) {\n                    return piece.getPosition();\n                }\n            }\n        }\n        return null;\n    }\n}\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetector.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetector.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetector.java	(revision 69e8f48244cd3297ed4375c3365e14fc86ce5a60)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetector.java	(date 1747643471606)
+@@ -1,6 +1,7 @@
+ package eseo.cpoo.jfx.echecpointexe.BoardAction;
+ 
+ import eseo.cpoo.jfx.echecpointexe.model.APiece;
++import eseo.cpoo.jfx.echecpointexe.model.player.Player;
+ import javafx.geometry.Point2D;
+ import javafx.scene.paint.Color;
+ 
+@@ -12,16 +13,16 @@
+         // Empêche l'instanciation
+     }
+ 
+-    public static boolean isCheck(APiece[][] board, Color kingColor) {
+-        Point2D kingPosition = findKing(board, kingColor);
++    public static boolean isCheck(APiece[][] board, Player player) {
++        Point2D kingPosition = findKing(board, player);
+         if (kingPosition == null) {
+-            System.out.println("❌ ERREUR : Le roi " + (kingColor == Color.WHITE ? "blanc" : "noir") + " est absent du plateau !");
++            System.out.println("❌ ERREUR : Le roi de " + player.getNickname() + " est absent du plateau !");
+             return true; // Roi capturé = échec technique
+         }
+ 
+         for (APiece[] row : board) {
+             for (APiece piece : row) {
+-                if (piece != null && !piece.getColor().equals(kingColor)) {
++                if (piece != null && !piece.getColor().equals(player)) {
+                     piece.findValidDestinations(board);
+                     for (Point2D target : piece.getValidDestinations()) {
+                         if (target.equals(kingPosition)) {
+@@ -34,16 +35,16 @@
+         return false;
+     }
+ 
+-    public static boolean isCheckMate(APiece[][] board, Color playerColor) {
+-        if (!isCheck(board, playerColor)) return false;
++    public static boolean isCheckMate(APiece[][] board, Player player) {
++        if (!isCheck(board, player)) return false;
+ 
+         for (APiece[] row : board) {
+             for (APiece piece : row) {
+-                if (piece != null && piece.getColor().equals(playerColor)) {
++                if (piece != null && piece.getColor().equals(player)) {
+                     Point2D from = piece.getPosition();
+                     piece.findValidDestinations(board);
+                     for (Point2D to : piece.getValidDestinations()) {
+-                        if (wouldEscapeCheck(board, piece, from, to, playerColor)) {
++                        if (wouldEscapeCheck(board, piece, from, to, player)) {
+                             return false;
+                         }
+                     }
+@@ -53,16 +54,16 @@
+         return true;
+     }
+ 
+-    public static boolean isStalemate(APiece[][] board, Color playerColor) {
+-        if (isCheck(board, playerColor)) return false;
++    public static boolean isStalemate(APiece[][] board, Player player) {
++        if (isCheck(board, player)) return false;
+ 
+         for (APiece[] row : board) {
+             for (APiece piece : row) {
+-                if (piece != null && piece.getColor().equals(playerColor)) {
++                if (piece != null && piece.getColor().equals(player)) {
+                     Point2D from = piece.getPosition();
+                     piece.findValidDestinations(board);
+                     for (Point2D to : piece.getValidDestinations()) {
+-                        if (wouldEscapeCheck(board, piece, from, to, playerColor)) {
++                        if (wouldEscapeCheck(board, piece, from, to, player)) {
+                             return false;
+                         }
+                     }
+@@ -77,7 +78,7 @@
+         return false; // À implémenter selon ta gestion du roque
+     }
+ 
+-    private static boolean wouldEscapeCheck(APiece[][] board, APiece piece, Point2D from, Point2D to, Color playerColor) {
++    private static boolean wouldEscapeCheck(APiece[][] board, APiece piece, Point2D from, Point2D to, Player player) {
+         int fromX = (int) from.getX();
+         int fromY = (int) from.getY();
+         int toX = (int) to.getX();
+@@ -88,7 +89,7 @@
+         board[fromY][fromX] = null;
+         piece.setPosition(new Point2D(toX, toY));
+ 
+-        boolean inCheck = isCheck(board, playerColor);
++        boolean inCheck = isCheck(board, player);
+ 
+         // rollback
+         board[fromY][fromX] = piece;
+@@ -98,10 +99,10 @@
+         return !inCheck;
+     }
+ 
+-    private static Point2D findKing(APiece[][] board, Color color) {
++    private static Point2D findKing(APiece[][] board, Player player) {
+         for (APiece[] row : board) {
+             for (APiece piece : row) {
+-                if (piece != null && piece.getType().equalsIgnoreCase("King") && piece.getColor().equals(color)) {
++                if (piece != null && piece.getType().equalsIgnoreCase("King") && player.getPieces().contains(piece)) {
+                     return piece.getPosition();
+                 }
+             }
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe.BoardAction;\n\nimport eseo.cpoo.jfx.echecpointexe.model.APiece;\nimport eseo.cpoo.jfx.echecpointexe.model.article.PieceDesign;\nimport eseo.cpoo.jfx.echecpointexe.model.article.Template;\nimport eseo.cpoo.jfx.echecpointexe.model.player.Player;\nimport javafx.scene.paint.Color;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n/**\n * Gère les tours de jeu entre les deux joueurs.\n * Suit l'état du joueur actif et s'il est en échec.\n */\npublic class TurnManager {\n\n    private static Player playerOne;\n    private static Player playerTwo;\n    private static Player currentPlayer;\n    private APiece[][] board = new APiece[8][8];\n    private List<APiece> aPieceList = new ArrayList<>();\n    private PieceDesign selectedPieceDesign;\n    private Template selectedTemplate;\n\n\n    private Color ACurrentPlayer;\n    private boolean whiteInCheck;\n    private boolean blackInCheck;\n\n    public TurnManager() {\n        this.ACurrentPlayer = Color.WHITE;\n        this.whiteInCheck = false;\n        this.blackInCheck = false;\n        // A moi\n        selectedPieceDesign = new PieceDesign(\"Default\", 700,\"/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne\");\n        selectedTemplate = new Template(\"Template1\", 1200,\"#fdffcf\",\"orange\");\n    }\n\n    /**\n     * Passe au tour du joueur suivant.\n     */\n    public void nextTurn() {\n        ACurrentPlayer = getNextPlayer();\n    }\n\n    /**\n     * Retourne le joueur dont c'est actuellement le tour.\n     *\n     * @return Color.WHITE ou Color.BLACK\n     */\n    public Color getCurrentPlayer() {\n        return ACurrentPlayer;\n    }\n\n    public static Player getPlayerOne() {\n        return playerOne;\n    }\n\n    public static void setPlayerOne(Player playerOne) {\n        TurnManager.playerOne = playerOne;\n    }\n\n    public static Player getPlayerTwo() {\n        return playerTwo;\n    }\n\n    public static void setPlayerTwo(Player playerTwo) {\n        TurnManager.playerTwo = playerTwo;\n    }\n\n    public static void setCurrentPlayer(Player currentPlayer) {\n        TurnManager.currentPlayer = currentPlayer;\n    }\n\n    public APiece[][] getBoard() {\n        return board;\n    }\n\n    public void setBoard(APiece[][] board) {\n        this.board = board;\n    }\n\n    public List<APiece> getAPieceList() {\n        return aPieceList;\n    }\n\n    public void setAPieceList(List<APiece> aPieceList) {\n        this.aPieceList = aPieceList;\n    }\n\n    public PieceDesign getSelectedPieceDesign() {\n        return selectedPieceDesign;\n    }\n\n    public void setSelectedPieceDesign(PieceDesign selectedPieceDesign) {\n        this.selectedPieceDesign = selectedPieceDesign;\n    }\n\n    public Template getSelectedTemplate() {\n        return selectedTemplate;\n    }\n\n    public void setSelectedTemplate(Template selectedTemplate) {\n        this.selectedTemplate = selectedTemplate;\n    }\n\n    /**\n     * Retourne le joueur qui jouera après ce tour.\n     *\n     * @return Color opposée à currentPlayer\n     */\n    public Color getNextPlayer() {\n        return ACurrentPlayer.equals(Color.WHITE) ? Color.BLACK : Color.WHITE;\n    }\n\n    /**\n     * Vérifie si le joueur actuellement actif est en échec.\n     *\n     * @return true si le joueur est en échec\n     */\n    public boolean isCurrentPlayerInCheck() {\n        return isPlayerInCheck(ACurrentPlayer);\n    }\n\n    /**\n     * Définit l’état d’échec pour un joueur.\n     *\n     * @param playerColor Couleur du joueur\n     * @param isInCheck true si ce joueur est en échec\n     */\n    public void setPlayerInCheck(Color playerColor, boolean isInCheck) {\n        if (playerColor.equals(Color.WHITE)) {\n            whiteInCheck = isInCheck;\n        } else if (playerColor.equals(Color.BLACK)) {\n            blackInCheck = isInCheck;\n        }\n    }\n\n    /**\n     * Vérifie si un joueur spécifique est en échec.\n     *\n     * @param playerColor Couleur du joueur\n     * @return true si ce joueur est en échec\n     */\n    public boolean isPlayerInCheck(Color playerColor) {\n        return playerColor.equals(Color.WHITE) ? whiteInCheck : blackInCheck;\n    }\n\n    /**\n     * Réinitialise le manager à son état initial.\n     */\n    public void reset() {\n        ACurrentPlayer = Color.WHITE;\n        whiteInCheck = false;\n        blackInCheck = false;\n    }\n}\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java	(revision 69e8f48244cd3297ed4375c3365e14fc86ce5a60)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java	(date 1747643471606)
+@@ -18,21 +18,14 @@
+     private static Player playerOne;
+     private static Player playerTwo;
+     private static Player currentPlayer;
++    private boolean playerOneInCheck;
++    private boolean playerTwoInCheck;
+     private APiece[][] board = new APiece[8][8];
+     private List<APiece> aPieceList = new ArrayList<>();
+     private PieceDesign selectedPieceDesign;
+     private Template selectedTemplate;
+ 
+-
+-    private Color ACurrentPlayer;
+-    private boolean whiteInCheck;
+-    private boolean blackInCheck;
+-
+     public TurnManager() {
+-        this.ACurrentPlayer = Color.WHITE;
+-        this.whiteInCheck = false;
+-        this.blackInCheck = false;
+-        // A moi
+         selectedPieceDesign = new PieceDesign("Default", 700,"/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne");
+         selectedTemplate = new Template("Template1", 1200,"#fdffcf","orange");
+     }
+@@ -41,7 +34,7 @@
+      * Passe au tour du joueur suivant.
+      */
+     public void nextTurn() {
+-        ACurrentPlayer = getNextPlayer();
++        currentPlayer = getNextPlayer();
+     }
+ 
+     /**
+@@ -49,8 +42,8 @@
+      *
+      * @return Color.WHITE ou Color.BLACK
+      */
+-    public Color getCurrentPlayer() {
+-        return ACurrentPlayer;
++    public Player getCurrentPlayer() {
++        return currentPlayer;
+     }
+ 
+     public static Player getPlayerOne() {
+@@ -110,8 +103,8 @@
+      *
+      * @return Color opposée à currentPlayer
+      */
+-    public Color getNextPlayer() {
+-        return ACurrentPlayer.equals(Color.WHITE) ? Color.BLACK : Color.WHITE;
++    public Player getNextPlayer() {
++        return currentPlayer.equals(playerOne) ? playerTwo : playerOne;
+     }
+ 
+     /**
+@@ -120,7 +113,7 @@
+      * @return true si le joueur est en échec
+      */
+     public boolean isCurrentPlayerInCheck() {
+-        return isPlayerInCheck(ACurrentPlayer);
++        return isPlayerInCheck(currentPlayer);
+     }
+ 
+     /**
+@@ -131,28 +124,28 @@
+      */
+     public void setPlayerInCheck(Color playerColor, boolean isInCheck) {
+         if (playerColor.equals(Color.WHITE)) {
+-            whiteInCheck = isInCheck;
++            playerOneInCheck = isInCheck;
+         } else if (playerColor.equals(Color.BLACK)) {
+-            blackInCheck = isInCheck;
++            playerTwoInCheck = isInCheck;
+         }
+     }
+ 
+     /**
+      * Vérifie si un joueur spécifique est en échec.
+      *
+-     * @param playerColor Couleur du joueur
++     * @param player joueur concerné
+      * @return true si ce joueur est en échec
+      */
+-    public boolean isPlayerInCheck(Color playerColor) {
+-        return playerColor.equals(Color.WHITE) ? whiteInCheck : blackInCheck;
++    public boolean isPlayerInCheck(Player player) {
++        return player.equals(playerOne) ? playerOneInCheck : playerTwoInCheck;
+     }
+ 
+     /**
+      * Réinitialise le manager à son état initial.
+      */
+     public void reset() {
+-        ACurrentPlayer = Color.WHITE;
+-        whiteInCheck = false;
+-        blackInCheck = false;
++        currentPlayer = playerOne;
++        playerOneInCheck = false;
++        playerTwoInCheck = false;
+     }
+ }
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe;\n\nimport eseo.cpoo.jfx.echecpointexe.model.APiece;\nimport javafx.event.ActionEvent;\nimport javafx.fxml.FXML;\nimport javafx.fxml.FXMLLoader;\nimport javafx.geometry.Point2D;\nimport javafx.scene.Node;\nimport javafx.scene.Parent;\nimport javafx.scene.Scene;\nimport javafx.scene.control.Button;\nimport javafx.scene.control.Label;\nimport javafx.scene.control.TextArea;\nimport javafx.scene.image.Image;\nimport javafx.scene.layout.GridPane;\nimport javafx.scene.layout.StackPane;\nimport javafx.scene.paint.Color;\n\nimport eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;\nimport eseo.cpoo.jfx.echecpointexe.BoardAction.KingDetector;\nimport eseo.cpoo.jfx.echecpointexe.utils.ImageHelper;\nimport eseo.cpoo.jfx.echecpointexe.helper.BoardInitializer;\nimport eseo.cpoo.jfx.echecpointexe.helper.GridManager;\nimport javafx.scene.shape.Circle;\nimport javafx.stage.Stage;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n/**\n * Contrôleur principal pour la gestion de l'échiquier dans l'application JavaFX.\n * Gère l'initialisation du plateau, les interactions utilisateur, le placement et\n * les déplacements des pièces, ainsi que la détection des situations de jeu comme\n * l'échec et l'échec et mat.\n */\npublic class ChessBoardController {\n\n    @FXML\n    GridPane chessGrid; // Grille représentant le plateau d'échecs\n    @FXML\n    TextArea logBox;    // Zone d'affichage des logs\n    @FXML\n    Label statusLabel;  // Indicateur du joueur actif\n    @FXML\n    private Button shopButton;\n    @FXML\n    private Button inventoryButton;\n    @FXML\n    private Button rankButton;\n    @FXML\n    private Button exitButton;\n\n    private TurnManager turnManager;\n\n    APiece selectedAPiece;\n    Button selectedButton;\n    List<Circle> possibilities = new ArrayList<>();\n\n    /**\n     * Initialisation de la grille par les helper (compartimentation des méthodes et object à générer)\n     * Affiche un log de fin d'initialisation\n     */\n    @FXML\n    public void initialize() {\n        // Lorsqu'il s'agit d'une nouvelle partie\n        if (turnManager == null) {\n            turnManager = new TurnManager();\n            GridManager.generateChessGrid(chessGrid, turnManager.getSelectedTemplate().getFirstColor(), turnManager.getSelectedTemplate().getSecondColor());\n            BoardInitializer.placeAllPiecesInitialisation(turnManager.getBoard(), chessGrid, this::setAPieceOnSquare);\n        }\n\n//        GridManager.generateChessGrid(chessGrid);\n//        BoardInitializer.placeAllPieces(turnManager.getBoard(), chessGrid, this::setAPieceOnSquare);\n        addClickHandlers();\n        updateStatus();\n\n        ImageHelper.setImageToButton(new Image(getClass().getResourceAsStream(\"/eseo/cpoo/jfx/echecpointexe/images/icon/shop.png\")), shopButton);\n        ImageHelper.setImageToButton(new Image(getClass().getResourceAsStream(\"/eseo/cpoo/jfx/echecpointexe/images/icon/rules.png\")), inventoryButton);\n        ImageHelper.setImageToButton(new Image(getClass().getResourceAsStream(\"/eseo/cpoo/jfx/echecpointexe/images/icon/trophy.png\")), rankButton);\n        ImageHelper.setImageToButton(new Image(getClass().getResourceAsStream(\"/eseo/cpoo/jfx/echecpointexe/images/icon/exit.png\")), exitButton);\n\n        log(\"0 Initialisation terminée\");\n    }\n\n    @FXML\n    void onShopButtonClicked(ActionEvent event) {\n        try {\n            //Navigation\n            FXMLLoader shopView = new FXMLLoader(getClass().getResource(\"/eseo/cpoo/jfx/echecpointexe/shop-view.fxml\"));\n            Parent shop = shopView.load();\n            ShopController controller = shopView.getController();\n            controller.setTurnManager(turnManager);\n            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();\n            stage.setScene(new Scene(shop));\n            stage.setTitle(\"EchecpointExe - Boutique\");\n        } catch (Exception e) {\n            e.printStackTrace();\n        }\n    }\n\n    @FXML\n    void onInventoryButtonClicked(ActionEvent event) {\n        try {\n            //Navigation\n            FXMLLoader inventoryView = new FXMLLoader(getClass().getResource(\"/eseo/cpoo/jfx/echecpointexe/inventory-view.fxml\"));\n            Parent inventory = inventoryView.load();\n            InventoryController controller = inventoryView.getController();\n            controller.setTurnManager(turnManager);\n            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();\n            stage.setScene(new Scene(inventory));\n            stage.setTitle(\"EchecpointExe - Inventaire\");\n        } catch (Exception e) {\n            e.printStackTrace();\n        }\n    }\n\n    private void updateStatus() {\n        String colorName = turnManager.getCurrentPlayer().equals(Color.WHITE) ? \"Blanc\" : \"Noir\";\n        statusLabel.setText(\"<=\\u003e Tour du joueur : \" + colorName);\n    }\n\n    private Button getButtonAt(int col, int row) {\n        return GridManager.getButtonAt(chessGrid, col, row);\n    }\n\n    private Circle getCircleAt(int col, int row) {\n        return GridManager.getCircleAt(chessGrid, col, row);\n    }\n\n    private void setAPieceOnSquare(APiece piece, Button button) {\n        if (button != null && piece.getRenderUrl() != null) {\n            try {\n                button.setGraphic(ImageHelper.createImageView(piece.getRenderUrl()));\n            } catch (IllegalArgumentException | NullPointerException e) {\n                log(\"X Erreur image : \" + e.getMessage());\n            }\n        }\n    }\n\n    private void clearSquare(Button button) {\n        if (button != null) {\n            button.setGraphic(null);\n        }\n    }\n\n    private void addClickHandlers() {\n        for (Node node : chessGrid.getChildren()) {\n            if (node instanceof StackPane stackPane) {\n                for (Node child : stackPane.getChildren()) {\n                    if (child instanceof Button button) {\n                        button.setOnAction(e -> {\n                            int col = GridPane.getColumnIndex(stackPane) != null ? GridPane.getColumnIndex(stackPane) : 0;\n                            int row = GridPane.getRowIndex(stackPane) != null ? GridPane.getRowIndex(stackPane) : 0;\n                            handleClick(col, row, button);\n                        });\n                    }\n                }\n            }\n\n        }\n    }\n\n    /**\n     * Gère un clic utilisateur sur l'échiquier.\n     * @param col colonne cliquée\n     * @param row ligne cliquée\n     * @param button bouton cliqué\n     */\n    void handleClick(int col, int row, Button button) {\n        if (selectedAPiece == null) {\n            handleSelection(col, row, button);\n        } else {\n            handleMove(col, row, button);\n        }\n    }\n\n    /**\n     * Traite la sélection d'une pièce sur la case donnée.\n     * @param col colonne sélectionnée\n     * @param row ligne sélectionnée\n     * @param button bouton de la case\n     */\n    private void handleSelection(int col, int row, Button button) {\n        APiece clickedPiece = turnManager.getBoard()[row][col];\n        if (clickedPiece != null && clickedPiece.getColor().equals(turnManager.getCurrentPlayer())) {\n            selectedAPiece = clickedPiece;\n            selectedButton = button;\n            selectedAPiece.findValidDestinations(turnManager.getBoard());\n            selectedAPiece.getValidDestinations().forEach(p -> {\n                        log(\"✔\uFE0F \" + selectedAPiece.getType() + \" peut aller en : \" + (int) p.getX() + \", \" + (int) p.getY());\n                        Circle destination = getCircleAt((int) p.getX(), (int) p.getY());\n                        possibilities.add(destination);\n                        destination.setVisible(true);\n                    }\n            );\n        } else {\n            log(\"! Ce n'est pas à cette couleur de jouer !\");\n        }\n    }\n\n    private void handleMove(int col, int row, Button button) {\n        selectedAPiece.findValidDestinations(turnManager.getBoard());\n        boolean isValidMove = selectedAPiece.getValidDestinations().stream()\n                .anyMatch(p -> (int) p.getX() == col && (int) p.getY() == row);\n\n        if (isInCheckAfterMove(col, row)) {\n            log(\"⛔ Ce coup ne résout pas l'échec !\");\n            clearSelection();\n            return;\n        }\n\n        if (isValidMove) {\n            performMove(col, row, button);\n        } else {\n            log(\"! Mouvement non autorisé !\");\n        }\n\n        clearSelection();\n    }\n\n    private boolean isInCheckAfterMove(int col, int row) {\n        Color currentPlayer = turnManager.getCurrentPlayer();\n        if (!KingDetector.isCheck(turnManager.getBoard(), currentPlayer)) {return false;}\n\n        Point2D from = selectedAPiece.getPosition();\n        APiece backup = turnManager.getBoard()[row][col];\n\n        turnManager.getBoard()[(int) from.getY()][(int) from.getX()] = null;\n        turnManager.getBoard()[row][col] = selectedAPiece;\n        selectedAPiece.setPosition(new Point2D(col, row));\n\n        boolean stillInCheck = KingDetector.isCheck(turnManager.getBoard(), currentPlayer);\n\n        turnManager.getBoard()[(int) from.getY()][(int) from.getX()] = selectedAPiece;\n        turnManager.getBoard()[row][col] = backup;\n        selectedAPiece.setPosition(from);\n\n        return stillInCheck;\n    }\n\n    private void performMove(int col, int row, Button button) {\n        Point2D oldPos = selectedAPiece.getPosition();\n        int startX = (int) oldPos.getX();\n        int startY = (int) oldPos.getY();\n\n        clearSquare(selectedButton);\n        APiece target = turnManager.getBoard()[row][col];\n\n        if (target != null && !target.getColor().equals(selectedAPiece.getColor())) {\n            APiece.tryCapture(turnManager.getBoard(), startX, startY, col, row);\n            log(\"Capture !\");\n        } else {\n            turnManager.getBoard()[startY][startX] = null;\n            selectedAPiece.setPosition(new Point2D(col, row));\n            turnManager.getBoard()[row][col] = selectedAPiece;\n            log(\"=> Déplacement effectué.\");\n        }\n\n        setAPieceOnSquare(selectedAPiece, button);\n        if (selectedAPiece.isPawn()) {\n            selectedAPiece.markAsMoved();\n            int destRow = (int) selectedAPiece.getY();\n            boolean isWhite = selectedAPiece.getColor().equals(Color.WHITE);\n\n            if ((isWhite && destRow == 0) || (!isWhite && destRow == 7)) {\n                try {\n                    FXMLLoader loader = new FXMLLoader(getClass().getResource(\"/eseo/cpoo/jfx/echecpointexe/promotion-view.fxml\"));\n                    Parent root = loader.load();\n\n                    PromotionController controller = loader.getController();\n                    controller.setColor(isWhite);\n\n                    Stage stage = new Stage();\n                    stage.setTitle(\"Promotion du pion\");\n                    stage.setScene(new Scene(root));\n                    stage.showAndWait();\n\n                    String choice = controller.getChosenPiece();\n                    APiece newPiece = switch (choice) {\n                        case \"queen\" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Queen(selectedAPiece.getColor());\n                        case \"rook\" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Rook(selectedAPiece.getColor());\n                        case \"bishop\" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Bishop(selectedAPiece.getColor());\n                        case \"knight\" -> new eseo.cpoo.jfx.echecpointexe.model.pieces.Knight(selectedAPiece.getColor());\n                        default -> selectedAPiece; // fallback\n                    };\n                    newPiece.setPosition(selectedAPiece.getPosition());\n                    turnManager.getBoard()[(int) newPiece.getY()][(int) newPiece.getX()] = newPiece;\n                    setAPieceOnSquare(newPiece, button);\n\n                } catch (Exception e) {\n                    log(\"Erreur lors de la promotion : \" + e.getMessage());\n                    e.printStackTrace();\n                }\n            }\n        }\n\n\n                    possibilities.forEach(circle -> circle.setVisible(false));\n        possibilities.clear();\n\n        handlePostMove();\n    }\n\n    private void handlePostMove() {\n        Color nextPlayer = turnManager.getNextPlayer();\n\n        if (KingDetector.isCheckMate(turnManager.getBoard(), nextPlayer)) {\n            log(\"\uD83D\uDC80 Échec et mat pour le joueur \" + (nextPlayer.equals(Color.WHITE) ? \"blanc\" : \"noir\") + \" !\");\n            disableBoard();\n        } else if (KingDetector.isCheck(turnManager.getBoard(), nextPlayer)) {\n            log(\"⚠\uFE0F Le roi \" + (nextPlayer.equals(Color.WHITE) ? \"blanc\" : \"noir\") + \" est en échec !\");\n        }\n\n        turnManager.nextTurn();\n        updateStatus();\n    }\n\n    private void clearSelection() {\n        selectedAPiece = null;\n        selectedButton = null;\n    }\n\n    void disableBoard() {\n        for (Node node : chessGrid.getChildren()) {\n            if (node instanceof Button button) {\n                button.setDisable(true);\n            }\n        }\n    }\n\n    public void getStartedGame(TurnManager turnManager) {\n        this.turnManager = turnManager;\n        chessGrid.getChildren().clear();\n        GridManager.generateChessGrid(chessGrid, turnManager.getSelectedTemplate().getFirstColor(), turnManager.getSelectedTemplate().getSecondColor());\n        BoardInitializer.placeAllPieces(turnManager.getBoard(), chessGrid, this::setAPieceOnSquare);\n        addClickHandlers();\n    }\n\n    private void log(String message) {\n        if (logBox != null) {\n            logBox.appendText(message + \"\\n\");\n        } else {\n            System.out.println(\"LOG: \" + message);\n        }\n    }\n\n}\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java	(revision 69e8f48244cd3297ed4375c3365e14fc86ce5a60)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java	(date 1747643471606)
+@@ -1,6 +1,7 @@
+ package eseo.cpoo.jfx.echecpointexe;
+ 
+ import eseo.cpoo.jfx.echecpointexe.model.APiece;
++import eseo.cpoo.jfx.echecpointexe.model.player.Player;
+ import javafx.event.ActionEvent;
+ import javafx.fxml.FXML;
+ import javafx.fxml.FXMLLoader;
+@@ -182,7 +183,7 @@
+      */
+     private void handleSelection(int col, int row, Button button) {
+         APiece clickedPiece = turnManager.getBoard()[row][col];
+-        if (clickedPiece != null && clickedPiece.getColor().equals(turnManager.getCurrentPlayer())) {
++        if (clickedPiece != null && turnManager.getCurrentPlayer().getPieces().contains(clickedPiece)) {
+             selectedAPiece = clickedPiece;
+             selectedButton = button;
+             selectedAPiece.findValidDestinations(turnManager.getBoard());
+@@ -219,7 +220,7 @@
+     }
+ 
+     private boolean isInCheckAfterMove(int col, int row) {
+-        Color currentPlayer = turnManager.getCurrentPlayer();
++        Player currentPlayer = turnManager.getCurrentPlayer();
+         if (!KingDetector.isCheck(turnManager.getBoard(), currentPlayer)) {return false;}
+ 
+         Point2D from = selectedAPiece.getPosition();
+@@ -302,7 +303,7 @@
+     }
+ 
+     private void handlePostMove() {
+-        Color nextPlayer = turnManager.getNextPlayer();
++        Player nextPlayer = turnManager.getNextPlayer();
+ 
+         if (KingDetector.isCheckMate(turnManager.getBoard(), nextPlayer)) {
+             log("💀 Échec et mat pour le joueur " + (nextPlayer.equals(Color.WHITE) ? "blanc" : "noir") + " !");
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"AutoImportSettings\">\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\n  </component>\n  <component name=\"ChangeListManager\">\n    <list default=\"true\" id=\"4ac4a5c9-deb8-429f-9b7e-dca504f59bcf\" name=\"Changes\" comment=\"Magasin et inventaire (non achevé)\">\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/PromotionController.java\" afterDir=\"false\" />\n      <change afterPath=\"$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/promotion-view.fxml\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/.idea/workspace.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java\" afterDir=\"false\" />\n    </list>\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\n  </component>\n  <component name=\"ExternalProjectsData\">\n    <projectState path=\"$PROJECT_DIR$\">\n      <ProjectState />\n    </projectState>\n  </component>\n  <component name=\"ExternalProjectsManager\">\n    <system id=\"GRADLE\">\n      <state>\n        <task path=\"$PROJECT_DIR$\">\n          <activation />\n        </task>\n        <projects_view>\n          <tree_state>\n            <expand>\n              <path>\n                <item name=\"\" type=\"6a2764b6:ExternalProjectsStructure$RootNode\" />\n                <item name=\"EchecPointExe\" type=\"f1a62948:ProjectNode\" />\n              </path>\n            </expand>\n            <select />\n          </tree_state>\n        </projects_view>\n      </state>\n    </system>\n  </component>\n  <component name=\"FileTemplateManagerImpl\">\n    <option name=\"RECENT_TEMPLATES\">\n      <list>\n        <option value=\"Enum\" />\n        <option value=\"JavaFXApplication\" />\n        <option value=\"CSS File\" />\n        <option value=\"UML Sequence\" />\n        <option value=\"Class\" />\n        <option value=\"FxmlFile\" />\n      </list>\n    </option>\n  </component>\n  <component name=\"Git.Settings\">\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\n      <map>\n        <entry key=\"$PROJECT_DIR$\" value=\"dev-hugo\" />\n      </map>\n    </option>\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\n  </component>\n  <component name=\"ProjectColorInfo\">{\n  &quot;associatedIndex&quot;: 6\n}</component>\n  <component name=\"ProjectId\" id=\"2wEps20Blp0GmulwBQi52L3zFX6\" />\n  <component name=\"ProjectLevelVcsManager\">\n    <ConfirmationsSetting value=\"2\" id=\"Add\" />\n  </component>\n  <component name=\"ProjectViewState\">\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\n    <option name=\"showLibraryContents\" value=\"true\" />\n  </component>\n  <component name=\"PropertiesComponent\">{\n  &quot;keyToString&quot;: {\n    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,\n    &quot;Application.ChessBoardApplication.executor&quot;: &quot;Run&quot;,\n    &quot;Application.ChessboardApplication.executor&quot;: &quot;Run&quot;,\n    &quot;DefaultPlantUmlFileTemplate&quot;: &quot;UML Sequence&quot;,\n    &quot;Gradle.Build EchecPointExe.executor&quot;: &quot;Run&quot;,\n    &quot;Gradle.EchecPointExe [:ChessBoardApplication.main()].executor&quot;: &quot;Run&quot;,\n    &quot;Gradle.EchecPointExe [:MainApplication.main()].executor&quot;: &quot;Run&quot;,\n    &quot;Gradle.EchecPointExe [:PlayerFormApplication.main()].executor&quot;: &quot;Run&quot;,\n    &quot;Gradle.EchecPointExe [:PlayersApplication.main()].executor&quot;: &quot;Run&quot;,\n    &quot;Gradle.EchecPointExe [:ShopApplication.main()].executor&quot;: &quot;Run&quot;,\n    &quot;Notification.DisplayName-DoNotAsk-WindowsDefender&quot;: &quot;Microsoft Defender configuration&quot;,\n    &quot;Notification.DoNotAsk-WindowsDefender&quot;: &quot;true&quot;,\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\n    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,\n    &quot;git-widget-placeholder&quot;: &quot;finalisation&quot;,\n    &quot;last_opened_file_path&quot;: &quot;C:/Users/hblan/Documents/CoursEseo/Java/Tests/Personne&quot;,\n    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,\n    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,\n    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,\n    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,\n    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,\n    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,\n    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,\n    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,\n    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,\n    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.JavaFX&quot;,\n    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;\n  }\n}</component>\n  <component name=\"RecentsManager\">\n    <key name=\"CopyFile.RECENT_KEYS\">\n      <recent name=\"C:\\Users\\hblan\\Documents\\ESEO\\Java\\EchecPointExe\\src\\main\\resources\\eseo\\cpoo\\jfx\\echecpointexe\" />\n    </key>\n    <key name=\"MoveFile.RECENT_KEYS\">\n      <recent name=\"C:\\Users\\hblan\\Documents\\ESEO\\Java\\EchecPointExe\\src\\main\\resources\\eseo\\cpoo\\jfx\\echecpointexe\" />\n    </key>\n  </component>\n  <component name=\"RunManager\" selected=\"Application.MainApplication\">\n    <configuration name=\"ChessBoardApplication\" type=\"Application\" factoryName=\"Application\">\n      <option name=\"MAIN_CLASS_NAME\" value=\"eseo.cpoo.jfx.echecpointexe.ChessBoardApplication\" />\n      <module name=\"EchecPointExe.main\" />\n      <method v=\"2\">\n        <option name=\"Make\" enabled=\"true\" />\n      </method>\n    </configuration>\n    <configuration name=\"MainApplication\" type=\"Application\" factoryName=\"Application\" temporary=\"true\" nameIsGenerated=\"true\">\n      <option name=\"MAIN_CLASS_NAME\" value=\"eseo.cpoo.jfx.echecpointexe.MainApplication\" />\n      <module name=\"EchecPointExe.main\" />\n      <extension name=\"coverage\">\n        <pattern>\n          <option name=\"PATTERN\" value=\"eseo.cpoo.jfx.echecpointexe.*\" />\n          <option name=\"ENABLED\" value=\"true\" />\n        </pattern>\n      </extension>\n      <method v=\"2\">\n        <option name=\"Make\" enabled=\"true\" />\n      </method>\n    </configuration>\n    <configuration name=\"ShopApplication\" type=\"Application\" factoryName=\"Application\" temporary=\"true\" nameIsGenerated=\"true\">\n      <option name=\"MAIN_CLASS_NAME\" value=\"eseo.cpoo.jfx.echecpointexe.ShopApplication\" />\n      <module name=\"EchecPointExe.main\" />\n      <extension name=\"coverage\">\n        <pattern>\n          <option name=\"PATTERN\" value=\"eseo.cpoo.jfx.echecpointexe.*\" />\n          <option name=\"ENABLED\" value=\"true\" />\n        </pattern>\n      </extension>\n      <method v=\"2\">\n        <option name=\"Make\" enabled=\"true\" />\n      </method>\n    </configuration>\n    <configuration default=\"true\" type=\"JetRunConfigurationType\">\n      <module name=\"Projet\" />\n      <method v=\"2\">\n        <option name=\"Make\" enabled=\"true\" />\n      </method>\n    </configuration>\n    <configuration default=\"true\" type=\"KotlinStandaloneScriptRunConfigurationType\">\n      <module name=\"Projet\" />\n      <option name=\"filePath\" />\n      <method v=\"2\" />\n    </configuration>\n    <list>\n      <item itemvalue=\"Application.ChessBoardApplication\" />\n      <item itemvalue=\"Application.MainApplication\" />\n      <item itemvalue=\"Application.ShopApplication\" />\n    </list>\n    <recent_temporary>\n      <list>\n        <item itemvalue=\"Application.MainApplication\" />\n        <item itemvalue=\"Application.ShopApplication\" />\n      </list>\n    </recent_temporary>\n  </component>\n  <component name=\"SharedIndexes\">\n    <attachedChunks>\n      <set>\n        <option value=\"bundled-jdk-9f38398b9061-39b83d9b5494-intellij.indexing.shared.core-IU-241.19416.15\" />\n        <option value=\"bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-IU-241.19416.15\" />\n      </set>\n    </attachedChunks>\n  </component>\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\n  <component name=\"TaskManager\">\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\n      <changelist id=\"4ac4a5c9-deb8-429f-9b7e-dca504f59bcf\" name=\"Changes\" comment=\"\" />\n      <created>1745616790415</created>\n      <option name=\"number\" value=\"Default\" />\n      <option name=\"presentableId\" value=\"Default\" />\n      <updated>1745616790415</updated>\n      <workItem from=\"1745616791590\" duration=\"202000\" />\n      <workItem from=\"1745617005363\" duration=\"278000\" />\n      <workItem from=\"1746698604896\" duration=\"578000\" />\n      <workItem from=\"1746739031824\" duration=\"6946000\" />\n      <workItem from=\"1746786156982\" duration=\"818000\" />\n      <workItem from=\"1746787000630\" duration=\"6699000\" />\n      <workItem from=\"1746870526864\" duration=\"17314000\" />\n      <workItem from=\"1746968897763\" duration=\"3368000\" />\n      <workItem from=\"1746996562159\" duration=\"3369000\" />\n      <workItem from=\"1747029914414\" duration=\"9734000\" />\n      <workItem from=\"1747074666816\" duration=\"68000\" />\n      <workItem from=\"1747127359930\" duration=\"2186000\" />\n      <workItem from=\"1747487153315\" duration=\"10817000\" />\n      <workItem from=\"1747564241418\" duration=\"8046000\" />\n    </task>\n    <task id=\"LOCAL-00001\" summary=\"Renommage des packages\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1746703502299</created>\n      <option name=\"number\" value=\"00001\" />\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1746703502299</updated>\n    </task>\n    <task id=\"LOCAL-00002\" summary=\"Afficher les zones jouables\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1746746007465</created>\n      <option name=\"number\" value=\"00002\" />\n      <option name=\"presentableId\" value=\"LOCAL-00002\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1746746007465</updated>\n    </task>\n    <task id=\"LOCAL-00003\" summary=\"Premier ajout du magasin et de l'inventaire (non achevé)\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1746999967489</created>\n      <option name=\"number\" value=\"00003\" />\n      <option name=\"presentableId\" value=\"LOCAL-00003\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1746999967489</updated>\n    </task>\n    <task id=\"LOCAL-00004\" summary=\"Magasin et inventaire (non achevé)\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1747490629336</created>\n      <option name=\"number\" value=\"00004\" />\n      <option name=\"presentableId\" value=\"LOCAL-00004\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1747490629336</updated>\n    </task>\n    <option name=\"localTasksCounter\" value=\"5\" />\n    <servers />\n  </component>\n  <component name=\"TypeScriptGeneratedFilesManager\">\n    <option name=\"version\" value=\"3\" />\n  </component>\n  <component name=\"VcsManagerConfiguration\">\n    <option name=\"ADD_EXTERNAL_FILES_SILENTLY\" value=\"true\" />\n    <MESSAGE value=\"FEAT : creation des pions(sans render)\" />\n    <MESSAGE value=\"Renommage des packages\" />\n    <MESSAGE value=\"Afficher les zones jouables\" />\n    <MESSAGE value=\"Premier ajout du magasin et de l'inventaire (non achevé)\" />\n    <MESSAGE value=\"Magasin et inventaire (non achevé)\" />\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"Magasin et inventaire (non achevé)\" />\n  </component>\n  <component name=\"XDebuggerManager\">\n    <breakpoint-manager>\n      <breakpoints>\n        <line-breakpoint enabled=\"true\" type=\"java-line\">\n          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java</url>\n          <line>176</line>\n          <option name=\"timeStamp\" value=\"36\" />\n        </line-breakpoint>\n      </breakpoints>\n    </breakpoint-manager>\n  </component>\n  <component name=\"XSLT-Support.FileAssociations.UIState\">\n    <expand />\n    <select />\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 69e8f48244cd3297ed4375c3365e14fc86ce5a60)
++++ b/.idea/workspace.xml	(date 1747643492774)
+@@ -5,10 +5,76 @@
+   </component>
+   <component name="ChangeListManager">
+     <list default="true" id="4ac4a5c9-deb8-429f-9b7e-dca504f59bcf" name="Changes" comment="Magasin et inventaire (non achevé)">
+-      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/PromotionController.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/promotion-view.fxml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/UML/FinalDiagram.puml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_bishop_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_bishop_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_king_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_king_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_knight_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_knight_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_pawn_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_pawn_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_queen_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_queen_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_rook_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_rook_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_bishop_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_bishop_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_king_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_king_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_knight_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_knight_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_pawn_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_pawn_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_queen_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_queen_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_rook_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree/Chess_rook_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_bishop_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_bishop_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_king_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_king_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_knight_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_knight_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_pawn_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_pawn_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_queen_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_queen_white.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_rook_black.png" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo/Chess_rook_white.png" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/InventoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/InventoryController.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ShopController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ShopController.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/factory/PieceFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/factory/PieceFactory.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializer.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/GridManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/GridManager.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/InventoryManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/InventoryManager.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManager.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/APiece.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/APiece.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Bishop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Bishop.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/King.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/King.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Knight.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Knight.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Pawn.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Pawn.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Queen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Queen.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Rook.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Rook.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_bishop_black.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_bishop_white.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_king_black.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_king_white.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_knight_black.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_knight_white.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_pawn_black.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_pawn_white.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_queen_black.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_queen_white.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_rook_black.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/images/Chess_rook_white.png" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/inventory-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/inventory-view.fxml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/shop-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/shop-view.fxml" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -43,12 +109,12 @@
+   <component name="FileTemplateManagerImpl">
+     <option name="RECENT_TEMPLATES">
+       <list>
++        <option value="FxmlFile" />
+         <option value="Enum" />
+         <option value="JavaFXApplication" />
++        <option value="Class" />
+         <option value="CSS File" />
+         <option value="UML Sequence" />
+-        <option value="Class" />
+-        <option value="FxmlFile" />
+       </list>
+     </option>
+   </component>
+@@ -64,7 +130,7 @@
+   &quot;associatedIndex&quot;: 6
+ }</component>
+   <component name="ProjectId" id="2wEps20Blp0GmulwBQi52L3zFX6" />
+-  <component name="ProjectLevelVcsManager">
++  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+     <ConfirmationsSetting value="2" id="Add" />
+   </component>
+   <component name="ProjectViewState">
+@@ -143,17 +209,6 @@
+       <method v="2">
+         <option name="Make" enabled="true" />
+       </method>
+-    </configuration>
+-    <configuration default="true" type="JetRunConfigurationType">
+-      <module name="Projet" />
+-      <method v="2">
+-        <option name="Make" enabled="true" />
+-      </method>
+-    </configuration>
+-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+-      <module name="Projet" />
+-      <option name="filePath" />
+-      <method v="2" />
+     </configuration>
+     <list>
+       <item itemvalue="Application.ChessBoardApplication" />
+Index: src/main/java/eseo/cpoo/jfx/echecpointexe/model/player/Player.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package eseo.cpoo.jfx.echecpointexe.model.player;\n\nimport eseo.cpoo.jfx.echecpointexe.model.article.Article;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class Player {\n\n    private String nickname;\n\n    private int elo;\n\n    private League league;\n\n    private int coins;\n\n    private List<Article> articles;\n\n    public Player(String nickname) {\n        this.nickname = nickname;\n        this.elo = 0;\n        this.league = League.BRONZE;\n        this.coins = 0;\n        this.articles = new ArrayList<Article>();\n    }\n\n    public Player(String nickname, int elo, League league, int coins, List<Article> articles) {\n        this.nickname = nickname;\n        this.elo = elo;\n        this.league = league;\n        this.coins = coins;\n        this.articles = articles;\n\n    }\n\n    public String getNickname() {\n        return nickname;\n    }\n\n    public void setNickname(String nickname) {\n        this.nickname = nickname;\n    }\n\n    public int getElo() {\n        return elo;\n    }\n\n    public void setElo(int elo) {\n        this.elo = elo;\n    }\n\n    public League getLeague() {\n        return league;\n    }\n\n    public void setLeague(League league) {\n        this.league = league;\n    }\n\n    public int getCoins() {\n        return coins;\n    }\n\n    public void setCoins(int coins) {\n        this.coins = coins;\n    }\n\n    public List<Article> getArticles() {\n        return articles;\n    }\n\n    public void setArticles(List<Article> articles) {\n        this.articles = articles;\n    }\n\n    public void addArticle(Article article) {\n        this.articles.add(article);\n    }\n}\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/eseo/cpoo/jfx/echecpointexe/model/player/Player.java b/src/main/java/eseo/cpoo/jfx/echecpointexe/model/player/Player.java
+--- a/src/main/java/eseo/cpoo/jfx/echecpointexe/model/player/Player.java	(revision 69e8f48244cd3297ed4375c3365e14fc86ce5a60)
++++ b/src/main/java/eseo/cpoo/jfx/echecpointexe/model/player/Player.java	(date 1747643471607)
+@@ -1,5 +1,6 @@
+ package eseo.cpoo.jfx.echecpointexe.model.player;
+ 
++import eseo.cpoo.jfx.echecpointexe.model.APiece;
+ import eseo.cpoo.jfx.echecpointexe.model.article.Article;
+ 
+ import java.util.ArrayList;
+@@ -17,6 +18,8 @@
+ 
+     private List<Article> articles;
+ 
++    private List<APiece> pieces;
++
+     public Player(String nickname) {
+         this.nickname = nickname;
+         this.elo = 0;
+@@ -77,4 +80,12 @@
+     public void addArticle(Article article) {
+         this.articles.add(article);
+     }
++
++    public List<APiece> getPieces() {
++        return pieces;
++    }
++
++    public void setPieces(List<APiece> pieces) {
++        this.pieces = pieces;
++    }
+ }

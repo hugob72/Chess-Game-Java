@@ -1,4 +1,4 @@
-package eseo.cpoo.jfx.echecpointexe.object;
+package eseo.cpoo.jfx.echecpointexe.model;
 
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
@@ -89,9 +89,8 @@ public abstract class APiece {
     /**
      * Détermine dynamiquement l'URL de rendu selon le type et la couleur.
      */
-    public void setRenderUrl() {
-        String colorName = (Color.BLACK.equals(this.color)) ? "black" : "white";
-        this.renderUrl = "/eseo/cpoo/jfx/echecpointexe/images/Chess_" + this.getType() + "_" + colorName + ".png";
+    public void setRenderUrl(String url) {
+        this.renderUrl = url;
     }
 
     /**
@@ -195,8 +194,6 @@ public abstract class APiece {
     protected boolean inBounds(int x, int y) {
         return x >= 0 && x < 8 && y >= 0 && y < 8;
     }
-
-    protected void calculateDestinations() {}
 
     /**
      * Tente de capturer une pièce ennemie à la position cible.

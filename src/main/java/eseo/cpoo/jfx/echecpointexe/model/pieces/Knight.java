@@ -1,6 +1,7 @@
-package eseo.cpoo.jfx.echecpointexe.object.Pieces;
+package eseo.cpoo.jfx.echecpointexe.model.pieces;
 
-import eseo.cpoo.jfx.echecpointexe.object.APiece;
+import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
 /**
@@ -16,7 +17,16 @@ public class Knight extends APiece {
     public Knight(Color color) {
         super("knight");
         this.setColor(color);
-        this.setRenderUrl();
+        String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
+        this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_knight_" + colorName + ".png");
+    }
+
+    public Knight(Color color, int x, int y) {
+        super("knight");
+        this.setColor(color);
+        this.setPosition(new Point2D(x, y));
+        String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
+        this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_knight_" + colorName + ".png");
     }
 
     /**
