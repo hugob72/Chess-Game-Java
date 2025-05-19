@@ -1,6 +1,7 @@
 package eseo.cpoo.jfx.echecpointexe;
 
 import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import eseo.cpoo.jfx.echecpointexe.model.player.Player;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -182,7 +183,7 @@ public class ChessBoardController {
      */
     private void handleSelection(int col, int row, Button button) {
         APiece clickedPiece = turnManager.getBoard()[row][col];
-        if (clickedPiece != null && clickedPiece.getColor().equals(turnManager.getCurrentPlayer())) {
+        if (clickedPiece != null && turnManager.getCurrentPlayer().getPieces().contains(clickedPiece)) {
             selectedAPiece = clickedPiece;
             selectedButton = button;
             selectedAPiece.findValidDestinations(turnManager.getBoard());
@@ -219,7 +220,7 @@ public class ChessBoardController {
     }
 
     private boolean isInCheckAfterMove(int col, int row) {
-        Color currentPlayer = turnManager.getCurrentPlayer();
+        Player currentPlayer = turnManager.getCurrentPlayer();
         if (!KingDetector.isCheck(turnManager.getBoard(), currentPlayer)) {return false;}
 
         Point2D from = selectedAPiece.getPosition();
@@ -268,7 +269,7 @@ public class ChessBoardController {
     }
 
     private void handlePostMove() {
-        Color nextPlayer = turnManager.getNextPlayer();
+        Player nextPlayer = turnManager.getNextPlayer();
 
         if (KingDetector.isCheckMate(turnManager.getBoard(), nextPlayer)) {
             log("💀 Échec et mat pour le joueur " + (nextPlayer.equals(Color.WHITE) ? "blanc" : "noir") + " !");

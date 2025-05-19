@@ -18,21 +18,14 @@ public class TurnManager {
     private static Player playerOne;
     private static Player playerTwo;
     private static Player currentPlayer;
+    private boolean playerOneInCheck;
+    private boolean playerTwoInCheck;
     private APiece[][] board = new APiece[8][8];
     private List<APiece> aPieceList = new ArrayList<>();
     private PieceDesign selectedPieceDesign;
     private Template selectedTemplate;
 
-
-    private Color ACurrentPlayer;
-    private boolean whiteInCheck;
-    private boolean blackInCheck;
-
     public TurnManager() {
-        this.ACurrentPlayer = Color.WHITE;
-        this.whiteInCheck = false;
-        this.blackInCheck = false;
-        // A moi
         selectedPieceDesign = new PieceDesign("Default", 700,"/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne");
         selectedTemplate = new Template("Template1", 1200,"#fdffcf","orange");
     }
@@ -41,7 +34,7 @@ public class TurnManager {
      * Passe au tour du joueur suivant.
      */
     public void nextTurn() {
-        ACurrentPlayer = getNextPlayer();
+        currentPlayer = getNextPlayer();
     }
 
     /**
@@ -49,8 +42,8 @@ public class TurnManager {
      *
      * @return Color.WHITE ou Color.BLACK
      */
-    public Color getCurrentPlayer() {
-        return ACurrentPlayer;
+    public Player getCurrentPlayer() {
+        return currentPlayer;
     }
 
     public static Player getPlayerOne() {
@@ -110,8 +103,8 @@ public class TurnManager {
      *
      * @return Color opposée à currentPlayer
      */
-    public Color getNextPlayer() {
-        return ACurrentPlayer.equals(Color.WHITE) ? Color.BLACK : Color.WHITE;
+    public Player getNextPlayer() {
+        return currentPlayer.equals(playerOne) ? playerTwo : playerOne;
     }
 
     /**
@@ -120,7 +113,7 @@ public class TurnManager {
      * @return true si le joueur est en échec
      */
     public boolean isCurrentPlayerInCheck() {
-        return isPlayerInCheck(ACurrentPlayer);
+        return isPlayerInCheck(currentPlayer);
     }
 
     /**
@@ -131,28 +124,28 @@ public class TurnManager {
      */
     public void setPlayerInCheck(Color playerColor, boolean isInCheck) {
         if (playerColor.equals(Color.WHITE)) {
-            whiteInCheck = isInCheck;
+            playerOneInCheck = isInCheck;
         } else if (playerColor.equals(Color.BLACK)) {
-            blackInCheck = isInCheck;
+            playerTwoInCheck = isInCheck;
         }
     }
 
     /**
      * Vérifie si un joueur spécifique est en échec.
      *
-     * @param playerColor Couleur du joueur
+     * @param player joueur concerné
      * @return true si ce joueur est en échec
      */
-    public boolean isPlayerInCheck(Color playerColor) {
-        return playerColor.equals(Color.WHITE) ? whiteInCheck : blackInCheck;
+    public boolean isPlayerInCheck(Player player) {
+        return player.equals(playerOne) ? playerOneInCheck : playerTwoInCheck;
     }
 
     /**
      * Réinitialise le manager à son état initial.
      */
     public void reset() {
-        ACurrentPlayer = Color.WHITE;
-        whiteInCheck = false;
-        blackInCheck = false;
+        currentPlayer = playerOne;
+        playerOneInCheck = false;
+        playerTwoInCheck = false;
     }
 }

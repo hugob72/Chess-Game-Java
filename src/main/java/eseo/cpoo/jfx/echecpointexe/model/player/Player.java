@@ -1,5 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe.model.player;
 
+import eseo.cpoo.jfx.echecpointexe.model.APiece;
 import eseo.cpoo.jfx.echecpointexe.model.article.Article;
 
 import java.util.ArrayList;
@@ -16,6 +17,8 @@ public class Player {
     private int coins;
 
     private List<Article> articles;
+
+    private List<APiece> pieces;
 
     public Player(String nickname) {
         this.nickname = nickname;
@@ -76,5 +79,13 @@ public class Player {
 
     public void addArticle(Article article) {
         this.articles.add(article);
+    }
+
+    public List<APiece> getPieces() {
+        return pieces;
+    }
+
+    public void setPieces(List<APiece> pieces) {
+        this.pieces = pieces;
     }
 }

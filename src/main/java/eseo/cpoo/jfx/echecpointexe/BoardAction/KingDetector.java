@@ -1,6 +1,7 @@
 package eseo.cpoo.jfx.echecpointexe.BoardAction;
 
 import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import eseo.cpoo.jfx.echecpointexe.model.player.Player;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
@@ -12,16 +13,16 @@ public final class KingDetector {
         // Empêche l'instanciation
     }
 
-    public static boolean isCheck(APiece[][] board, Color kingColor) {
-        Point2D kingPosition = findKing(board, kingColor);
+    public static boolean isCheck(APiece[][] board, Player player) {
+        Point2D kingPosition = findKing(board, player);
         if (kingPosition == null) {
-            System.out.println("❌ ERREUR : Le roi " + (kingColor == Color.WHITE ? "blanc" : "noir") + " est absent du plateau !");
+            System.out.println("❌ ERREUR : Le roi de " + player.getNickname() + " est absent du plateau !");
             return true; // Roi capturé = échec technique
         }
 
         for (APiece[] row : board) {
             for (APiece piece : row) {
-                if (piece != null && !piece.getColor().equals(kingColor)) {
+                if (piece != null && !piece.getColor().equals(player)) {
                     piece.findValidDestinations(board);
                     for (Point2D target : piece.getValidDestinations()) {
                         if (target.equals(kingPosition)) {
@@ -34,16 +35,16 @@ public final class KingDetector {
         return false;
     }
 
-    public static boolean isCheckMate(APiece[][] board, Color playerColor) {
-        if (!isCheck(board, playerColor)) return false;
+    public static boolean isCheckMate(APiece[][] board, Player player) {
+        if (!isCheck(board, player)) return false;
 
         for (APiece[] row : board) {
             for (APiece piece : row) {
-                if (piece != null && piece.getColor().equals(playerColor)) {
+                if (piece != null && piece.getColor().equals(player)) {
                     Point2D from = piece.getPosition();
                     piece.findValidDestinations(board);
                     for (Point2D to : piece.getValidDestinations()) {
-                        if (wouldEscapeCheck(board, piece, from, to, playerColor)) {
+                        if (wouldEscapeCheck(board, piece, from, to, player)) {
                             return false;
                         }
                     }
@@ -53,16 +54,16 @@ public final class KingDetector {
         return true;
     }
 
-    public static boolean isStalemate(APiece[][] board, Color playerColor) {
-        if (isCheck(board, playerColor)) return false;
+    public static boolean isStalemate(APiece[][] board, Player player) {
+        if (isCheck(board, player)) return false;
 
         for (APiece[] row : board) {
             for (APiece piece : row) {
-                if (piece != null && piece.getColor().equals(playerColor)) {
+                if (piece != null && piece.getColor().equals(player)) {
                     Point2D from = piece.getPosition();
                     piece.findValidDestinations(board);
                     for (Point2D to : piece.getValidDestinations()) {
-                        if (wouldEscapeCheck(board, piece, from, to, playerColor)) {
+                        if (wouldEscapeCheck(board, piece, from, to, player)) {
                             return false;
                         }
                     }
@@ -77,7 +78,7 @@ public final class KingDetector {
         return false; // À implémenter selon ta gestion du roque
     }
 
-    private static boolean wouldEscapeCheck(APiece[][] board, APiece piece, Point2D from, Point2D to, Color playerColor) {
+    private static boolean wouldEscapeCheck(APiece[][] board, APiece piece, Point2D from, Point2D to, Player player) {
         int fromX = (int) from.getX();
         int fromY = (int) from.getY();
         int toX = (int) to.getX();
@@ -88,7 +89,7 @@ public final class KingDetector {
         board[fromY][fromX] = null;
         piece.setPosition(new Point2D(toX, toY));
 
-        boolean inCheck = isCheck(board, playerColor);
+        boolean inCheck = isCheck(board, player);
 
         // rollback
         board[fromY][fromX] = piece;
@@ -98,10 +99,10 @@ public final class KingDetector {
         return !inCheck;
     }
 
-    private static Point2D findKing(APiece[][] board, Color color) {
+    private static Point2D findKing(APiece[][] board, Player player) {
         for (APiece[] row : board) {
             for (APiece piece : row) {
-                if (piece != null && piece.getType().equalsIgnoreCase("King") && piece.getColor().equals(color)) {
+                if (piece != null && piece.getType().equalsIgnoreCase("King") && player.getPieces().contains(piece)) {
                     return piece.getPosition();
                 }
             }
