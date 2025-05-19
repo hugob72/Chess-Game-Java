@@ -14,23 +14,44 @@ import javafx.scene.text.Text;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
+/**
+ * Classe responsable de la gestion de la boutique dans l'application.
+ *
+ * <p>Elle gère l’affichage des articles disponibles à l’achat (avatars, modèles de pièces, thèmes de plateau)
+ * dans une grille JavaFX, permet de filtrer les articles selon leur type, et stocke l’article actuellement sélectionné
+ * pour achat.</p>
+ *
+ * <p>Les articles sont instanciés en dur lors de la construction de la classe via la méthode {@code buildArticles()}.</p>
+ *
+ * @see eseo.cpoo.jfx.echecpointexe.model.article.Article
+ * @see eseo.cpoo.jfx.echecpointexe.ShopController
+ */
 public class ShopManager {
 
+    /** Liste des articles disponibles à l’achat dans la boutique. */
     private List<Article> articles = new ArrayList<>();
 
+    /** Article sélectionné par l’utilisateur. */
     private Article selectedArticle;
 
+    /**
+     * Constructeur de la boutique.
+     * Initialise les articles disponibles via {@code buildArticles()}.
+     */
     public ShopManager() {
         buildArticles();
     }
 
+    /**
+     * Initialise la liste des articles prédéfinis (avatars, modèles de pièces, templates de plateau).
+     * <p>Ajoute manuellement chaque article avec ses informations de nom, prix et ressource associée.</p>
+     */
     private void buildArticles() {
-        articles.add(new Avatar("Avatar1", 150,"/eseo/cpoo/jfx/echecpointexe/images/icon/trophy.png"));
-        articles.add(new Avatar("Avatar2", 300,"/eseo/cpoo/jfx/echecpointexe/images/icon/trophy.png"));
-        articles.add(new PieceDesign("Design1", 700,"/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo"));
-        articles.add(new PieceDesign("Design2", 700,"/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree"));
+        articles.add(new Avatar("Avatar1", 150, "/eseo/cpoo/jfx/echecpointexe/images/icon/trophy.png"));
+        articles.add(new Avatar("Avatar2", 300, "/eseo/cpoo/jfx/echecpointexe/images/icon/trophy.png"));
+        articles.add(new PieceDesign("Design1", 700, "/eseo/cpoo/jfx/echecpointexe/images/pieces/setTwo"));
+        articles.add(new PieceDesign("Design2", 700, "/eseo/cpoo/jfx/echecpointexe/images/pieces/setThree"));
         articles.add(new Template("Sunset Glow", 950, "orange", "deeppink"));
         articles.add(new Template("Ocean Breeze", 2000, "teal", "lightblue"));
         articles.add(new Template("Forest Calm", 850, "seagreen", "darkolivegreen"));
@@ -41,25 +62,52 @@ public class ShopManager {
         articles.add(new Template("Mystic Twilight", 2300, "indigo", "plum"));
         articles.add(new Template("Neon Pulse", 20000, "lime", "magenta"));
         articles.add(new Template("Sandstorm", 1250, "burlywood", "sienna"));
-
     }
 
+    /**
+     * Retourne la liste des articles actuellement disponibles dans la boutique.
+     *
+     * @return la liste des {@link Article} disponibles
+     */
     public List<Article> getArticles() {
         return articles;
     }
 
+    /**
+     * Remplace la liste actuelle des articles de la boutique.
+     *
+     * @param articles la nouvelle liste d’articles
+     */
     public void setArticles(List<Article> articles) {
         this.articles = articles;
     }
 
+    /**
+     * Retourne l’article actuellement sélectionné dans la boutique.
+     *
+     * @return l’article sélectionné, ou {@code null} si aucun
+     */
     public Article getSelectedArticle() {
         return selectedArticle;
     }
 
+    /**
+     * Définit l’article actuellement sélectionné dans la boutique.
+     *
+     * @param selectedArticle l’article à marquer comme sélectionné
+     */
     public void setSelectedArticle(Article selectedArticle) {
         this.selectedArticle = selectedArticle;
     }
 
+    /**
+     * Génère dynamiquement une grille contenant les articles filtrés par type (classe).
+     * Chaque article est affiché avec une image (ou des couleurs), son nom et son prix.
+     *
+     * @param shopGrid le conteneur {@link GridPane} dans lequel afficher les articles
+     * @param filter le type d’article à afficher (ex. {@code Avatar.class}, {@code Template.class}, etc.)
+     * @param shopController le contrôleur utilisé pour afficher une boîte de confirmation à la sélection
+     */
     public void generateShopGrid(GridPane shopGrid, Class<?> filter, ShopController shopController) {
         int currentRow = 0;
         int currentColumn = 0;
@@ -75,14 +123,18 @@ public class ShopManager {
             vbox.setSpacing(10);
 
             Button articleButton = new Button();
-            if (article instanceof PieceDesign) {
-                PieceDesign piece = (PieceDesign) article;
-                ImageHelper.setImageToButton(new Image(ShopManager.class.getResourceAsStream(piece.getPathRessource() + "/Chess_rook_white.png")), articleButton);
-            } else if (article instanceof Avatar) {
-                Avatar avatar = (Avatar) article;
-                ImageHelper.setImageToButton(new Image(ShopManager.class.getResourceAsStream(avatar.getPathRessource())), articleButton);
-            } else if (article instanceof Template) {
-                Template template = (Template) article;
+
+            if (article instanceof PieceDesign piece) {
+                ImageHelper.setImageToButton(
+                        new Image(ShopManager.class.getResourceAsStream(piece.getPathResource() + "/Chess_rook_white.png")),
+                        articleButton
+                );
+            } else if (article instanceof Avatar avatar) {
+                ImageHelper.setImageToButton(
+                        new Image(ShopManager.class.getResourceAsStream(avatar.getPathResource())),
+                        articleButton
+                );
+            } else if (article instanceof Template template) {
                 Region leftColor = new Region();
                 leftColor.setPrefSize(20, 20);
                 leftColor.setStyle("-fx-background-color: " + template.getFirstColor());
@@ -98,30 +150,26 @@ public class ShopManager {
                 articleButton.setGraphic(colorBox);
                 articleButton.setStyle("-fx-background-color: rgba(255,255,255,0.3);");
             }
+
             articleButton.setOnAction(event -> {
                 selectedArticle = article;
                 shopController.showConfirmBox(article.getName());
             });
 
-            Text name = new Text();
-            name.setText(article.getName());
+            Text name = new Text(article.getName());
             name.setStyle("-fx-fill: white;");
 
-            Text price = new Text();
-            price.setText(article.getPrice() + " pièces");
+            Text price = new Text(article.getPrice() + " pièces");
             price.setStyle("-fx-fill: white;");
 
             vbox.getChildren().addAll(articleButton, name, price);
             shopGrid.add(vbox, currentColumn, currentRow);
 
             currentColumn++;
-
             if (currentColumn == 4) {
-                currentRow+= 1;
+                currentRow++;
                 currentColumn = 0;
             }
-
         }
     }
-
 }

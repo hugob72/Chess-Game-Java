@@ -15,119 +15,205 @@ import java.util.List;
  */
 public class TurnManager {
 
+    /** Joueur 1. */
     private static Player playerOne;
+
+    /** Joueur 2. */
     private static Player playerTwo;
+
+    /** Joueur actuellement sélectionné dans un contexte donné. */
     private static Player currentPlayer;
+
+    /** Plateau de jeu contenant toutes les pièces. */
     private APiece[][] board = new APiece[8][8];
-    private List<APiece> aPieceList = new ArrayList<>();
+
+    /** Liste des pièces en jeu. */
+    private List<APiece> pieces = new ArrayList<>();
+
+    /** Design de pièce actuellement sélectionné. */
     private PieceDesign selectedPieceDesign;
+
+    /** Thème de plateau actuellement sélectionné. */
     private Template selectedTemplate;
 
+    /** Couleur du joueur actif. */
+    private Color currentPlayerColor;
 
-    private Color ACurrentPlayer;
+    /** État d'échec du joueur blanc. */
     private boolean whiteInCheck;
+
+    /** État d'échec du joueur noir. */
     private boolean blackInCheck;
 
+    /**
+     * Constructeur par défaut.
+     * Initialise les paramètres de jeu à l’état initial.
+     */
     public TurnManager() {
-        this.ACurrentPlayer = Color.WHITE;
+        this.currentPlayerColor = Color.WHITE;
         this.whiteInCheck = false;
         this.blackInCheck = false;
-        // A moi
-        selectedPieceDesign = new PieceDesign("Default", 700,"/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne");
-        selectedTemplate = new Template("Template1", 1200,"#fdffcf","orange");
+        this.selectedPieceDesign = new PieceDesign("Default", 700,
+                "/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne");
+        this.selectedTemplate = new Template("Template1", 1200, "#fdffcf", "orange");
     }
 
     /**
      * Passe au tour du joueur suivant.
      */
     public void nextTurn() {
-        ACurrentPlayer = getNextPlayer();
+        currentPlayerColor = getNextPlayer();
     }
 
     /**
-     * Retourne le joueur dont c'est actuellement le tour.
+     * Retourne le joueur actif.
      *
      * @return Color.WHITE ou Color.BLACK
      */
     public Color getCurrentPlayer() {
-        return ACurrentPlayer;
+        return currentPlayerColor;
     }
 
+    /**
+     * Retourne le joueur 1.
+     *
+     * @return joueur un
+     */
     public static Player getPlayerOne() {
         return playerOne;
     }
 
+    /**
+     * Définit le joueur 1.
+     *
+     * @param playerOne joueur un
+     */
     public static void setPlayerOne(Player playerOne) {
         TurnManager.playerOne = playerOne;
     }
 
+    /**
+     * Retourne le joueur 2.
+     *
+     * @return joueur deux
+     */
     public static Player getPlayerTwo() {
         return playerTwo;
     }
 
+    /**
+     * Définit le joueur 2.
+     *
+     * @param playerTwo joueur deux
+     */
     public static void setPlayerTwo(Player playerTwo) {
         TurnManager.playerTwo = playerTwo;
     }
 
+    /**
+     * Définit le joueur actuellement sélectionné.
+     *
+     * @param currentPlayer joueur courant
+     */
     public static void setCurrentPlayer(Player currentPlayer) {
         TurnManager.currentPlayer = currentPlayer;
     }
 
+    /**
+     * Retourne le plateau de jeu.
+     *
+     * @return tableau 2D de pièces
+     */
     public APiece[][] getBoard() {
         return board;
     }
 
+    /**
+     * Met à jour le plateau.
+     *
+     * @param board tableau de pièces
+     */
     public void setBoard(APiece[][] board) {
         this.board = board;
     }
 
+    /**
+     * Retourne la liste des pièces en jeu.
+     *
+     * @return liste de pièces
+     */
     public List<APiece> getAPieceList() {
-        return aPieceList;
+        return pieces;
     }
 
-    public void setAPieceList(List<APiece> aPieceList) {
-        this.aPieceList = aPieceList;
+    /**
+     * Définit la liste des pièces.
+     *
+     * @param pieces liste à assigner
+     */
+    public void setAPieceList(List<APiece> pieces) {
+        this.pieces = pieces;
     }
 
+    /**
+     * Retourne le design de pièce sélectionné.
+     *
+     * @return design
+     */
     public PieceDesign getSelectedPieceDesign() {
         return selectedPieceDesign;
     }
 
+    /**
+     * Définit le design de pièce sélectionné.
+     *
+     * @param selectedPieceDesign design à assigner
+     */
     public void setSelectedPieceDesign(PieceDesign selectedPieceDesign) {
         this.selectedPieceDesign = selectedPieceDesign;
     }
 
+    /**
+     * Retourne le thème du plateau.
+     *
+     * @return thème de couleurs
+     */
     public Template getSelectedTemplate() {
         return selectedTemplate;
     }
 
+    /**
+     * Définit le thème du plateau.
+     *
+     * @param selectedTemplate thème à assigner
+     */
     public void setSelectedTemplate(Template selectedTemplate) {
         this.selectedTemplate = selectedTemplate;
     }
 
     /**
-     * Retourne le joueur qui jouera après ce tour.
+     * Retourne le joueur qui doit jouer après.
      *
-     * @return Color opposée à currentPlayer
+     * @return couleur opposée à currentPlayerColor
      */
     public Color getNextPlayer() {
-        return ACurrentPlayer.equals(Color.WHITE) ? Color.BLACK : Color.WHITE;
+        return currentPlayerColor.equals(Color.WHITE) ? Color.BLACK : Color.WHITE;
     }
 
     /**
-     * Vérifie si le joueur actuellement actif est en échec.
+     * Indique si le joueur actuel est en échec.
      *
-     * @return true si le joueur est en échec
+     * @return true si en échec
      */
     public boolean isCurrentPlayerInCheck() {
-        return isPlayerInCheck(ACurrentPlayer);
+        return isPlayerInCheck(currentPlayerColor);
     }
 
     /**
-     * Définit l’état d’échec pour un joueur.
+     * Met à jour l'état d’échec d’un joueur.
      *
-     * @param playerColor Couleur du joueur
-     * @param isInCheck true si ce joueur est en échec
+     * @param playerColor couleur du joueur
+     * @param isInCheck vrai si en échec
      */
     public void setPlayerInCheck(Color playerColor, boolean isInCheck) {
         if (playerColor.equals(Color.WHITE)) {
@@ -138,20 +224,20 @@ public class TurnManager {
     }
 
     /**
-     * Vérifie si un joueur spécifique est en échec.
+     * Vérifie si un joueur est en échec.
      *
-     * @param playerColor Couleur du joueur
-     * @return true si ce joueur est en échec
+     * @param playerColor couleur du joueur
+     * @return true si en échec
      */
     public boolean isPlayerInCheck(Color playerColor) {
         return playerColor.equals(Color.WHITE) ? whiteInCheck : blackInCheck;
     }
 
     /**
-     * Réinitialise le manager à son état initial.
+     * Réinitialise l'état du jeu.
      */
     public void reset() {
-        ACurrentPlayer = Color.WHITE;
+        currentPlayerColor = Color.WHITE;
         whiteInCheck = false;
         blackInCheck = false;
     }

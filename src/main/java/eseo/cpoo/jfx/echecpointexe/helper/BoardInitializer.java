@@ -10,50 +10,61 @@ import javafx.scene.paint.Color;
 import java.util.function.BiConsumer;
 
 /**
- * Utility class for initializing the chessboard with all the starting pieces.
+ * Classe utilitaire pour l'initialisation du plateau d'échecs.
+ * Elle permet de placer toutes les pièces dans leur position initiale.
  */
 public final class BoardInitializer {
 
+    /**
+     * Constructeur privé pour empêcher l’instanciation.
+     */
     private BoardInitializer() {
         // Utility class should not be instantiated
     }
 
     /**
-     * Places all initial pieces (back rows and pawns) on the chessboard.
+     * Place toutes les pièces de départ (lignes arrière et pions) sur le plateau.
      *
-     * @param board the logical 2D array representing the board
-     * @param chessGrid the JavaFX GridPane used to display the board
-     * @param setPieceGraphic method reference to apply piece graphics to UI buttons
+     * @param board tableau logique représentant l’état des pièces
+     * @param chessGrid grille JavaFX représentant l’échiquier
+     * @param setPieceGraphic méthode pour afficher les pièces sur les boutons
      */
     public static void placeAllPiecesInitialisation(APiece[][] board, GridPane chessGrid,
                                                     BiConsumer<APiece, Button> setPieceGraphic) {
-        placeBackRow(board, 0, true, chessGrid, setPieceGraphic);
-        placePawns(board, 1, true, chessGrid, setPieceGraphic);
-        placeBackRow(board, 7, false, chessGrid, setPieceGraphic);
-        placePawns(board, 6, false, chessGrid, setPieceGraphic);
+        placeBackRow(board, 0, true, chessGrid, setPieceGraphic);   // Noirs
+        placePawns(board, 1, true, chessGrid, setPieceGraphic);     // Noirs
+        placeBackRow(board, 7, false, chessGrid, setPieceGraphic);  // Blancs
+        placePawns(board, 6, false, chessGrid, setPieceGraphic);    // Blancs
     }
 
+    /**
+     * Place toutes les pièces déjà présentes dans le tableau sur l’interface graphique.
+     *
+     * @param board tableau logique des pièces
+     * @param chessGrid grille JavaFX représentant l’échiquier
+     * @param setPieceGraphic méthode de mise à jour graphique
+     */
     public static void placeAllPieces(APiece[][] board, GridPane chessGrid,
-                                                    BiConsumer<APiece, Button> setPieceGraphic) {
+                                      BiConsumer<APiece, Button> setPieceGraphic) {
         for (int row = 0; row < board.length; row++) {
             for (int col = 0; col < board[row].length; col++) {
                 APiece piece = board[row][col];
                 if (piece != null) {
                     Button btn = GridManager.getButtonAt(chessGrid, col, row);
-                    setPieceGraphic.accept(board[row][col], btn);
+                    setPieceGraphic.accept(piece, btn);
                 }
             }
         }
     }
 
     /**
-     * Places the back row pieces (major pieces) for a specific color.
+     * Place les pièces majeures (hors pions) pour une couleur donnée.
      *
-     * @param board the board model
-     * @param row the row index
-     * @param isBlack true if placing black pieces
-     * @param chessGrid the JavaFX board
-     * @param setPieceGraphic method to apply piece graphics
+     * @param board tableau logique du plateau
+     * @param row ligne sur laquelle placer les pièces
+     * @param isBlack true si pièces noires, false si blanches
+     * @param chessGrid grille graphique de l’échiquier
+     * @param setPieceGraphic méthode pour dessiner les pièces
      */
     private static void placeBackRow(APiece[][] board, int row, boolean isBlack,
                                      GridPane chessGrid,
@@ -71,13 +82,13 @@ public final class BoardInitializer {
     }
 
     /**
-     * Places pawns for a specific color.
+     * Place les pions pour une couleur donnée.
      *
-     * @param board the board model
-     * @param row the row index
-     * @param isBlack true if placing black pawns
-     * @param chessGrid the JavaFX board
-     * @param setPieceGraphic method to apply piece graphics
+     * @param board tableau logique du plateau
+     * @param row ligne à remplir
+     * @param isBlack true si pions noirs, false si blancs
+     * @param chessGrid grille graphique
+     * @param setPieceGraphic méthode de rendu graphique
      */
     private static void placePawns(APiece[][] board, int row, boolean isBlack,
                                    GridPane chessGrid,
