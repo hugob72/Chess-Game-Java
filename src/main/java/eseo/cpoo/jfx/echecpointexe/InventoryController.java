@@ -1,6 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe;
 
-import eseo.cpoo.jfx.echecpointexe.BoardAction.TurnManager;
+import eseo.cpoo.jfx.echecpointexe.BoardAction.GameManager;
 import eseo.cpoo.jfx.echecpointexe.factory.PieceFactory;
 import eseo.cpoo.jfx.echecpointexe.helper.InventoryManager;
 import eseo.cpoo.jfx.echecpointexe.model.article.Article;
@@ -15,7 +15,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -46,35 +45,35 @@ public class InventoryController {
     @FXML
     private Button yesButton;
 
-    private TurnManager turnManager;
+    private GameManager gameManager;
 
     private InventoryManager inventoryManager;
 
     @FXML
     void initialize() {
+        gameManager = new GameManager();
         inventoryManager = new InventoryManager();
-        inventoryManager.generateInventoryGrid(playerOneGrid, TurnManager.getPlayerOne(), this);
-        inventoryManager.generateInventoryGrid(playerTwoGrid, TurnManager.getPlayerTwo(), this);
     }
 
     @FXML
     void onYesButtonClicked(ActionEvent event) {
         try {
             Article preSelectedArticle = inventoryManager.getPreSelectedArticle();
-            if (preSelectedArticle instanceof PieceDesign pieceDesign) {
+            if (preSelectedArticle instanceof PieceDesign) {
+                PieceDesign pieceDesign = (PieceDesign) preSelectedArticle;
                 selectedPiecesDesignHBox.getChildren().clear();
-                selectedPiecesDesignHBox.getChildren().add(
-                        ImageHelper.createImageView(pieceDesign.getPathResource() + "/Chess_rook_white.png")
-                );
-                PieceFactory.changePiecesRenderUrl(turnManager.getBoard(), pieceDesign.getPathResource() + "/Chess_");
-                turnManager.setSelectedPieceDesign(pieceDesign);
-            } else if (preSelectedArticle instanceof Avatar avatar) {
+                selectedPiecesDesignHBox.getChildren().add(ImageHelper.createImageView(pieceDesign.getPathRessource() + "/Chess_rook_white.png"));
+                PieceFactory.changePiecesRenderUrl(gameManager.getBoard(), pieceDesign.getPathRessource() + "/Chess_");
+                gameManager.setSelectedPieceDesign(pieceDesign);
+            } else if (preSelectedArticle instanceof Avatar) {
+                Avatar avatar = (Avatar) preSelectedArticle;
                 selectedAvatarHBox.getChildren().clear();
-                selectedAvatarHBox.getChildren().add(ImageHelper.createImageView(avatar.getPathResource()));
-            } else if (preSelectedArticle instanceof Template template) {
+                selectedAvatarHBox.getChildren().add(ImageHelper.createImageView(avatar.getPathRessource()));
+            } else if (preSelectedArticle instanceof Template) {
+                Template template = (Template) preSelectedArticle;
                 selectedTemplateHBox.getChildren().clear();
                 selectedTemplateHBox.getChildren().add(createTemplateColorHBox(template));
-                turnManager.setSelectedTemplate(template);
+                gameManager.setSelectedTemplate(template);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -84,10 +83,11 @@ public class InventoryController {
     @FXML
     void onBackButtonClicked(ActionEvent event) {
         try {
+            //Navigation
             FXMLLoader inventoryView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
             Parent chessboard = inventoryView.load();
             ChessBoardController controller = inventoryView.getController();
-            controller.getStartedGame(turnManager);
+            controller.getStartedGame(gameManager);
             Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(chessboard));
             stage.setTitle("EchecpointExe - Plateau");
@@ -111,23 +111,26 @@ public class InventoryController {
         return colorBox;
     }
 
+    public void generateInventoryGrids() {
+        inventoryManager.generateInventoryGrid(playerOneGrid, gameManager.getPlayerOne(), this);
+        inventoryManager.generateInventoryGrid(playerTwoGrid, gameManager.getPlayerTwo(), this);
+    }
+
     public void showConfirmBox(String article) {
         confirmText.setText("Souhaitez-vous équiper cet article : " + article + " ?");
         confirmVbox.setVisible(true);
     }
 
-    public void setTurnManager(TurnManager turnManager) {
-        this.turnManager = turnManager;
+    public void setTurnManager(GameManager gameManager) {
+        this.gameManager = gameManager;
+        generateInventoryGrids();
         getSelectedDesign();
     }
 
     public void getSelectedDesign() {
         selectedTemplateHBox.getChildren().clear();
-        selectedPiecesDesignHBox.getChildren().add(
-                ImageHelper.createImageView(turnManager.getSelectedPieceDesign().getPathResource() + "/Chess_rook_white.png")
-        );
-        selectedTemplateHBox.getChildren().add(
-                createTemplateColorHBox(turnManager.getSelectedTemplate())
-        );
+        selectedPiecesDesignHBox.getChildren().add(ImageHelper.createImageView(gameManager.getSelectedPieceDesign().getPathRessource() + "/Chess_rook_white.png"));
+        selectedTemplateHBox.getChildren().add(createTemplateColorHBox(gameManager.getSelectedTemplate()));
     }
+
 }

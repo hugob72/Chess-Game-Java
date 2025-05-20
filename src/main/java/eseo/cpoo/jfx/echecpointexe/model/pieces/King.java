@@ -5,21 +5,27 @@ import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
 /**
- * Représente le roi dans le jeu d'échecs.
+ * @brief Représente le roi dans le jeu d'échecs.
  * Le roi se déplace d'une case dans toutes les directions.
- * Fournit également des méthodes statiques pour vérifier les états : échec, mat, pat.
+ * Il ne peut pas sauter ni se déplacer dans une case occupée par une pièce alliée.
+ *
+ * @author Baptiste JOYEZ
+ * @date Dernière modification : 10/04/2025
  */
 public class King extends APiece {
 
-    public King(Color color) {
+    public King(Color color, int x, int y) {
         super("king");
         this.setColor(color);
+        this.setPosition(new Point2D(x, y));
         String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
         this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_king_" + colorName + ".png");
     }
 
     /**
-     * Calcule les destinations possibles du roi : une case dans toutes les directions.
+     * Calcule les destinations valides du roi en fonction de sa position.
+     *
+     * @param board Le plateau de jeu actuel.
      */
     @Override
     public void calculateDestinations(APiece[][] board) {
@@ -28,7 +34,7 @@ public class King extends APiece {
 
         for (int dx = -1; dx <= 1; dx++) {
             for (int dy = -1; dy <= 1; dy++) {
-                if (dx == 0 && dy == 0) continue;
+                if (dx == 0 && dy == 0){ continue;}
                 int nx = x + dx;
                 int ny = y + dy;
                 if (isFree(nx, ny, board) || canCapture(nx, ny, board)) {
@@ -38,18 +44,16 @@ public class King extends APiece {
         }
     }
 
-    // === Méthodes statiques fusionnées depuis KingDetector ===
-
-    public static boolean isCheck(APiece[][] board, Color kingColor) {
-        Point2D kingPosition = findKing(board, kingColor);
+    public boolean isCheck(APiece[][] board) {
+        Point2D kingPosition = findKing(board);
         if (kingPosition == null) {
-            System.out.println("❌ ERREUR : Le roi " + (kingColor == Color.WHITE ? "blanc" : "noir") + " est absent du plateau !");
+            System.out.println("❌ ERREUR : Le roi " + (this.getColor() == Color.WHITE ? "blanc" : "noir") + " est absent du plateau !");
             return true;
         }
 
         for (APiece[] row : board) {
             for (APiece piece : row) {
-                if (piece != null && !piece.getColor().equals(kingColor)) {
+                if (piece != null && !piece.getColor().equals(this.getColor())) {
                     piece.findValidDestinations(board);
                     for (Point2D target : piece.getValidDestinations()) {
                         if (target.equals(kingPosition)) {
@@ -62,16 +66,18 @@ public class King extends APiece {
         return false;
     }
 
-    public static boolean isCheckMate(APiece[][] board, Color playerColor) {
-        if (!isCheck(board, playerColor)) return false;
+    public boolean isCheckMate(APiece[][] board) {
+        if (!isCheck(board)) {
+            return false;
+        }
 
         for (APiece[] row : board) {
             for (APiece piece : row) {
-                if (piece != null && piece.getColor().equals(playerColor)) {
+                if (piece != null && piece.getColor().equals(this.getColor())) {
                     Point2D from = piece.getPosition();
                     piece.findValidDestinations(board);
                     for (Point2D to : piece.getValidDestinations()) {
-                        if (wouldEscapeCheck(board, piece, from, to, playerColor)) {
+                        if (wouldEscapeCheck(board, piece, from, to)) {
                             return false;
                         }
                     }
@@ -81,16 +87,18 @@ public class King extends APiece {
         return true;
     }
 
-    public static boolean isStalemate(APiece[][] board, Color playerColor) {
-        if (isCheck(board, playerColor)) return false;
+    public boolean isStalemate(APiece[][] board) {
+        if (isCheck(board)) {
+            return false;
+        }
 
         for (APiece[] row : board) {
             for (APiece piece : row) {
-                if (piece != null && piece.getColor().equals(playerColor)) {
+                if (piece != null && piece.getColor().equals(this.getColor())) {
                     Point2D from = piece.getPosition();
                     piece.findValidDestinations(board);
                     for (Point2D to : piece.getValidDestinations()) {
-                        if (wouldEscapeCheck(board, piece, from, to, playerColor)) {
+                        if (wouldEscapeCheck(board, piece, from, to)) {
                             return false;
                         }
                     }
@@ -100,14 +108,14 @@ public class King extends APiece {
         return true;
     }
 
-    public static boolean canCastle(APiece[][] board, Color kingColor, boolean kingSide) {
+    public boolean canCastle(APiece[][] board, Color kingColor, boolean kingSide) {
         // Placeholder — à implémenter selon ta logique de roque
         return false;
     }
 
     // === Méthodes utilitaires internes ===
 
-    private static boolean wouldEscapeCheck(APiece[][] board, APiece piece, Point2D from, Point2D to, Color playerColor) {
+    private boolean wouldEscapeCheck(APiece[][] board, APiece piece, Point2D from, Point2D to) {
         int fromX = (int) from.getX();
         int fromY = (int) from.getY();
         int toX = (int) to.getX();
@@ -118,7 +126,7 @@ public class King extends APiece {
         board[fromY][fromX] = null;
         piece.setPosition(new Point2D(toX, toY));
 
-        boolean inCheck = isCheck(board, playerColor);
+        boolean inCheck = isCheck(board);
 
         // rollback
         board[fromY][fromX] = piece;
@@ -128,14 +136,15 @@ public class King extends APiece {
         return !inCheck;
     }
 
-    private static Point2D findKing(APiece[][] board, Color color) {
+    private Point2D findKing(APiece[][] board) {
         for (APiece[] row : board) {
             for (APiece piece : row) {
-                if (piece != null && piece.getType().equalsIgnoreCase("King") && piece.getColor().equals(color)) {
+                if (piece != null && piece.getType().equalsIgnoreCase("King") && piece.getColor().equals(this.getColor())) {
                     return piece.getPosition();
                 }
             }
         }
         return null;
     }
+
 }

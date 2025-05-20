@@ -1,6 +1,7 @@
 package eseo.cpoo.jfx.echecpointexe.model.pieces;
 
 import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
 /**
@@ -18,6 +19,14 @@ public class Queen extends APiece {
     public Queen(Color color) {
         super("queen");
         this.setColor(color);
+        String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
+        this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_queen_" + colorName + ".png");
+    }
+
+    public Queen(Color color, int x, int y) {
+        super("queen");
+        this.setColor(color);
+        this.setPosition(new Point2D(x, y));
         String colorName = (Color.BLACK.equals(color)) ? "black" : "white";
         this.setRenderUrl("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_queen_" + colorName + ".png");
     }

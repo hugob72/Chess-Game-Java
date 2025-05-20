@@ -34,14 +34,14 @@ public final class PieceFactory {
      * @return Une instance de {@link APiece} correspondant au type et à la couleur spécifiée
      * @throws IllegalArgumentException si le type fourni n'est pas reconnu
      */
-    public static APiece create(String type, Color color) {
+    public static APiece create(String type, Color color, int x, int y) {
         return switch (type) {
-            case "Rook" -> new Rook(color);
-            case "Knight" -> new Knight(color);
-            case "Bishop" -> new Bishop(color);
-            case "Queen" -> new Queen(color);
-            case "King" -> new King(color);
-            case "Pawn" -> new Pawn(color);
+            case "Rook" -> new Rook(color, x, y);
+            case "Knight" -> new Knight(color, x, y);
+            case "Bishop" -> new Bishop(color, x, y);
+            case "Queen" -> new Queen(color, x, y);
+            case "King" -> new King(color, x, y);
+            case "Pawn" -> new Pawn(color, x, y);
             default -> throw new IllegalArgumentException("Type de pièce inconnu : " + type);
         };
     }

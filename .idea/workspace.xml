@@ -5,41 +5,34 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4ac4a5c9-deb8-429f-9b7e-dca504f59bcf" name="Changes" comment="Magasin et inventaire (non achevé)">
-      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ComponentFactory.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/InventoryComponentFactory.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/mockProvider/GridMock.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/mockProvider/InventoryMock.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManagerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/factory/PieceFactoryTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/helper/GridManagerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/helper/InventoryManagerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManagerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/model/article/AvatarTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/model/article/PieceDesignTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/model/article/TemplateTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/GameManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UML/FinalDiagram.puml" beforeDir="false" afterPath="$PROJECT_DIR$/UML/FinalDiagram.puml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/KingDetector.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/BoardAction/TurnManager.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/InventoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/InventoryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ShopController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ShopController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/factory/PieceFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/factory/PieceFactory.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/BoardInitializer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/GridManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/GridManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/InventoryManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/InventoryManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/helper/ShopManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/Article.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/Article.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/Avatar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/Avatar.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/PieceDesign.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/PieceDesign.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/APiece.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/APiece.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/Template.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/article/Template.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Bishop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Bishop.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/King.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/King.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Knight.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Knight.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Pawn.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Pawn.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Queen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Queen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Rook.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/pieces/Rook.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/player/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/model/player/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/css/chessboard.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/eseo/cpoo/jfx/echecpointexe/css/chessboard.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="CoverageOptionsProvider">
-    <option name="myAddOrReplace" value="0" />
   </component>
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
@@ -57,7 +50,7 @@
             <expand>
               <path>
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="Projet" type="f1a62948:ProjectNode" />
+                <item name="EchecPointExe" type="f1a62948:ProjectNode" />
               </path>
             </expand>
             <select />
@@ -73,15 +66,15 @@
         <option value="JavaFXApplication" />
         <option value="CSS File" />
         <option value="UML Sequence" />
-        <option value="FxmlFile" />
         <option value="Class" />
+        <option value="FxmlFile" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="dev-hugo" />
+        <entry key="$PROJECT_DIR$" value="finalisation" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -90,7 +83,7 @@
   &quot;associatedIndex&quot;: 6
 }</component>
   <component name="ProjectId" id="2wEps20Blp0GmulwBQi52L3zFX6" />
-  <component name="ProjectLevelVcsManager">
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
     <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectViewState">
@@ -102,38 +95,26 @@
     "ASKED_ADD_EXTERNAL_FILES": "true",
     "Application.ChessBoardApplication.executor": "Run",
     "Application.ChessboardApplication.executor": "Run",
-    "Application.MainApplication.executor": "Run",
-    "Application.Unnamed.executor": "Run",
     "DefaultPlantUmlFileTemplate": "UML Sequence",
-    "Gradle.BoardInitializerTest.executor": "Run",
     "Gradle.Build EchecPointExe.executor": "Run",
-    "Gradle.Build Projet.executor": "Run",
     "Gradle.EchecPointExe [:ChessBoardApplication.main()].executor": "Run",
     "Gradle.EchecPointExe [:MainApplication.main()].executor": "Run",
     "Gradle.EchecPointExe [:PlayerFormApplication.main()].executor": "Run",
     "Gradle.EchecPointExe [:PlayersApplication.main()].executor": "Run",
     "Gradle.EchecPointExe [:ShopApplication.main()].executor": "Run",
-    "Gradle.GridManagerTest.executor": "Coverage",
-    "Gradle.InventoryManagerTest.executor": "Run",
-    "Gradle.ShopManagerTest.executor": "Coverage",
-    "Gradle.Tests in 'Projet.test'.executor": "Coverage",
-    "Gradle.Tests in 'eseo.cpoo.jfx.echecpointexe'.executor": "Coverage",
-    "Gradle.Tests in 'eseo.cpoo.jfx.echecpointexe.helper'.executor": "Coverage",
-    "Gradle.Tests in 'eseo.cpoo.jfx.echecpointexe.model.article'.executor": "Coverage",
-    "Gradle.TurnManagerTest.executor": "Coverage",
     "Notification.DisplayName-DoNotAsk-WindowsDefender": "Microsoft Defender configuration",
     "Notification.DoNotAsk-WindowsDefender": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "finalisation-tests",
-    "last_opened_file_path": "/home/py12/Bureau/Desk/E3A/Projet/src/test/java/eseo/cpoo/jfx/echecpointexe/model/article",
+    "git-widget-placeholder": "finalisation",
+    "last_opened_file_path": "C:/Users/hblan/Documents/CoursEseo/Java/Tests/Personne",
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
+    "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0",
     "settings.editor.selected.configurable": "preferences.JavaFX",
@@ -142,16 +123,24 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/model/article" />
-      <recent name="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/factory" />
       <recent name="C:\Users\hblan\Documents\ESEO\Java\EchecPointExe\src\main\resources\eseo\cpoo\jfx\echecpointexe" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/src/test/java/eseo/cpoo/jfx/echecpointexe/model/article" />
       <recent name="C:\Users\hblan\Documents\ESEO\Java\EchecPointExe\src\main\resources\eseo\cpoo\jfx\echecpointexe" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.Tests in 'eseo.cpoo.jfx.echecpointexe.model.article'">
+  <component name="RunManager" selected="Application.MainApplication">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="Projet" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="Projet" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
     <configuration name="ChessBoardApplication" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="eseo.cpoo.jfx.echecpointexe.ChessBoardApplication" />
       <module name="EchecPointExe.main" />
@@ -159,149 +148,41 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Unnamed" type="Application" factoryName="Application" nameIsGenerated="true">
-      <option name="ALTERNATIVE_JRE_PATH" value="zulu-17" />
-      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+    <configuration name="MainApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="eseo.cpoo.jfx.echecpointexe.MainApplication" />
-      <module name="Projet" />
+      <module name="EchecPointExe.main" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="eseo.cpoo.jfx.echecpointexe.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="ShopManagerTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;eseo.cpoo.jfx.echecpointexe.helper.ShopManagerTest&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="Tests in 'Projet.test'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="Tests in 'eseo.cpoo.jfx.echecpointexe'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;eseo.cpoo.jfx.echecpointexe.*&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="Tests in 'eseo.cpoo.jfx.echecpointexe.helper'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;eseo.cpoo.jfx.echecpointexe.helper.*&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="Tests in 'eseo.cpoo.jfx.echecpointexe.model.article'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;eseo.cpoo.jfx.echecpointexe.model.article.*&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
+    <configuration name="ShopApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="eseo.cpoo.jfx.echecpointexe.ShopApplication" />
+      <module name="EchecPointExe.main" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="eseo.cpoo.jfx.echecpointexe.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
     </configuration>
     <list>
       <item itemvalue="Application.ChessBoardApplication" />
-      <item itemvalue="Application.Unnamed" />
-      <item itemvalue="Gradle.ShopManagerTest" />
-      <item itemvalue="Gradle.Tests in 'Projet.test'" />
-      <item itemvalue="Gradle.Tests in 'eseo.cpoo.jfx.echecpointexe'" />
-      <item itemvalue="Gradle.Tests in 'eseo.cpoo.jfx.echecpointexe.helper'" />
-      <item itemvalue="Gradle.Tests in 'eseo.cpoo.jfx.echecpointexe.model.article'" />
+      <item itemvalue="Application.MainApplication" />
+      <item itemvalue="Application.ShopApplication" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.Tests in 'eseo.cpoo.jfx.echecpointexe.model.article'" />
-        <item itemvalue="Gradle.Tests in 'Projet.test'" />
-        <item itemvalue="Gradle.ShopManagerTest" />
-        <item itemvalue="Gradle.Tests in 'eseo.cpoo.jfx.echecpointexe'" />
-        <item itemvalue="Gradle.Tests in 'eseo.cpoo.jfx.echecpointexe.helper'" />
+        <item itemvalue="Application.MainApplication" />
+        <item itemvalue="Application.ShopApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -387,9 +268,24 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/MainController.java</url>
-          <line>176</line>
-          <option name="timeStamp" value="36" />
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ShopController.java</url>
+          <line>155</line>
+          <option name="timeStamp" value="54" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ShopController.java</url>
+          <line>76</line>
+          <option name="timeStamp" value="55" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java</url>
+          <line>174</line>
+          <option name="timeStamp" value="60" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/eseo/cpoo/jfx/echecpointexe/ChessBoardController.java</url>
+          <line>175</line>
+          <option name="timeStamp" value="61" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
@@ -397,29 +293,5 @@
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
     <select />
-  </component>
-  <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/Echecpointexe$PieceFactoryTest.ic" NAME="PieceFactoryTest Coverage Results" MODIFIED="1745665175089" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$Tests_in__eseo_cpoo_jfx_echecpointexe_.ic" NAME="Tests in 'eseo.cpoo.jfx.echecpointexe' Coverage Results" MODIFIED="1747652059586" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$Tests_in__Echecpointexe_test_.ic" NAME="Tests in 'Echecpointexe.test' Coverage Results" MODIFIED="1747652026000" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Projet$GridManagerTest.ic" NAME="GridManagerTest Coverage Results" MODIFIED="1747695760200" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$BoardInitializerTest.ic" NAME="BoardInitializerTest Coverage Results" MODIFIED="1745260763150" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$All_in_Echecpointexe_main.ic" NAME="All in Echecpointexe.main Coverage Results" MODIFIED="1744331598098" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$KingDetectorTest.ic" NAME="KingDetectorTest Coverage Results" MODIFIED="1745259884318" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Projet$Tests_in__Projet_test_.ic" NAME="Tests in 'Projet.test' Coverage Results" MODIFIED="1747696038160" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$APieceTest_and_1_more.ic" NAME="APieceTest and 1 more Coverage Results" MODIFIED="1744336583178" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Projet$ShopManagerTest.ic" NAME="ShopManagerTest Coverage Results" MODIFIED="1747696013629" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$eseo_cpoo_jfx_echecpointexe_test_KingDetectorTest.ic" NAME="eseo.cpoo.jfx.echecpointexe.test.KingDetectorTest Coverage Results" MODIFIED="1744331933337" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
-      <FILTER>eseo.cpoo.jfx.echecpointexe.test.*</FILTER>
-    </SUITE>
-    <SUITE FILE_PATH="coverage/Echecpointexe$ChessBoardControllerTest.ic" NAME="ChessBoardControllerTest Coverage Results" MODIFIED="1745260503869" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$Tests_in__Echecpointexe_.ic" NAME="Tests in 'Echecpointexe' Coverage Results" MODIFIED="1744336429563" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$APieceTest.ic" NAME="APieceTest Coverage Results" MODIFIED="1745669425544" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Projet$Tests_in__eseo_cpoo_jfx_echecpointexe_helper_.ic" NAME="Tests in 'eseo.cpoo.jfx.echecpointexe.helper' Coverage Results" MODIFIED="1747695776179" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$KingDetectorTest__1_.ic" NAME="KingDetectorTest (1) Coverage Results" MODIFIED="1744332394850" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Echecpointexe$GridManagerTest.ic" NAME="GridManagerTest Coverage Results" MODIFIED="1745260956484" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Projet$Tests_in__eseo_cpoo_jfx_echecpointexe_.ic" NAME="Tests in 'eseo.cpoo.jfx.echecpointexe' Coverage Results" MODIFIED="1747695908508" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Projet$Tests_in__eseo_cpoo_jfx_echecpointexe_model_article_.ic" NAME="Tests in 'eseo.cpoo.jfx.echecpointexe.model.article' Coverage Results" MODIFIED="1747696926830" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/Projet$TurnManagerTest.ic" NAME="TurnManagerTest Coverage Results" MODIFIED="1747691799565" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
   </component>
 </project>
