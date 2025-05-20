@@ -1,6 +1,7 @@
 package eseo.cpoo.jfx.echecpointexe;
 
 import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import eseo.cpoo.jfx.echecpointexe.model.pieces.Pawn;
 import eseo.cpoo.jfx.echecpointexe.model.player.Player;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -274,7 +275,8 @@ public class ChessBoardController {
 
         setAPieceOnSquare(selectedAPiece, button);
         if (selectedAPiece.isPawn()) {
-            selectedAPiece.markAsMoved();
+            Pawn pawn = (Pawn) selectedAPiece;
+            pawn.markAsMoved();
             int destRow = (int) selectedAPiece.getY();
             boolean isWhite = selectedAPiece.getColor().equals(Color.WHITE);
 

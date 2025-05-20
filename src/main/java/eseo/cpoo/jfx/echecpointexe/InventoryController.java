@@ -62,13 +62,13 @@ public class InventoryController {
             if (preSelectedArticle instanceof PieceDesign) {
                 PieceDesign pieceDesign = (PieceDesign) preSelectedArticle;
                 selectedPiecesDesignHBox.getChildren().clear();
-                selectedPiecesDesignHBox.getChildren().add(ImageHelper.createImageView(pieceDesign.getPathRessource() + "/Chess_rook_white.png"));
-                PieceFactory.changePiecesRenderUrl(gameManager.getBoard(), pieceDesign.getPathRessource() + "/Chess_");
+                selectedPiecesDesignHBox.getChildren().add(ImageHelper.createImageView(pieceDesign.getPathResource() + "/Chess_rook_white.png"));
+                PieceFactory.changePiecesRenderUrl(gameManager.getBoard(), pieceDesign.getPathResource() + "/Chess_");
                 gameManager.setSelectedPieceDesign(pieceDesign);
             } else if (preSelectedArticle instanceof Avatar) {
                 Avatar avatar = (Avatar) preSelectedArticle;
                 selectedAvatarHBox.getChildren().clear();
-                selectedAvatarHBox.getChildren().add(ImageHelper.createImageView(avatar.getPathRessource()));
+                selectedAvatarHBox.getChildren().add(ImageHelper.createImageView(avatar.getPathResource()));
             } else if (preSelectedArticle instanceof Template) {
                 Template template = (Template) preSelectedArticle;
                 selectedTemplateHBox.getChildren().clear();
@@ -129,7 +129,7 @@ public class InventoryController {
 
     public void getSelectedDesign() {
         selectedTemplateHBox.getChildren().clear();
-        selectedPiecesDesignHBox.getChildren().add(ImageHelper.createImageView(gameManager.getSelectedPieceDesign().getPathRessource() + "/Chess_rook_white.png"));
+        selectedPiecesDesignHBox.getChildren().add(ImageHelper.createImageView(gameManager.getSelectedPieceDesign().getPathResource() + "/Chess_rook_white.png"));
         selectedTemplateHBox.getChildren().add(createTemplateColorHBox(gameManager.getSelectedTemplate()));
     }
 

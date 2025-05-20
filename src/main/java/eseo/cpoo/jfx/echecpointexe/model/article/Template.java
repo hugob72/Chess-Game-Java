@@ -9,8 +9,7 @@ public class Template extends Article {
     private String secondColor;
 
     public Template(String name, int price, String firstColor, String secondColor) {
-        this.name = name;
-        this.price = price;
+        super(name, price);
         this.firstColor = firstColor;
         this.secondColor = secondColor;
     }

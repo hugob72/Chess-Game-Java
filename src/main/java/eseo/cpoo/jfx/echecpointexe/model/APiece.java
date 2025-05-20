@@ -20,7 +20,7 @@ public abstract class APiece {
      * Calcule les déplacements possibles d'une pièce.
      * @param board L'état actuel du plateau.
      */
-    public abstract void calculateDestinations(APiece[][] board);
+    public abstract void     calculateDestinations(APiece[][] board);
 
     /**
      * Constructeur d'une pièce.
@@ -245,7 +245,4 @@ public abstract class APiece {
     /**
      * Méthode appelée après le premier déplacement d'une pièce.
      */
-    public void markAsMoved() {
-        // Méthode vide par défaut, à surcharger dans Pawn
-    }
 }

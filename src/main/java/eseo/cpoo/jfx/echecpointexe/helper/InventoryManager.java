@@ -10,71 +10,54 @@ import eseo.cpoo.jfx.echecpointexe.utils.ImageHelper;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
-import javafx.scene.layout.*;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
-/**
- * Classe utilitaire responsable de la gestion de l’inventaire du joueur.
- * Permet d’afficher dynamiquement les articles (template, avatars, design de pièces)
- * dans une grille graphique.
- */
 public class InventoryManager {
 
-    private static InventoryComponentFactory factory = new InventoryComponentFactory();
-
     private Template selectedTemplate;
+
     private PieceDesign selectedPieceDesign;
+
     private Avatar selectedAvatar;
+
     private Article preSelectedArticle;
 
-    /**
-     * Définit une fabrique personnalisée pour les composants JavaFX (utile pour les tests).
-     *
-     * @param f la fabrique à utiliser
-     */
-    public static void setComponentFactory(InventoryComponentFactory f) {
-        factory = f;
+    public InventoryManager() {
     }
 
-    /**
-     * Constructeur vide.
-     */
-    public InventoryManager() {}
-
-    /**
-     * Génère la grille graphique de l’inventaire du joueur dans le GridPane fourni.
-     *
-     * @param inventoryPlayerGrid la grille à remplir
-     * @param player              le joueur dont on affiche les articles
-     * @param inventory           le contrôleur de l’inventaire (utilisé pour interaction UI)
-     */
     public void generateInventoryGrid(GridPane inventoryPlayerGrid, Player player, InventoryController inventory) {
         int currentRow = 0;
         int currentColumn = 0;
 
-        for (Article article : player.getArticles()) {
-            VBox vbox = factory.createVBox();
+        for (Article article: player.getArticles()) {
+            VBox vbox = new VBox();
             vbox.setAlignment(Pos.CENTER);
             vbox.setSpacing(10);
 
-            Button articleButton = factory.createButton();
+            Button articleButton = new Button();
+            if (article instanceof PieceDesign) {
+                PieceDesign piece = (PieceDesign) article;
+                ImageHelper.setImageToButton(new Image(ShopManager.class.getResourceAsStream(piece.getPathResource() + "/Chess_rook_white.png")), articleButton);
+            } else if (article instanceof Avatar) {
+                Avatar avatar = (Avatar) article;
+                ImageHelper.setImageToButton(new Image(ShopManager.class.getResourceAsStream(avatar.getPathResource())), articleButton);
+            } else if (article instanceof Template) {
+                Template template = (Template) article;
+                Region leftColor = new Region();
+                leftColor.setPrefSize(20, 20);
+                leftColor.setStyle("-fx-background-color: " + template.getFirstColor());
 
-            if (article instanceof PieceDesign piece) {
-                // ✅ Correction ici : getPathResource() au lieu de getPathRessource()
-                Image image = factory.loadImage(piece.getPathResource() + "/Chess_rook_white.png");
-                ImageHelper.setImageToButton(image, articleButton);
-            } else if (article instanceof Avatar avatar) {
-                // ✅ Correction ici aussi
-                Image image = factory.loadImage(avatar.getPathResource());
-                ImageHelper.setImageToButton(image, articleButton);
-            } else if (article instanceof Template template) {
-                Region leftColor = factory.createRegion(template.getFirstColor());
-                Region rightColor = factory.createRegion(template.getSecondColor());
+                Region rightColor = new Region();
+                rightColor.setPrefSize(20, 20);
+                rightColor.setStyle("-fx-background-color: " + template.getSecondColor());
 
-                HBox colorBox = factory.createHBox(leftColor, rightColor);
+                HBox colorBox = new HBox(leftColor, rightColor);
                 colorBox.setSpacing(2);
                 colorBox.setAlignment(Pos.CENTER);
-
                 articleButton.setGraphic(colorBox);
             }
 
@@ -83,15 +66,17 @@ public class InventoryManager {
                 inventory.showConfirmBox(article.getName());
             });
 
-            Text name = factory.createText(article.getName());
+            Text name = new Text();
+            name.setText(article.getName());
             name.setStyle("-fx-fill: white;");
 
             vbox.getChildren().addAll(articleButton, name);
             inventoryPlayerGrid.add(vbox, currentColumn, currentRow);
 
             currentColumn++;
+
             if (currentColumn == 4) {
-                currentRow++;
+                currentRow += 1;
                 currentColumn = 0;
             }
         }

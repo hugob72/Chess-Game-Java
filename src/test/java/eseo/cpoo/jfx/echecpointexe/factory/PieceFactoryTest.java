@@ -9,62 +9,52 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Classe de test pour {@link PieceFactory}.
- * Vérifie la création dynamique des pièces et la mise à jour des URLs de rendu.
- *
- * @author ChatGPT
  */
 public class PieceFactoryTest {
 
-    /**
-     * Vérifie que chaque type de pièce est correctement instancié.
-     */
     @Test
-    public void testCreateValidPieceTypes() {
-        APiece rook = PieceFactory.create("Rook", Color.WHITE);
+    public void testCreateValidPieces() {
+        APiece rook = PieceFactory.create("Rook", Color.WHITE, 0, 0);
         assertTrue(rook instanceof Rook);
+        assertEquals(Color.WHITE, rook.getColor());
 
-        APiece knight = PieceFactory.create("Knight", Color.BLACK);
+        APiece knight = PieceFactory.create("Knight", Color.BLACK, 1, 0);
         assertTrue(knight instanceof Knight);
+        assertEquals(Color.BLACK, knight.getColor());
 
-        APiece bishop = PieceFactory.create("Bishop", Color.WHITE);
+        APiece bishop = PieceFactory.create("Bishop", Color.WHITE, 2, 0);
         assertTrue(bishop instanceof Bishop);
 
-        APiece queen = PieceFactory.create("Queen", Color.BLACK);
+        APiece queen = PieceFactory.create("Queen", Color.BLACK, 3, 0);
         assertTrue(queen instanceof Queen);
 
-        APiece king = PieceFactory.create("King", Color.WHITE);
+        APiece king = PieceFactory.create("King", Color.WHITE, 4, 0);
         assertTrue(king instanceof King);
 
-        APiece pawn = PieceFactory.create("Pawn", Color.BLACK);
+        APiece pawn = PieceFactory.create("Pawn", Color.BLACK, 5, 0);
         assertTrue(pawn instanceof Pawn);
     }
 
-    /**
-     * Vérifie que la création d'un type inconnu déclenche une exception.
-     */
     @Test
-    public void testCreateInvalidPieceTypeThrowsException() {
+    public void testCreateInvalidTypeThrowsException() {
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            PieceFactory.create("Dragon", Color.WHITE);
+            PieceFactory.create("Dragon", Color.WHITE, 0, 0);
         });
 
-        assertTrue(exception.getMessage().contains("Type de pièce inconnu"));
+        assertEquals("Type de pièce inconnu : Dragon", exception.getMessage());
     }
 
-    /**
-     * Vérifie que les URLs de rendu sont correctement mises à jour pour chaque pièce du plateau.
-     */
     @Test
     public void testChangePiecesRenderUrl() {
         APiece[][] board = new APiece[8][8];
-        board[0][0] = new Rook(Color.BLACK);
-        board[0][1] = new Knight(Color.WHITE);
+        board[0][0] = new Rook(Color.BLACK, 0, 0);
+        board[0][1] = new Queen(Color.WHITE, 1, 0);
+        board[1][0] = new Pawn(Color.BLACK, 0, 1);
 
-        String newBaseUrl = "/nouveau/chemin/";
-        PieceFactory.changePiecesRenderUrl(board, newBaseUrl);
+        PieceFactory.changePiecesRenderUrl(board, "/path/to/img/");
 
-        assertEquals("/nouveau/chemin/rook_black.png", board[0][0].getRenderUrl());
-        assertEquals("/nouveau/chemin/knight_white.png", board[0][1].getRenderUrl());
+        assertEquals("/path/to/img/rook_black.png", board[0][0].getRenderUrl());
+        assertEquals("/path/to/img/queen_white.png", board[0][1].getRenderUrl());
+        assertEquals("/path/to/img/pawn_black.png", board[1][0].getRenderUrl());
     }
-
 }
