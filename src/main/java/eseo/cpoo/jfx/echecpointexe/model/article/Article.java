@@ -5,7 +5,7 @@ package eseo.cpoo.jfx.echecpointexe.model.article;
  * Sert de base commune aux différents types d’articles (avatar, design, template...).
  */
 public abstract class Article {
-
+    //TODO A passer en private ?
     protected String name;
     protected int price;
 

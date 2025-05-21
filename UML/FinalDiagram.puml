@@ -1,23 +1,330 @@
 @startuml
 
-abstract class APiece {
-    - type: String
-    - color: Color
-    - position: Point2D
-    - String renderUrl
-    - validDestinations: List<Point2D>
+namespace eseo.cpoo.jfx.echecpointexe.model {
+    abstract class APiece {
+        - type: String
+        - color: Color
+        - position: Point2D
+        - String renderUrl
+        - validDestinations: List<Point2D>
 
-    + {abstract} calculateDestinations(APiece[][] board);
-    + APiece(String type)
-    + int getX()
-    + int getY()
-    + void findValidDestinations(APiece[][] board)
-    # void addDestinations(int x, int y)
-    # void addLineMoves(APiece[][] board, int dx, int dy)
-    # boolean isFree(int x, int y, APiece[][] board)
-    # boolean canCapture(int x, int y, APiece[][] board)
-    # boolean inBounds(int x, int y)
-    {static} + boolean tryCapture(APiece[][] board, int fromX //TODO
+        + {abstract} calculateDestinations(APiece[][] board);
+        + APiece(String type)
+        + int getX()
+        + int getY()
+        + void findValidDestinations(APiece[][] board)
+        # void addDestinations(int x, int y)
+        # void addLineMoves(APiece[][] board, int dx, int dy)
+        # boolean isFree(int x, int y, APiece[][] board)
+        # boolean canCapture(int x, int y, APiece[][] board)
+        # boolean inBounds(int x, int y)
+        {static} + boolean tryCapture(APiece[][] board, int fromX, int fromY, int toX, int toY)
+        + boolean isPawn()
+    }
+
+    class Pawn extends APiece {
+        - firstMove: boolean
+        + Pawn(Color color, int x, int y)
+        + calculateDestinations(APiece[][] board): void
+    }
+
+    class Rook extends APiece {
+        + Rook(Color color)
+        + Rook(Color color, int x, int y)
+        + calculateDestinations(APiece[][] board): void
+    }
+
+    class Knight extends APiece {
+        + Knight(Color color)
+        + Knight(Color color, int x, int y)
+        + calculateDestinations(APiece[][] board): void
+    }
+
+    class Bishop extends APiece {
+        + Bishop(Color color)
+        + Bishop(Color color, int x, int y)
+        + calculateDestinations(APiece[][] board): void
+    }
+
+    class Queen extends APiece {
+        + Queen(Color color)
+        + Queen(Color color, int x, int y)
+        + calculateDestinations(APiece[][] board): void
+    }
+
+    class King extends APiece {
+        + King(Color color, int x, int y)
+        + calculateDestinations(APiece[][] board): void
+        + isCheck(APiece[][] board): boolean
+    }
+
+    class Player {
+        - nickname: String
+        - elo: int
+        - league: League
+        - coins: int
+        - isInCheck: boolean
+        + Player(String nickname)
+        + Player(String nickname, int elo, League league, int coins, List<Article> articles)
+        + addArticle(Article article): void
+        + addPieces(Apiece piece): void
+        + findKing(): King
+    }
+
+    abstract class Article {
+        - name: String
+        - price: int
+        + Article(String name, int price)
+    }
+
+    class Template extends Article {
+        - firstColor: String
+        - secondColor: String
+        + Template(String name, int price, String firstColor, String secondColor)
+    }
+
+    class PieceDesign extends Article {
+        - pathResource: String
+        + PieceDesign(String name, int price, String pathResource)
+    }
+
+    class Avatar extends Article {
+        - pathResource: String
+    }
+
+    enum League {
+        BRONZE
+        SILVER
+        GOLD
+        DIAMOND
+    }
 }
+
+namespace eseo.cpoo.jfx.echecpointexe.manager {
+    class GameManager {
+        - playerOne: Player
+        - playerTwo: Player
+        - currentPlayer: Player
+        - board: APiece[][]
+        - selectedPieceDesign: PieceDesign
+        - selectedTemplate: Template
+        + nextTurn(): void
+        + initialise(): void
+        + getNextPlayer(): Player
+        + isPlayerInCheck(Player player): boolean
+    }
+
+    class ShopManager {
+        - selectedArticle: Article
+        - buildArticles(): void
+        + generateShopGrid(GridPane shopGrid, Class filter, ShopController shopController):void
+    }
+
+    class InventoryManager {
+        - selectedTemplate: Template
+        - selectedPieceDesign: PieceDesign
+        - selectedAvatar: Avatar
+        - preselectedArticle: Article
+        + generateInventoryGrid(GridPane inventoryPlayerGrid, Player player, InventoryController inventoryController inventory): void
+    }
+
+    class GridManager {
+        {static}+ generateChessGrid(GridPane chessGrid, String firstColor, String secondColor):void
+        {static}+ getButtonAt(GridPane chessGrid, int col, int row): Button
+        {static}+ getCircleAt(GridPane chessGrid, int col, int row): Circle
+    }
+
+    ShopManager --> "0..*" Article
+    InventoryManager -- Article
+}
+
+namespace eseo.cpoo.jfx.echecpointexe.factory {
+    class PieceFactory {
+        {static}+ create(String type, Color color, int x, int y): APiece
+        {static}+ changePiecesRenderUrl(APiece[][] pieces, String url): void
+    }
+}
+
+namespace eseo.cpoo.jfx.echecpointexe.helper {
+    class BoardInitializer {
+        {static}+ placeAllPiecesInitialisation(APiece[][] board, GridPane chessGrid, BiConsumer<APiece, Button> setPieceGraphic, Player playerOne, Player playerTwo): void
+        {static}+ placeAllPieces(APiece[][] board, GridPane chessGrid, BiConsumer<APiece, Button> setPieceGraphic): void
+    }
+
+    class ImageHelper {
+        {static}+ createImageView(String resourceUrl): ImageView
+        {static}+ setImageToButton(Image image, Button button): void
+    }
+
+    enum FilterType {
+        TEMPLATE
+        PIECE_DESIGN
+        AVATAR
+    }
+}
+
+namespace eseo.cpoo.jfx.echecpointexe {
+    class ChessBoardController {
+        - chessGrid: GridPane
+        - logBox: TextArea
+        - statusLabel: Label
+        - shopButton: Button
+        - inventoryButton: Button
+        - rankButton: Button
+        - exitButton: Button
+        - gameManager: GameManager
+        - selectedAPiece: APiece
+        - selectedButton: Button
+        - lastSelectedButton: Button
+        - possibilities: List<Circle>
+        + initialize(): void
+        + onShopButtonClicked(ActionEvent event): void
+        + onInventoryButtonClicked(ActionEvent event): void
+        - updateStatus(): void
+        - setAPieceOnSquare(APiece piece, Button button): void
+        - clearSquare(Button button): void
+        - addClickHandlers(): void
+        - handleClick(int col, int row, Button button): void
+        - handleSelection(int col, int row, Button button): void
+        - handleMove(int col, int row, Button button): void
+        - isInCheckAfterMove(int col, int row, Player player): boolean
+        - performMove(int col, int row, Button button): void
+        - handlePostMove(): void
+        - clearSelection(): void
+        - disableBoard(): void
+        + getStartedGame(GameManager gameManager): void
+    }
+
+    class ChessBoardApplication {
+        + start(Stage stage): void
+        {static}+ main(String[] args): void
+    }
+
+    class InventoryController {
+        - selectedTemplateHBox: HBox
+        - selectedPiecesDesignHBox: HBox
+        - selectedAvatarHBox: HBox
+        - playerOneGrid: GridPane
+        - playerTwoGrid: GridPane
+        - confirmVbox: VBox
+        - confirmText: Text
+        - yesButton: Button
+        - gameManager: GameManager
+        - inventoryManager: InventoryManager
+        + initialize(): void
+        + onYesButtonClicked(ActionEvent event): void
+        + onBackButtonClicked(ActionEvent event): void
+        - createTemplateColorHBox(Template template): HBox
+        - generateInventoryGrids(): void
+        - showConfirmBox(String article): void
+        + setGameManager(GameManager gameManager): void
+        - getSelectedDesign(): void
+    }
+
+    class InventoryApplication {
+        + start(Stage stage): void
+        {static}+ main(String[] args): void
+    }
+
+    class PlayerFormController {
+        - nicknameTextField: TextField
+        - createdPlayer: Player
+        + onCreateButtonClicked(): void
+    }
+
+    class PlayerFormApplication {
+        + start(Stage stage): void
+        {static}+ main(String[] args): void
+    }
+
+    class PromotionController {
+        - queenButton: Button
+        - rookButton: Button
+        - bishopButton: Button
+        - knightButton: Button
+        - chosenPiece: String
+        - isWhite: boolean
+        + setColor(boolean isWhite): void
+        - handlePromotion(ActionEvent event): void
+    }
+
+    class ShopController {
+        - shopGrid: GridPane
+        - namePlayerOneText: Text
+        - coinsPlayerOneText: Text
+        - namePlayerTwoText: Text
+        - coinsPlayerTwoText: Text
+        - templateButton: Button
+        - pieceButton: Button
+        - avatarButton: Button
+        - confirmVbox: VBox
+        - confirmText: Text
+        - playerOneButton: Button
+        - playerTwoButton: Button
+        - backButton: Button
+        - gameManager: GameManager
+        - shopManager: ShopManager
+        - filter: FilterType
+        + initialize(): void
+        + onTemplateClicked(MouseEvent event): void
+        + onPieceClicked(MouseEvent event): void
+        + onAvatarClicked(MouseEvent event): void
+        + onPlayerOneButtonClicked(ActionEvent event): void
+        + onPlayerTwoButtonClicked(ActionEvent event): void
+        + showConfirmBox(String article): void
+        + onBackButtonClicked(ActionEvent event): void
+        + setTurnManager(GameManager gameManager): void
+        - updatePlayerOneDatas(): void
+        - updatePlayerTwoDatas(): void
+        - openAlert(): void
+    }
+
+    class ShopApplication {
+        + start(Stage stage): void
+        {static}+ main(String[] args): void
+    }
+
+    class MainController {
+        - imagePlayerOne: ImageView
+        - pseudoPlayerOne: Text
+        - eloPlayerOne: Text
+        - leaguePlayerOne: Text
+        - comboboxPlayerOne: ComboBox<Player>
+        - imagePlayerTwo: ImageView
+        - pseudoPlayerTwo: Text
+        - eloPlayerTwo: Text
+        - leaguePlayerTwo: Text
+        - comboboxPlayerTwo: ComboBox<Player>
+        - createPlayerButtonOne: Button
+        - createPlayerButtonTwo
+        - playerOne: Player
+        - playerTwo: Player
+        + initialize(): void
+        + onComboboxChange(ActionEvent event): void
+        + onCreateButtonClicked(ActionEvent event): void
+        + onPlayButtonClicked(ActionEvent event): void
+    }
+
+    class MainApplication {
+        + start(Stage stage): void
+            {static}+ main(String[] args): void
+    }
+
+    ChessBoardController "0" -- "1" GameManager
+    ChessBoardController -- ChessBoardApplication
+    InventoryController "0" -- "1" GameManager
+    InventoryController "0" -- "1" InventoryManager
+    InventoryController -- InventoryApplication
+    PlayerFormController "0" -- "1" Player
+    PlayerFormController -- PlayerFormApplication
+    ShopController "0" -- "1" GameManager
+    ShopController "0" -- "1" ShopManager
+    ShopController -- ShopApplication
+    MainController -- MainApplication
+
+}
+
+APiece --* "*" Player: pieces
+Article --* "0..*" Player : articles
 
 @enduml

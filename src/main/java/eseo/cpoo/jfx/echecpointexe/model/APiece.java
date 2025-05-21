@@ -10,6 +10,7 @@ import java.util.List;
  * Classe abstraite représentant une pièce d'échecs.
  */
 public abstract class APiece {
+    //TODO PAsser en private
     protected String type;
     protected Color color;
     protected Point2D position;
@@ -240,12 +241,5 @@ public abstract class APiece {
      */
     public boolean isPawn() {
         return "Pawn".equalsIgnoreCase(this.getType());
-    }
-
-    /**
-     * Méthode appelée après le premier déplacement d'une pièce.
-     */
-    public void markAsMoved() {
-        // Méthode vide par défaut, à surcharger dans Pawn
     }
 }

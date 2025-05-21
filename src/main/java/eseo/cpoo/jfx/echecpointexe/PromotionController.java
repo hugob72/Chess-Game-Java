@@ -1,5 +1,6 @@
 package eseo.cpoo.jfx.echecpointexe;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
@@ -28,7 +29,7 @@ public class PromotionController {
     }
 
     @FXML
-    private void handlePromotion(javafx.event.ActionEvent event) {
+    private void handlePromotion(ActionEvent event) {
         Button source = (Button) event.getSource();
         if (source == queenButton) chosenPiece = "queen";
         else if (source == rookButton) chosenPiece = "rook";

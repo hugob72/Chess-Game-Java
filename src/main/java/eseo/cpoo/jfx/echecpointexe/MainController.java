@@ -133,7 +133,7 @@ public class MainController {
 
     /** Création d'un nouveau joueur via l'ouverture de la modal de création */
     @FXML
-    void onCreateButtonClicked(ActionEvent event) throws IOException {
+    public void onCreateButtonClicked(ActionEvent event) throws IOException {
         // Configuration et ouverture de la modal de création d'un joueur
         final Stage dialog = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/player-form-view.fxml"));
@@ -169,7 +169,7 @@ public class MainController {
     }
 
     @FXML
-    void onPlayButtonClicked(ActionEvent event) {
+    public void onPlayButtonClicked(ActionEvent event) {
         try {
             //Navigation
             FXMLLoader chessboardView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));

@@ -38,6 +38,7 @@ public class ShopController {
     @FXML
     private Text coinsPlayerTwoText;
 
+    //TODO necessaire ?
     @FXML
     private Button templateButton;
 
@@ -142,12 +143,12 @@ public class ShopController {
         }
     }
 
-    void updatePlayerOneDatas() {
+    private void updatePlayerOneDatas() {
         namePlayerOneText.setText(gameManager.getPlayerOne().getNickname());
         coinsPlayerOneText.setText(gameManager.getPlayerOne().getCoins() + " pièces");
     }
 
-    void updatePlayerTwoDatas() {
+    private void updatePlayerTwoDatas() {
         namePlayerTwoText.setText(gameManager.getPlayerTwo().getNickname());
         coinsPlayerTwoText.setText(gameManager.getPlayerTwo().getCoins() + " pièces");
     }
@@ -158,7 +159,7 @@ public class ShopController {
         updatePlayerTwoDatas();
     }
 
-    public void openAlert() {
+    private void openAlert() {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Monnaie insuffisante");
         alert.setHeaderText(null);

@@ -1,6 +1,7 @@
 package eseo.cpoo.jfx.echecpointexe;
 
 import eseo.cpoo.jfx.echecpointexe.model.APiece;
+import eseo.cpoo.jfx.echecpointexe.model.pieces.Pawn;
 import eseo.cpoo.jfx.echecpointexe.model.player.Player;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -36,11 +37,11 @@ import java.util.List;
 public class ChessBoardController {
 
     @FXML
-    GridPane chessGrid; // Grille représentant le plateau d'échecs
+    private GridPane chessGrid; // Grille représentant le plateau d'échecs
     @FXML
-    TextArea logBox;    // Zone d'affichage des logs
+    private TextArea logBox;    // Zone d'affichage des logs
     @FXML
-    Label statusLabel;  // Indicateur du joueur actif
+    private Label statusLabel;  // Indicateur du joueur actif
     @FXML
     private Button shopButton;
     @FXML
@@ -53,16 +54,16 @@ public class ChessBoardController {
     private GameManager gameManager;
 
     /** Pièce sélectionnée */
-    APiece selectedAPiece;
+    private APiece selectedAPiece;
 
     /** Bouton de l'échiquier sélectionné (correspond à une case) */
-    Button selectedButton;
+    private Button selectedButton;
 
     /** Dernier bouton sélectionné */
-    Button lastSelectedButton;
+    private Button lastSelectedButton;
 
     /** Liste des cercles visibles indiquant les destinations possibles */
-    List<Circle> possibilities = new ArrayList<>();
+    private List<Circle> possibilities = new ArrayList<>();
 
     /**
      * Initialisation de la grille par les helper (compartimentation des méthodes et object à générer)
@@ -110,7 +111,7 @@ public class ChessBoardController {
             FXMLLoader inventoryView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/inventory-view.fxml"));
             Parent inventory = inventoryView.load();
             InventoryController controller = inventoryView.getController();
-            controller.setTurnManager(gameManager);
+            controller.setGameManager(gameManager);
             Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(inventory));
             stage.setTitle("EchecpointExe - Inventaire");
@@ -127,6 +128,7 @@ public class ChessBoardController {
         return GridManager.getButtonAt(chessGrid, col, row);
     }
 
+    //TODO Enlever ?
     private Circle getCircleAt(int col, int row) {
         return GridManager.getCircleAt(chessGrid, col, row);
     }
@@ -274,7 +276,8 @@ public class ChessBoardController {
 
         setAPieceOnSquare(selectedAPiece, button);
         if (selectedAPiece.isPawn()) {
-            selectedAPiece.markAsMoved();
+            Pawn pawn = (Pawn) selectedAPiece;
+            pawn.markAsMoved();
             int destRow = (int) selectedAPiece.getY();
             boolean isWhite = selectedAPiece.getColor().equals(Color.WHITE);
 
@@ -331,6 +334,7 @@ public class ChessBoardController {
         selectedButton = null;
     }
 
+    //TODO visibilité ?
     void disableBoard() {
         for (Node node : chessGrid.getChildren()) {
             if (node instanceof Button button) {

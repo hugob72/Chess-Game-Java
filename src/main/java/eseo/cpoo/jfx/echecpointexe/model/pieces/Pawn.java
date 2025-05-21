@@ -48,7 +48,6 @@ public class Pawn extends APiece {
     /**
      * Met à jour le statut de premier déplacement du pion.
      */
-    @Override
     public void markAsMoved() {
         firstMove = false;
     }
