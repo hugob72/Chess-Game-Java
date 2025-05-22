@@ -17,8 +17,8 @@ class APieceTest {
     static class TestPiece extends APiece {
         public TestPiece(Color color, int x, int y) {
             super("Test");
-            this.color = color;
-            this.position = new Point2D(x, y);
+            this.setColor(color);
+            this.setPosition(new Point2D(x, y));
         }
 
         @Override

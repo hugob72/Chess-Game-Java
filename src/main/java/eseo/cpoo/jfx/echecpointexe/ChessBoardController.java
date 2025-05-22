@@ -23,8 +23,10 @@ import eseo.cpoo.jfx.echecpointexe.utils.ImageHelper;
 import eseo.cpoo.jfx.echecpointexe.helper.BoardInitializer;
 import eseo.cpoo.jfx.echecpointexe.helper.GridManager;
 import javafx.scene.shape.Circle;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -65,6 +67,8 @@ public class ChessBoardController {
     /** Liste des cercles visibles indiquant les destinations possibles */
     private List<Circle> possibilities = new ArrayList<>();
 
+    private Stage leaderBoardModal;
+
     /**
      * Initialisation de la grille par les helper (compartimentation des méthodes et object à générer)
      * Affiche un log de fin d'initialisation
@@ -89,7 +93,7 @@ public class ChessBoardController {
     }
 
     @FXML
-    void onShopButtonClicked(ActionEvent event) {
+    public void onShopButtonClicked(ActionEvent event) {
         try {
             //Navigation
             FXMLLoader shopView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/shop-view.fxml"));
@@ -105,7 +109,7 @@ public class ChessBoardController {
     }
 
     @FXML
-    void onInventoryButtonClicked(ActionEvent event) {
+    public void onInventoryButtonClicked(ActionEvent event) {
         try {
             //Navigation
             FXMLLoader inventoryView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/inventory-view.fxml"));
@@ -120,17 +124,35 @@ public class ChessBoardController {
         }
     }
 
+    @FXML
+    public void onExitButtonClicked(ActionEvent event) {
+        try {
+            //Navigation
+            FXMLLoader playerView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/player-view.fxml"));
+            Parent main = playerView.load();
+            MainController controller = playerView.getController();
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(main));
+            stage.setTitle("EchecpointExe - Inventaire");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    public void onRankButtonClicked(ActionEvent event) throws IOException {
+        final Stage dialog = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/leaderboard-view.fxml"));
+        dialog.initModality(Modality.APPLICATION_MODAL);
+        dialog.initOwner(leaderBoardModal);
+        dialog.setTitle("Ajouter un étudiant");
+        Scene dialogScene = new Scene(fxmlLoader.load(), 600, 550);
+        dialog.setScene(dialogScene);
+        dialog.showAndWait();
+    }
+
     private void updateStatus() {
         statusLabel.setText("<=\u003e Tour du joueur : " + gameManager.getCurrentPlayer().getNickname());
-    }
-
-    private Button getButtonAt(int col, int row) {
-        return GridManager.getButtonAt(chessGrid, col, row);
-    }
-
-    //TODO Enlever ?
-    private Circle getCircleAt(int col, int row) {
-        return GridManager.getCircleAt(chessGrid, col, row);
     }
 
     private void setAPieceOnSquare(APiece piece, Button button) {
@@ -208,7 +230,7 @@ public class ChessBoardController {
             selectedAPiece.findValidDestinations(gameManager.getBoard());
             selectedAPiece.getValidDestinations().forEach(p -> {
                 log("✔️ " + selectedAPiece.getType() + " peut aller en : " + (int) p.getX() + ", " + (int) p.getY());
-                Circle destination = getCircleAt((int) p.getX(), (int) p.getY());
+                Circle destination = GridManager.getCircleAt(chessGrid, (int) p.getX(), (int) p.getY());
                 possibilities.add(destination);
                 destination.setVisible(true);
             });
@@ -334,8 +356,7 @@ public class ChessBoardController {
         selectedButton = null;
     }
 
-    //TODO visibilité ?
-    void disableBoard() {
+    private void disableBoard() {
         for (Node node : chessGrid.getChildren()) {
             if (node instanceof Button button) {
                 button.setDisable(true);

@@ -14,10 +14,8 @@ public class PromotionController {
     @FXML private Button knightButton;
 
     private String chosenPiece = null;
-    private boolean isWhite;
 
     public void setColor(boolean isWhite) {
-        this.isWhite = isWhite;
         String color = isWhite ? "white" : "black";
         queenButton.setGraphic(new ImageView("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_queen_" + color + ".png"));
         rookButton.setGraphic(new ImageView("/eseo/cpoo/jfx/echecpointexe/images/pieces/setOne/Chess_rook_" + color + ".png"));

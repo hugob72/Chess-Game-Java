@@ -147,12 +147,6 @@ public class GameManager {
         return isPlayerInCheck(this.currentPlayer);
     }
 
-    /**
-     * Définit l’état d’échec pour un joueur.
-     *
-     * @param //TODO
-     * @param isInCheck true si ce joueur est en échec
-     */
     public void setPlayerInCheck(Player player, boolean isInCheck) {
         if (player == this.playerOne) {
             this.playerOne.setInCheck(isInCheck);
@@ -160,13 +154,7 @@ public class GameManager {
             this.playerOne.setInCheck(isInCheck);
         }
     }
-
-    /**
-     * Vérifie si un joueur spécifique est en échec.
-     *
-     * @param //TODO
-     * @return true si ce joueur est en échec
-     */
+    
     public boolean isPlayerInCheck(Player player) {
         return player == this.playerOne ? this.playerOne.isInCheck() : this.playerTwo.isInCheck();
     }

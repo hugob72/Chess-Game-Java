@@ -10,12 +10,11 @@ import java.util.List;
  * Classe abstraite représentant une pièce d'échecs.
  */
 public abstract class APiece {
-    //TODO PAsser en private
-    protected String type;
-    protected Color color;
-    protected Point2D position;
-    protected String renderUrl;
-    protected final List<Point2D> validDestinations = new ArrayList<>();
+    private String type;
+    private Color color;
+    private Point2D position;
+    private String renderUrl;
+    private final List<Point2D> validDestinations = new ArrayList<>();
 
     /**
      * Calcule les déplacements possibles d'une pièce.

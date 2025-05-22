@@ -42,10 +42,6 @@ public class InventoryController {
     @FXML
     private Text confirmText;
 
-    //TODO nécessaire ?
-    @FXML
-    private Button yesButton;
-
     private GameManager gameManager;
 
     private InventoryManager inventoryManager;
@@ -97,8 +93,7 @@ public class InventoryController {
         }
     }
 
-    //TODO Private ?
-    public HBox createTemplateColorHBox(Template template) {
+    private HBox createTemplateColorHBox(Template template) {
         Region leftColor = new Region();
         leftColor.setPrefSize(100, 20);
         leftColor.setStyle("-fx-background-color: " + template.getFirstColor());
@@ -113,7 +108,7 @@ public class InventoryController {
         return colorBox;
     }
 
-    public void generateInventoryGrids() {
+    private void generateInventoryGrids() {
         inventoryManager.generateInventoryGrid(playerOneGrid, gameManager.getPlayerOne(), this);
         inventoryManager.generateInventoryGrid(playerTwoGrid, gameManager.getPlayerTwo(), this);
     }
@@ -129,7 +124,7 @@ public class InventoryController {
         getSelectedDesign();
     }
 
-    public void getSelectedDesign() {
+    private void getSelectedDesign() {
         selectedTemplateHBox.getChildren().clear();
         selectedPiecesDesignHBox.getChildren().add(ImageHelper.createImageView(gameManager.getSelectedPieceDesign().getPathResource() + "/Chess_rook_white.png"));
         selectedTemplateHBox.getChildren().add(createTemplateColorHBox(gameManager.getSelectedTemplate()));

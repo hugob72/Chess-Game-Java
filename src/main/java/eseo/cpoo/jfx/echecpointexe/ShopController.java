@@ -13,7 +13,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
 
 import javafx.scene.input.MouseEvent;
@@ -38,30 +37,11 @@ public class ShopController {
     @FXML
     private Text coinsPlayerTwoText;
 
-    //TODO necessaire ?
-    @FXML
-    private Button templateButton;
-
-    @FXML
-    private Button pieceButton;
-
-    @FXML
-    private Button avatarButton;
-
     @FXML
     private VBox confirmVbox;
 
     @FXML
     private Text confirmText;
-
-    @FXML
-    private Button playerOneButton;
-
-    @FXML
-    private Button playerTwoButton;
-
-    @FXML
-    private Button backButton;
 
     private GameManager gameManager;
 

@@ -1,0 +1,25 @@
+{
+  "players": [
+    {
+      "nickname": "Hugo",
+      "elo": 1500,
+      "league": "GOLD",
+      "coins": 3700,
+      "articles": []
+    },
+    {
+      "nickname": "Baptiste",
+      "elo": 1750,
+      "league": "DIAMOND",
+      "coins": 41000,
+      "articles": []
+    },
+    {
+      "nickname": "Charles",
+      "elo": 300,
+      "league": "BRONZE",
+      "coins": 140,
+      "articles": []
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.image.Image;
@@ -170,18 +171,27 @@ public class MainController {
 
     @FXML
     public void onPlayButtonClicked(ActionEvent event) {
-        try {
-            //Navigation
-            FXMLLoader chessboardView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
-            Parent chessboard = chessboardView.load();
-            ChessBoardController controller = chessboardView.getController();
-            controller.getStartedGame(new GameManager(this.playerOne, this.playerTwo));
-            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(chessboard));
-            stage.setTitle("EchecpointExe - Inventaire");
-        } catch (Exception e) {
-            e.printStackTrace();
+        if (playerOne != null && playerTwo != null) {
+            try {
+                //Navigation
+                FXMLLoader chessboardView = new FXMLLoader(getClass().getResource("/eseo/cpoo/jfx/echecpointexe/chessboard-view.fxml"));
+                Parent chessboard = chessboardView.load();
+                ChessBoardController controller = chessboardView.getController();
+                controller.getStartedGame(new GameManager(this.playerOne, this.playerTwo));
+                Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+                stage.setScene(new Scene(chessboard));
+                stage.setTitle("EchecpointExe - Inventaire");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Joueur non sélectionné");
+            alert.setHeaderText(null);
+            alert.setContentText("Tous les joueurs ne sont pas sélectionné");
+            alert.showAndWait();
         }
+
     }
 
 }

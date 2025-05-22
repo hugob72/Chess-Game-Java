@@ -1,0 +1,13 @@
+.body-background {
+    -fx-background-color: #2f3133;
+}
+
+.ok-button {
+    -fx-min-width: 130px;
+    -fx-border-radius: 20px;
+    -fx-background-color: #81B64C;
+}
+
+.ok-button:hover {
+    -fx-background-color: #549413;
+}

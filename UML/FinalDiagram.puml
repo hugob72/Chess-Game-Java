@@ -216,7 +216,7 @@ namespace eseo.cpoo.jfx.echecpointexe {
         + onBackButtonClicked(ActionEvent event): void
         - createTemplateColorHBox(Template template): HBox
         - generateInventoryGrids(): void
-        - showConfirmBox(String article): void
+        + showConfirmBox(String article): void
         + setGameManager(GameManager gameManager): void
         - getSelectedDesign(): void
     }
@@ -254,14 +254,8 @@ namespace eseo.cpoo.jfx.echecpointexe {
         - coinsPlayerOneText: Text
         - namePlayerTwoText: Text
         - coinsPlayerTwoText: Text
-        - templateButton: Button
-        - pieceButton: Button
-        - avatarButton: Button
         - confirmVbox: VBox
         - confirmText: Text
-        - playerOneButton: Button
-        - playerTwoButton: Button
-        - backButton: Button
         - gameManager: GameManager
         - shopManager: ShopManager
         - filter: FilterType
